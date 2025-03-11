@@ -88,7 +88,7 @@ const FileUpload = () => {
 
     try {
       for (const file of uploadedFiles) {
-        const response = await axios.get(`https://5xxzpgz4-5000.usw3.devtunnels.ms/download/${file}`, {
+        const response = await axios.get(`https://scripts-interface-f91dca996fa9.herokuapp.com/download/${file}`, {
           responseType: "blob",
         });
         console.log("Download response for file:", file, response);
