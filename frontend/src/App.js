@@ -52,7 +52,7 @@ const FileUpload = () => {
 
     try {
       const response = await axios.post(
-        "https://scripts-interface-f91dca996fa9.herokuapp.com/",
+        "https://scripts-interface-f91dca996fa9.herokuapp.com/upload",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
