@@ -13,6 +13,10 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 # Dictionary to track the mapping of output files to input files
 file_mapping = {}
 
+@app.route('/')
+def index():
+    return "Welcome to the HQLS Converter API"
+
 @app.route('/upload', methods=['POST'])
 def upload_files():
     files = request.files.getlist("files")
@@ -88,4 +92,5 @@ def convert_files(files, conversion_type):
     return converted_files
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
