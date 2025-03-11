@@ -446,7 +446,7 @@ const FileUpload = () => {
                     <li key={index} style={fileItemStyle}>
                       <span>{file}</span>
                       <a
-                        href={`https://5xxzpgz4-5000.usw3.devtunnels.ms/download/${file}`}
+                        href={`https://scripts-interface-f91dca996fa9.herokuapp.com/download/${file}`}
                         download
                       >
                         <button style={downloadButtonStyle}>Download</button>
