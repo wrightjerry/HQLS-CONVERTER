@@ -1,0 +1,3059 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: e5ce6b1a56c855601d2b1c89251a75a7\n"
+"POT-Creation-Date: 2018-08-08 08:59+0000\n"
+"PO-Revision-Date: 2024-10-24 15:19\n"
+"Last-Translator: anna.svitkovskaya (fxclub)\n"
+"Language-Team: English, United Kingdom\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Crowdin-SourceKey: msgstr\n"
+"X-Generator: crowdin.com\n"
+"X-Crowdin-Project: e5ce6b1a56c855601d2b1c89251a75a7\n"
+"X-Crowdin-Language: en-GB\n"
+"X-Crowdin-File: en_US.po\n"
+"X-Crowdin-Project-ID: 93\n"
+"X-Crowdin-File-ID: 4359\n"
+
+#. MIP-14612 Add translation for by
+msgid "BONUS_TO_REDEEM[BLRD]"
+msgstr "Bonus to redeem"
+
+#. MIP-14612 Add translation for by
+msgid "CONVERTED_BONUS[BLRD]"
+msgstr "Converted bonus"
+
+#. MIP-14612 Add translation for by
+msgid "BONUS_TERMS[BLRD]"
+msgstr "Bonus terms"
+
+msgid "TAKE_FIRST_DEPOSIT_BONUS[BLRD]"
+msgstr "Take advantage of your first <br>deposit bonus"
+
+msgid "COMMISSION_PAYMENT_SYSTEM_BONUS[BLRD]"
+msgstr "Payment system commission @1 (will be compensated with bonus funds)."
+
+msgid "BONUS_SCHEME_CONTENT[2][BLRD]"
+msgstr "Any bonus that has not been converted will expire in three months. Thus, you should open up some trading positions."
+
+msgid "FLOW_OPERATION_BONUS[BLRD]"
+msgstr "Bonus funds are being credited to the account"
+
+msgid "FLOW_OPERATION_BONUS_HANDLE[BLRD]"
+msgstr "Manual bonus accrual to the account"
+
+msgid "FLOW_OPERATION_EB_FXB[BLRD]"
+msgstr "Bonus crediting"
+
+msgid "FLOW_OPERATION_TTBA_FXB[BLRD]"
+msgstr "Transfer to the Bonus account"
+
+msgid "SERVICES_AGREEMENT[BLRD]"
+msgstr "Agreement on carrying out operations"
+
+msgid "TEXT_AGREE_TO_PROCESSING_OF_PERSONAL_DATA[BLRD]"
+msgstr "TEXT_AGREE_TO_PROCESSING_OF_PERSONAL_DATA[BLRD]"
+
+msgid "USER_REVIEW[2][BLRD]"
+msgstr "<p class=\"user-info\">Grant, UK</p> <p>Had I known how easy trading is with Libertex, I would probably have started much earlier.</p>"
+
+# MIP-28510
+msgid " USER_REVIEW[4][BLRD]"
+msgstr "<p class=\"user-info\">Alex, Russia</p> <p>Libertex – the most convenient app for traders, even newbies. Thanks to the Libertex team, now I can trade even when I´m in morning traffic jams.</p>"
+
+# MIP-28510
+msgid "TRADING_RESTRICTION_SCAN[BLRD]"
+msgstr "Due to regulatory requirements you cannot start trading before completing the compliance process. To do so, please upload your proof of ID."
+
+# MIP-28510
+msgid " WANT_TO_CLOSE_INVESTMENT[FEW][BLRD]"
+msgstr "Are you sure you want to close these trade positions out?"
+
+# MIP-28510 Supported regulator terminology fo by
+msgid "MIN_DEAL_AMOUNT_ERROR[BLRD]"
+msgstr "Minimum trade amount on this instrument is @1. Increase the trade amount to start trading."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_MULT_TEXT[BLRD]"
+msgstr "Chosen multiplier level requires increasing available margin of your account.<br> You can do it by:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_MARGIN[BLRD]"
+msgstr "Trade margin"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MARGIN_USED_TOOLTIP[BLRD]"
+msgstr "The amount that is blocked to keep your position open."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT_INCREASE[BLRD]"
+msgstr "The trade amount cannot be increased with current settings. You can either:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT_OTHER_TRADES[BLRD]"
+msgstr "Close other active trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT[BLRD]"
+msgstr "The trade cannot be opened with current trade settings. You can either:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT_AMOUNT_MULT[BLRD]"
+msgstr "Decrease the amount of trade or multiplier"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT_TRADES[BLRD]"
+msgstr "Close active trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MARGIN_ERROR_TEXT_DEPOSIT[BLRD]"
+msgstr "Deposit at least @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MARGIN_USED_TIP[BLRD]"
+msgstr "The amount of money reserved for your trades as per regulatory requirements.\n"
+"You can see the reserved amount when choosing trading amount or a multiplier.\n"
+"Note: the loss is limited by trade amount, not margin."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MARGIN_AVAILABLE_TIP[BLRD]"
+msgstr "The amount of funds that can be used for trading = “your full balance” - “used margin”"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "IN_TRADES[BLRD]"
+msgstr "In trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MARGIN_USED[BLRD]"
+msgstr "Margin used"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WANT_TO_CLOSE_INVESTMENT[FEW][BLRD]"
+msgstr "Are you sure you want to close these trade positions out?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WITHDRAWAL_DOCS_REQUIRED[BLRD]"
+msgstr "<span class=\"break-sentence\"><span class=\"important\">Important information:</span> Before you can withdraw funds, you are required to upload additional documentation. This is for your security and is a regulatory requirement.  </span>Detailed instructions have been sent to the email address associated with your trading account (@1)."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FUND_ACCOUNT[BLRD]"
+msgstr "Fund Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_WISELY[BLRD]"
+msgstr "Trade wisely"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BLOCK_INDICATORS_TEXT[BLRD]"
+msgstr "Indicators help you decide when to buy, sell or hold. To receive unlimited access to indicators, make a deposit of @1."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_TRADE[BLRD]"
+msgstr "Open trade"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_TRADES[BLRD]"
+msgstr "Closed trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_SIGNALS_INFO[BLRD]"
+msgstr "If Trading Central deem the trade to have a 65%  chance of being successful, a trading signal will appear on the chart. "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_SIGNALS[BLRD]"
+msgstr "Trading signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SHOW_TRADING_SIGNALS[BLRD]"
+msgstr "Show trading signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_SIGNALS_HINT[BLRD]"
+msgstr "Trading signals appear on chart"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MARGIN_CALL_INFO[BLRD]"
+msgstr "You will receive a push notification when your deal loss reaches 30% of your deal amount. Then, simply increase the deal amount, take no action, or close"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WEB_PUSH_GRANT_PERMISSION[BLRD]"
+msgstr "Notifications from @1 are blocked in this browser. To receive alerts about your trading activity, please enable notifications in your browser."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEVICE_PROMO_OPENED[WEB][BLRD]"
+msgstr "Never miss out on a deal with our phone and tablet apps."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEVICE_PROMO_NEWS[WEB][BLRD]"
+msgstr "If breaking news influences your trading, make a deal anytime with our mobile app."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEVICE_PROMO_CLOSED_HEAD[WEB][BLRD]"
+msgstr "Ever missed a closed deal?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INDICATORS_HOW_GET_ACCESS[BLRD]"
+msgstr "To receive unlimited access to indicators, please deposit any amount to your trading account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FUND_ACCOUNT_WITH_AT_LEAST[BLRD]"
+msgstr "Fund your account with at least"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MONEY_TO_EXECUTE_ORDER[BLRD]"
+msgstr "The balance of your account is insufficient to execute this order."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_RESTRICTION_SCANS[BLRD]"
+msgstr "<span class=\"important\">Important information:</span> Due to regulatory requirements you cannot continue trading before completing the compliance process. To do so, please upload your proof of ID and proof of residence."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEAL_SIZE[BLRD]"
+msgstr "Deal size @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PRICE_ALERT_POPUP_HEAD[BLRD]"
+msgstr "Get Trading notification!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PRICE_ALERT_POPUP_TEXT[BLRD]"
+msgstr "Close in profit. Control your deal last update and price change. <span class=\"price-alert-popup-create\">Create price alert</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_ACTIVITY[BLRD]"
+msgstr "Trading activity"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_STATUS_FEATURE[BLRD]"
+msgstr "Trading commission discount @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_TO_REAL[BLRD]"
+msgstr "Switch to Live Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_TO_DEMO[BLRD]"
+msgstr "Switch to Demo Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_MAX_LIMIT_TP_FOR_ONE_MULT[BLRD]"
+msgstr "The maximum Take Profit (TP) for the instrument depends on the multiplier. \n"
+"With a multiplier @1 the TP value is limited by @2 of the deal amount."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MODAL_PROFIT_ON_DEAL[BLRD]"
+msgstr "Profit on deal:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_STARTS[BLRD]"
+msgstr "Trading starts in"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_BACK_TO_DEMO[BLRD]"
+msgstr "You can always switch back to Demo Account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_ACC_FOREX_SLOGAN[BLRD]"
+msgstr "Create Account and make money on forex market"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FUND_AND_START[BLRD]"
+msgstr "Fund account and start trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GO_PRACTICE_ON_DEMO[BLRD]"
+msgstr "Or switch to Demo to practice with play money"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_ANYTIME[BLRD]"
+msgstr "You can switch between accounts anytime."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_CREATED[BLRD]"
+msgstr "ACCOUNT_CREATED[BLRD]"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_MAX_LIMIT_TP[BLRD]"
+msgstr "The maximum Take Profit (TP) for the instrument depends on the multiplier.\n"
+"With a multiplier from @1 to @2, the TP value is limited by @3 of the deal amount."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NEGATIVE_BALANCE_TOOLTIP[BLRD]"
+msgstr "Upon opening your trade position you will notice an initial negative balance against it. This is due to a one time transaction fee that is taken when you open up a trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "COMMISSION_CONGRATULATION[BLRD]"
+msgstr "Congratulations! You received a trading commission discount!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DISCOUNT_FLOATING_FEE_FOR_TRANSACTION[BLRD]"
+msgstr "Your discounted commission for opening up a trade position, % (may vary depending on the market conditions)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSE_INVESTMENTS[BLRD]"
+msgstr "Close open trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BALANCE_TOOLTIP[BLRD]"
+msgstr "Click to view the account balance "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MONEY_ERROR_CONTENT_DEMO[BLRD]"
+msgstr "You do not have the required amount on your account. Deposit demo account or close open trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_SWAP[BLRD]"
+msgstr "The value of swaps held overnight is calculated using a multiplier on the trade amount. "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REQUIRED_PROFIT[BLRD]"
+msgstr "You cannot open up a trade position without placing a profit taking level"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ORDER_ERROR_HELP_TEXT[BLRD]"
+msgstr "Pending order is too close to the actual price. The opening price you set must differ from that of the market."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SIGN_UP_AND_TRADE_ALL[BLRD]"
+msgstr "\n"
+"<span>Sign Up and </span><span>trade </span><span>Bitcoin, <br>Litecoin, Stocks, and<br>Currencies</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_CLOSED[BLRD]"
+msgstr "Trade position closed"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_RESTRICTIONS_DESCRIPTION[2][BLRD]"
+msgstr "To make your Account more secure, we need a few details from you."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_ACCOUNT[BLRD]"
+msgstr "Create Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_FUTURE_RESTRICTION_SCAN_MODAL_1BTN[BLRD]"
+msgstr "<p class=\"text\">According to regulation requirements you have @1 to complete your compliance process. To do so, please upload your proof of ID and valid address.</p><p class=\"text\">If you do not verify your profile your trades will be closed and your account will be suspended.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "QUESTIONNAIRE_TIP_ASSETS[BLRD]"
+msgstr "Did you know?<br>Libertex has 150 tradable assets"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "QUESTIONNAIRE_TIP_BANKS[BLRD]"
+msgstr "Did you know?<br>Libertex keeps client funds in segregated accounts in major international banks"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MIN_DEAL_AMOUNT_NO_MONEY_ERROR[BLRD]"
+msgstr "The minimum amount for dealing in the selected instrument is @1.\n"
+"Fund your account or choose another instrument with a smaller minimum transaction size (currencies, indices, stocks, assets)."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HAVENT_PROFITABLE_TRADES[BLRD]"
+msgstr "You don't have profitable trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_TPSL_2[BLRD]"
+msgstr "Specify the desired amount of profit and loss to close out the trade automatically"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CANT_CLOSE_TRADE[BLRD]"
+msgstr "We couldn’t close out the trade:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_TPSL_2[BLRD]"
+msgstr "Save your trade position. Set auto closing out levels here."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_NEW_TRADE[BLRD]"
+msgstr "Open up new trading positions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_NOT_EXIST_OR_BLOCKED[BLRD]"
+msgstr "Client doesn´t have any funds in the account or your account has been blocked. Please contact our Customer support team."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_AGAIN[BLRD]"
+msgstr "Trade again"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_LEVEL_7_SUCСESS[BLRD]"
+msgstr "Congrats! You've completed level 2. Move on to level 3 to learn how seasoned traders earn their profits."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_FIND_INSTRUMENT[BLRD]"
+msgstr "Find an asset with the price change of more than 1%.<br><br>1% is more than enough to open up a trade. If the change is positive, you go long, if it's negative, you go short. The rend is your friend!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_BITCOIN[BLRD]"
+msgstr "Bitcoin has been the fastest growing financial asset for the last 12 months. It's a very popular instrument, as it's available for trading 24/7, i.e. even on weekends!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_LEVEL_3_SUCCESS[BLRD]"
+msgstr "Great! Now, your trade position will be closed out automatically once the specified values are reached."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_TP[BLRD]"
+msgstr "Profit Taking is the maximum size of the profit you can lock in to within your current trade."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_APPLY_TPSL[BLRD]"
+msgstr "Update your trade settings. Here, we've already set the appropriate values."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_LEVEL_4_SUCСESS[BLRD]"
+msgstr "Congrats! You've completed level 1. Now, move to the next level to start trading with our out-of-the-box beginner strategies."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_MULT[1][BLRD]"
+msgstr "The Multiplier is a tool that helps you increase your trade position size. It works like an accelerator in a car: the more you increase it, the faster you get results."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_MULT[2][BLRD]"
+msgstr "Set any multiplier level you think is appropriate. Try to specify a larger multiplier for short term trades, and a smaller multiplier for mid term or long term trades."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_STATUS_NOTIFY[BLRD]"
+msgstr "We will notify you on the status of the opened deal."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RISK_WARNING_TEXT[WEB][BLRD]"
+msgstr "The CNMV has determined that due to its complexity, as well as the risk involved in it, the purchase of these products by retail investors is not appropriate.\r\n"
+"The product you are about to buy is a leveraged product."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RISK_WARNING_FOOTER[BLRD]"
+msgstr "The product you are about to buy is a leveraged product."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_LEVEL_2_SUCESS[BLRD]"
+msgstr "Great! Now you know how to use the trader sentiment indicator to trade more successfully."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_OPEN_DEAL_TRADER_MOOD[BLRD]"
+msgstr "Open your trade based on real time data on trades opened by other traders at the same moment."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_WITHDRAW[BLRD]"
+msgstr "To withdraw any available amount from your account, switch to the live account and go to Wallet."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_DEAL_COMISSION[1][BLRD]"
+msgstr "Once you've opened the trade you can see the balance goes negative – this is because you've paid a transaction fee, which Libertex takes once per each trade."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_DEAL_COMISSION[2][BLRD]"
+msgstr "Here you can see the current trade result. You can close the trade out at any time, with your profit credited to your account or your loss debited from it."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GUIDE_ABOUT_DEAL_SETTINGS[BLRD]"
+msgstr "In the next lessons, we'll tell you more about advanced trade settings."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_TPSL[BLRD]"
+msgstr "Save your trade position. Set auto closing levels here."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL7_CHALLENGE5_TITLE[BLRD]"
+msgstr "Open up a trade in a predictable direction (buy or sell)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL6_CHALLENGE3_TITLE[BLRD]"
+msgstr "Open up a trade and set a Profit Taking level"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL5_CHALLENGE3_TITLE[BLRD]"
+msgstr "Open up Buy or Sell trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL3_CHALLENGE1_TITLE[BLRD]"
+msgstr "Update the settings of an active trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL2_CHALLENGE2_TITLE[BLRD]"
+msgstr "Choose a direction for your trade position (buy or sell)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL2_CHALLENGE3_TITLE[BLRD]"
+msgstr "Open up a trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL1_CHALLENGE1_TITLE[BLRD]"
+msgstr "First trade in Oil"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL1_CHALLENGE2_TITLE[BLRD]"
+msgstr "Comission for opening up a trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVEL1_CHALLENGE3_TITLE[BLRD]"
+msgstr "Notification on trade position result"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXCEED_MAX_AMOUNT[BLRD]"
+msgstr "Maximum trade amount exceeded. You can open up a trade position with no more than @1 using the multiplicator"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CRYPTO_DESCRIPTION[BLRD]"
+msgstr "Bitcoin & Litecoin are available to trade 24/7. Don’t miss out on the opportunity to add these exciting cryptocurrencies to your existing trading portfolio."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NO_LIBERTEX_ACC[BLRD]"
+msgstr "Unfortunately, you don't have a Libertex account, please, register one."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_STOP_OUT_LEVEL_LOSS_PERC[BLRD]"
+msgstr "Percentage of loss which results in the mandatory closing out of a trade position."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHALLENGES_INVITATION[BLRD]"
+msgstr "Welcome to our step-by-step guide. Learn how to open up and close out trades, earn profit and withdraw your profit."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_DIVIDEND_DATE[BLRD]"
+msgstr "Ex-dividend date (ex-date). Starting on this date stocks are sold and bought without the right to get the next dividend on them. In case there are some trades active at the moment of the opening of the trading session on the indicated date, then corresponding corrections will be made to the account.  \n"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_DIVIDEND_SIZE[BLRD]"
+msgstr "All figures are indicated in the currency of the stock quote. The trade position profit is corrected by the amount of the published dividend, depending on the direction of the trade position. In the case where the asset value has increased, the funds are credited to the account. In the case where the value of the asset has decreased the funds are debited accordingly."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_5000_SLOGAN[BLRD]"
+msgstr "Register right now to receive @1 in your  demo account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCREASE_TRADE_AMOUNT[BLRD]"
+msgstr "Increase trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "STOP_LOSS_CAN_NOT_BE_MORE_THAN_OPEN_PRICE[BLRD]"
+msgstr "The Stop Loss level must be @1 lower than the open price"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "STOP_LOSS_CAN_NOT_BE_LESS_THAN_OPEN_PRICE[BLRD]"
+msgstr "The Stop Loss level must be @1 higher than the open price"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TAKE_PROFIT_CAN_NOT_BE_LESS_THAN_OPEN_PRICE[BLRD]"
+msgstr "The Profit Taking level must be @1 higher than the open price"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TAKE_PROFIT_CAN_NOT_BE_MORE_THAN_OPEN_PRICE[BLRD]"
+msgstr "The Profit Taking level must be @1 lower than open price"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BLACK_LIST_MESSAGE[BLRD]"
+msgstr "<p>Dear client,</p>\n"
+"<p>At the moment, due to the regulation in your country, there are temporary restrictions on your account. To solve all difficulties with withdrawal or funding, please contact our <a href=\"https://support.libertex.org/en/support/tickets/new\" target=\"_blank\">customer support department</a>.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INSTRUMENT_WARNING_BITCOIN[BLRD]"
+msgstr "<p>Trading Bitcoin carries a substantial degree of risk as the cryptocurrency is not backed by any government or central bank that could increase its liquidity or accessibility in the market. Bitcoin may depreciate completely in the event that users lose confidence in the cryptocurrency. This may happen because of any actions taken by Bitcoin developers or the support; any new similar currencies arising; any limitations or prohibitions against cryptocurrencies taken by governments, etc. Confidence may also be lost in the event of technical issues or hacking taking place. In this regard, trading Bitcoin carries high risks and may lead to you losing your entire initial investment amount.</p>\n\n"
+"<p>The Company shall not be held responsible in any way for providing exchange rate quotes and facilitating 24/7 access to online Bitcoin trading, as well as not being held liable for any delays in quotes caused by any technical issues and/or failures. Furthermore, the Company has the right to discontinue providing Bitcoin trading services upon clearing all payments with the Client at the last available price, or at any other price available with service providers giving access to Bitcoin trading.</p>\n\n"
+"<p>Additionally, the Company has the right to impose limits on trading volume, new transactions, and other trading terms and conditions. The Company is not to be held responsible regarding the speed and duration of Bitcoin transactions, as searching for liquidity and quotes for any particular transaction may take a given amount of time. In the event of high volatility, there may be gaps in pricing and delays in quotes, which may be greater than those on any traditional financial instruments.</p>\n\n"
+"<p>The Company provides CFDs on Bitcoin. Any CFD consists of two transactions, which means you must close out your trading positin after opening it up. The Company does not provide any contracts involving physical delivery of Bitcoin. The quote feed is based on aggregate quotes provided by publicly available exchanges, as well as on the Company's own liquidity pool.</p>\n\n"
+"<p>The Company shall not provide any telephone trading services on weekends (Saturday and Sunday), as well as on any days when the market is closed for holidays/vacation.</p>\n"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INSTRUMENT_WARNING_LITECOIN[BLRD]"
+msgstr "<p>Trading Litecoin carries a substantial degree of risk as the cryptocurrency is not backed by any government or central bank that could increase its liquidity or accessibility in the market. Litecoin may depreciate completely in the event that users lose confidence in the cryptocurrency. This may happen because of any actions taken by Litecoin developers or the support; any new similar currencies arising; any limitations or prohibitions against cryptocurrencies taken by governments, etc. Confidence may also be lost in case of technical issues or hacking. In this regard, trading Litecoin carries high risks and may lead to you losing your entire initial investment amount.</p>\n\n"
+"<p>The Company shall not be held responsible in any way for providing exchange rate quotes and facilitating 24/7 access to online Litecoin trading, as well as not being held liable for any delays in quotes caused by any technical issues and/or failures. Furthermore, the Company has the right to discontinue providing Litecoin trading services upon clearing all payments with the Client at the last available price, or at any other price available with service providers giving access to Litecoin trading.</p>\n\n"
+"<p>Additionally, the Company has the right to impose limits on trading volume, new transactions, and other trading terms and conditions. The Company is not to be held responsible for the speed and duration of Litecoin transactions, as searching for liquidity and quotes for any particular transaction may take a given amount of time. In the event of high volatility, there may be gaps in pricing and delays in quotes, which may be greater than those on any traditional financial instruments.</p>\n\n"
+"<p>The Company provides CFDs on Litecoin. Any CFD consists of two transactions, which means you must close out your trade after opening it up. The Company does not provide any contracts involving physical delivery of Litecoin. The quote feed is based on aggregate quotes provided by publicly available exchanges, as well as on the Company's own liquidity pool.</p>\n\n"
+"<p>The Company shall not provide any telephone trading on weekends (Saturday and Sunday), as well as on any days when the market is closed for holidays/vacations.</p>\n"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_OTHER[BLRD]"
+msgstr "Trade other instruments right now"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_PASSWORD_TY_TEXT[BLRD]"
+msgstr "Your account is now secure. It’s time to get you back to trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CONTINUE_TRADING[BLRD]"
+msgstr "Continue trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_RESTRICTION_TEXT[1][BLRD]"
+msgstr "You are one step closer to your first deal "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_RESTRICTION_TEXT[2][BLRD]"
+msgstr "To start trading we need just a few more details from you "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PROCEED_WITH_REAL[BLRD]"
+msgstr "Do you want to proceed with the opening up of a Real Trading Account?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCEPT_RISKS_TEXT[BLRD]"
+msgstr "<p>Based on your previous information provided to us by you and our assessment, you do not seem to possess the appropriate experience and knowledge to trade in the investment services and financial instruments.</p><p>If you wish to proceed with the opening up of a real trading account, we encourage you to make sure that you understand the risks associated, as all trading is at your own risk. In addition, we highly recommend that you open a demo account, prior to opening up a real account, in order to get a better understanding of our products.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CONVERTED_BONUS_TEXT[BLRD]"
+msgstr "You accumulate your redeemable bonus based on 10% of all your brokerage fees. We pay your converted bonus to your trading account in 2% increments once a day. You should convert the whole bonus within 90 days."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FIRST_INVEST_NOT_ENOUGH_MONEY_ERROR_CONTENT[BLRD]"
+msgstr "In order to open trades you first need to deposit funds."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_ALERTS[BLRD]"
+msgstr "Trade alerts"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_ALERTS_INFO[BLRD]"
+msgstr "You will receive a push notification if one of your pending orders will be opened at the required quote. Or  your trade position will be closed out via the Profit Taking or Stop loss."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_TIME[BLRD]"
+msgstr "Trading time"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CONGRATS_TRADE_OPEN[BLRD]"
+msgstr "Congrats!<br>Your trade position has been placed"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOTIFICATIONS_ON_AND_DONT_MISS[BLRD]"
+msgstr "Turn notifications ON and don't miss profitable opportunities"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACTIVITY_STREAM_EMPTY[BLRD]"
+msgstr "There is no recent trading activity for the selected instrument"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_BUY_PROFIT_DETAILS[BLRD]"
+msgstr "Closed a @1 <span class=\"recent-trade-dir\">buy</span> position with @2 profit at @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_SELL_PROFIT_DETAILS[BLRD]"
+msgstr "Closed a @1 <span class=\"recent-trade-dir\">sell</span> position with @2 profit at @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_BUY_LOSS_DETAILS[BLRD]"
+msgstr "Closed a @1 <span class=\"recent-trade-dir\">buy</span> position with @2 loss at @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_SELL_LOSS_DETAILS[BLRD]"
+msgstr "Closed a @1 <span class=\"recent-trade-dir\">sell</span> position with @2 loss at @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACTIVITY[BLRD]"
+msgstr "Live Trades "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "USER_REVIEW[1][BLRD]"
+msgstr "<p class=\"user-info\">Michael, Germany</p>\n"
+"<p>For a part time trader like me, Libertex is the perfect tool. It's easy to use, but still lets me trade like a pro.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "USER_REVIEW[4][BLRD]"
+msgstr "<p class=\"user-info\">Alex, Russia</p>\n"
+"<p>Libertex – the most convenient app for traders, even newbies. Thanks to the Libertex team, now I can trade even when I´m in morning traffic jams.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_SWAP[WEDNESDAY][BLRD]"
+msgstr "Swaps for leaving active trades open overnight for trading volume calculated via the multiplier. Wednesday night swaps triple."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TEXT_ABOUT_WEB_VERSION[1][BLRD]"
+msgstr "Use the web-version for technical analisys (6 types of graphs, 100 indicators), receive financial news and trading signals on the  platform."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADABLE_ASSETS[BLRD]"
+msgstr "<div class=\"text\">tradable assets</div>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ABOUT_COMPANY_DESCRIPTION[BLRD]"
+msgstr "<p>Libertex is a multinational brand with almost 20 years of financial market and online-trading experience. We've been helping our clients to trade stocks, currencies, indexes, commodities, gold, oil, gas, since 1997.</p>\n"
+"    <p>There are over 700 employees working for Libertex, providing over 2,200,000 clients from the Americas, Asia and Europe with top tier service.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CFD_NOTATION[2][BLRD]"
+msgstr "Trading service commission may be higher during high volatility or low liquidity periods for the corresponding asset. Please pay attention to the commission, which is shown at the moment of making your transaction."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_VENUE_CFD[BLRD]"
+msgstr "Stock exchange where an underlying asset is traded."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_MAXIMUM_MULTIPLICATOR[BLRD]"
+msgstr "Multiplier is the ratio between your trade equity percentage change and instrument price percentage change. Please note that multiplier is not leverage."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_COMMISSION_PERC[BLRD]"
+msgstr "Minimum commission (%) for making a trade of a certain volume calculated via the Multiplier level chosen when opening up a trading position."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_MAX_DEAL_AMOUNT[BLRD]"
+msgstr "Maximum trading volume."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_MINIMUM_LIMIT_OF_PROFIT_OR_LOSS[BLRD]"
+msgstr "% of trading volume calculated via the Multiplier."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FINANCIAL_CLAIMS_ON_TRADING_OPERATIONS[BLRD]"
+msgstr "Financial claims on trading operations"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAX_DEAL_AMOUNT[BLRD]"
+msgstr "Max deal amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FINANCIAL_CLAIMS_ON_TRADING_OPERATIONS_TEXT[BLRD]"
+msgstr "Trade position ID number (or name of the instrument, trade amount, multiplier, date)@1Sum of the loss in the currency of your account@1Describe what has gone wrong@1Describe how you tried to resolve the problem:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MINIMUM_TRADING_VOLUME[BLRD]"
+msgstr "Minimum trading volume"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWAP_SELL[BLRD]"
+msgstr "Swap sell (%)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWAP_BUY[BLRD]"
+msgstr "Swap buy (%)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_LIMIT_EXCEEDED_ALL[BLRD]"
+msgstr "The total amount of your deposits exceed 2000 EUR. Please verify your profile or fund your account with @1 EUR."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_LIMIT_EXCEEDED_CURRENT[BLRD]"
+msgstr "Deposit amount exceeds 2000 EUR. Please verify your profile or fund the account with @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_RESTRICTION_PROFILE_MODAL[BLRD]"
+msgstr "To start trading with your live account you have to complete the verification of your profile."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_FUTURE_RESTRICTION_PROFILE_MODAL[BLRD]"
+msgstr "<p class=\"text\">You have @1 to complete the verification of your profile.</p>\n"
+"<p class=\"text\">If you do not verify your profile all your trading postions will be forcibly closed out and your account suspended.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHOOSE_ACCOUNT_TYPE[BLRD]"
+msgstr "CHOOSE_ACCOUNT_TYPE[BLRD]"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_ACCOUNT_DEMO[BLRD]"
+msgstr "Demo mode"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_ACCOUNT_REAL_TEXT[BLRD]"
+msgstr "Trade with real funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_ACCOUNT_DEMO_TEXT[BLRD]"
+msgstr "Practice trading with demo funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_BLOCKED[BLRD]"
+msgstr "Trade blocked"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_NOT_AVAILABLE[BLRD]"
+msgstr "Deposit is not available"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUSES[BLRD]"
+msgstr "Bonuses"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TILL_ACCOUNT_SUSPENTION[BLRD]"
+msgstr "@1 until account suspension"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_HAVE_NO_CLOSED_INVESTMENTS[BLRD]"
+msgstr "You do not have closed trades for the selected period"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_FUTURE_RESTRICTION_SCAN_MODAL[BLRD]"
+msgstr "<p class=\"text\">You have @1 to complete verification of your profile.</p>\n"
+"<p class=\"text\">If you do not verify your profile all your trade positions will be forcibly closed out and your account suspended.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_RESTRICTION_SCAN_MODAL[BLRD]"
+msgstr "To start trading with your live account you have to complete the verification of your profile."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "UPLOAD_PROOF_FORM_BODY[BLRD]"
+msgstr "Your deposits will be kept safe until all documents have been approved<br>(may take up to 10 business days)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_FUTURE_RESTRICTION_SCAN[BLRD]"
+msgstr "<p>According to regulation requirements you have @1 to complete your compliance process. To do so, please upload your proof of ID.</p>\n"
+"<p>During these @1 you can trade on your live account without restrictions. If you do not verify your profile all your trades will be forced closed and your account suspended.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CANNOT_TRADES_YET[BLRD]"
+msgstr "You cannot open up trade positions yet!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "KYC_FOREX_CFD_TRADING_FREQUENCY[BLRD]"
+msgstr "Forex/CFD trading frequency over the last 3 years"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "KYC_FOREX_CFD_EXPERIENCE[BLRD]"
+msgstr "How many years of experience do you have trading Forex and CFDs?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_DEP[BLRD]"
+msgstr "the funds were transferred to the account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WDR[BLRD]"
+msgstr "the funds were transferred from the account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_BON[BLRD]"
+msgstr "bonus accruals (not currently used now; may be found in the old accounts history "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_BONUS_GARANT[BLRD]"
+msgstr "Getting the guaranteed amount from the asset manager for the account $1, offer $2, investment $5"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_BONUS_CF[BLRD]"
+msgstr "Getting the rest of compensation fund by the asset manager from the account $1, offer $2, investment $4"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_CONV_FROM[BLRD]"
+msgstr "Transfer with funds conversion rate from your account # {%d} at the exchange rate {%f}"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_CONV_TO[BLRD]"
+msgstr "Transfer with funds conversion rate to your account # {%d} at the exchange rate of {%f}"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_INVESTMENT_1[BLRD]"
+msgstr "Trade $1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_INVESTMENT_2[BLRD]"
+msgstr "Trade $1-$2-$3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TRANSFER_FROM_ACC[BLRD]"
+msgstr "Funds transfer from the account $1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TRANSFER_TO_ACC[BLRD]"
+msgstr "Funds transfer to the account $1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_INV_INSTRUMENT[BLRD]"
+msgstr "Receiving funds from the trade $1-$2-$3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_INV_TRADER[BLRD]"
+msgstr "Receiving funds from the trade $4, the offer $2 the account $1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_CABINET[BLRD]"
+msgstr "Funds withdrawal through the Personal Account Management Portal"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_CABINET_BANK[BLRD]"
+msgstr "Funds withdrawal through the Personal Account Management Portal to the bank account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_CABINET_MB[BLRD]"
+msgstr "Funds withdrawal through the Personal Account Management Portal via MoneyBookers"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_CABINET_QIWI[BLRD]"
+msgstr "Funds withdrawal through the Personal Account Management Portal via QIWI"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_CABINET_WM[BLRD]"
+msgstr "Funds withdrawal through the Personal Account Management Portal via WebMoney"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WITHDRAWAL_INV_FULL[BLRD]"
+msgstr "Receiving funds from the trade $1-$2-$3-$4"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_INVESTMENT_5[BLRD]"
+msgstr "Trade $1-$2-$3-$4"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_FROM_FK[BLRD]"
+msgstr "Receiving funds into the account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_CDTI_FXB[BLRD]"
+msgstr "Inactive accounts commission"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_EIPA_FXB[BLRD]"
+msgstr "Crediting bonus trading account with initial amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_RA_FXB[BLRD]"
+msgstr "Trading account registration"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TC_FXB[BLRD]"
+msgstr "Trading adjustment"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TCC_FXB[BLRD]"
+msgstr "Commission compensation for a transfer from one trading account to another"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TI_FXB[BLRD]"
+msgstr "Money transfer from one account to another (crediting)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TO_FXB[BLRD]"
+msgstr "Money transfer from one account to another (withdrawal)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_TR_FXB[BLRD]"
+msgstr "Money transfer from one account to another (refund)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_WIPA_FXB[BLRD]"
+msgstr "Initial amount is being written off from the bonus trading account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_RESTORE_FROM_OFFER[BLRD]"
+msgstr "Refund from the offer $2 of the account $1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_CHANGE_DEMO_DEPOSIT[BLRD]"
+msgstr "Change in account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOW_OPERATION_RESET_DEMO_ACCOUNT[BLRD]"
+msgstr "Account reset"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACTIVE_INVESTMENTS[BLRD]"
+msgstr "Active trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSED_INVESTMENTS[BLRD]"
+msgstr "Closed out trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_REFILL[BLRD]"
+msgstr "Fund your account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FACT_INV_HELP[BLRD]"
+msgstr "A trade amount with a selected multiplier which will be used for the calculation of profit and commission on the"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "META_DESCRIPTION[BLRD]"
+msgstr "Libertex is a fundamentally new trading terminal from Forex Club, designed to easily earn funds on financial markets. It also gives free access to pricing on the most popular financial instruments, to the most up-to-the-minute information and analytics of the financial markets without any follow-up actions."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DOWNLOAD_APP_FOR_IPHONE_AND_ANDROID[BLRD]"
+msgstr "Open an account and download<br>our Libertex mobile app<br> for iOS and Androids:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SRECIFICATION_TOOL[BLRD]"
+msgstr "Trading instruments"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OUTDATE_BROWSER_CONTENT[BLRD]"
+msgstr "In order to work comfortably via our trading terminal, download and install one of the more up-to-date browsers:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GET_BONUS[BLRD]"
+msgstr "Get bonus"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_ACCOUNT[BLRD]"
+msgstr "Demo account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REPLENISH_DEMO_ACCOUNT[BLRD]"
+msgstr "Fund demo-account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WELCOME_DEMO_CONTENT[1][BLRD]"
+msgstr "There is @1 in your demo account for practice.<br>The funds are virtual so you risk nothing."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WELCOME_REAL_CONTENT[1][BLRD]"
+msgstr "You have opened a live account which is ready for trading.<br>Now you only need to <a href=\"#modal_deposit\" class=\"a-in-text\">fund it</a>."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_START[BLRD]"
+msgstr "Start trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REGISTER_ACCOUNT[BLRD]"
+msgstr "Register an account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ABOUT_BONUS_TITLE[BLRD]"
+msgstr "Fund an account and receive <span class=bonus-size\">@1%</span> of the first deposit as an incentive"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ABOUT_BONUS_CONTENT[BLRD]"
+msgstr "If you fund your account with @1 now you will receive @2<br>into your special bonus account. The promotion is applicable for the first<br>funding only. The greater the amount, the more bonus you earn."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST[BLRD]"
+msgstr "Open trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_MANAGEMENT[BLRD]"
+msgstr "Trade management"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAX_DEMO_BALANCE[BLRD]"
+msgstr "Maximum balance of demo-account:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_WAS_SUCCESSFULLY_REPLENISHED[BLRD]"
+msgstr "Demo-account was successfully funded"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REGISTRATION_ACCOUNT[BLRD]"
+msgstr "Account registration"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RETURN_TO_INVEST[BLRD]"
+msgstr "Go back to trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WANT_TO_START_OVER[BLRD]"
+msgstr "Do you really want to reset the demo-account to its default state, deleting all history of operations and setting the account balance to @1?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_USER_ACCOUNT_DEMO[BLRD]"
+msgstr "Do you want to switch to demo account?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_OTHER_TITLE_NOW[BLRD]"
+msgstr "Trade other instruments right now"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_OTHER_TITLE_STANDARD[BLRD]"
+msgstr "Trade other instruments"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_OTHER_TITLE_MORE[BLRD]"
+msgstr "Open more trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MOOD_OF_TRADERS_ON_ACTIVE_INVESTMENT[BLRD]"
+msgstr "Traders sentiment on the basis<br>of active trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FEE_FOR_TRANSACTION[BLRD]"
+msgstr "Commission for opening up a trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_SUM[BLRD]"
+msgstr "Trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MULTIPLIER_HELP_INSTRUMENT[BLRD]"
+msgstr "Changing of @1 price by"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LOADING_CREATE_INVESTMENT[BLRD]"
+msgstr "Trade position opening up …"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_CLOSE_TITLE[BLRD]"
+msgstr "Non-trading hours"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_LOCK_CONTENT[0][BLRD]"
+msgstr "You can see trading hours in <a class=\"a-in-text exit-fullscreen\" href=\"@1\" @2>lists of instruments</a>.<br>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_CREATED_IN[BLRD]"
+msgstr "Trade on"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "READY_COMMISSION_INSTRUMENT_GROWTH[BLRD]"
+msgstr "@1 of the trade amount with"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "READY_COMMISSION_INSTRUMENT_REDUCTION[BLRD]"
+msgstr "@1 of the trade amount with"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_PROLONG_TEXT[BLRD]"
+msgstr "<span class=\"neg\">Attention!</span> The current @1 futures contract on @2 instrument will stop trading @2, and then your trade position will be closed out. If you want to keep your trade position open after the current contract impedes trading and the next one starts, you should agree to its automatic prolongation."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_PROLONG_LABEL_TEXT[BLRD]"
+msgstr "Extend trade position to a new contract automatically"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSE_INVESTMENT[BLRD]"
+msgstr "Close out trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NO_ONE_INVESTMENT_IS_NOT_FOUND[BLRD]"
+msgstr "No trade found"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_HAVE_NO_ACTIVE_INVESTMENTS[BLRD]"
+msgstr "You do not have any open trades yet"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXPAND_YOUR_PORTFOLIO[BLRD]"
+msgstr "Expand your trading opportunities"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INDEXES[BLRD]"
+msgstr "Indices"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INDEXES_BY_COUNTRIES[BLRD]"
+msgstr "Indexes by country"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_HISTORY[BLRD]"
+msgstr "Trade history"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "STATE_OF_INVESTMENT[BLRD]"
+msgstr "Trade equity"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MY_INVESTMENTS[BLRD]"
+msgstr "Open trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NUMBER_OF_INVESTMENT[L][BLRD]"
+msgstr "trade position number"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_HAVE_NO_MONEY_ON_ACCOUNT[BLRD]"
+msgstr "There are no funds in your account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADD_FUNDS_ACCOUNT_LIBERTEX_TO_CONTINUE_TO_INVEST[BLRD]"
+msgstr "Fund your Libertex account to continue investing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADD_FUNDS_ACCOUNT_LIBERTEX_TO_START_TO_INVEST[BLRD]"
+msgstr "Fund your Libertex account to start investing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTOMATICALLY_PROLONGATE_TO_NEW_INVESTMENT_CONTRACT[BLRD]"
+msgstr "Renew trade position to a new contract automatically"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTOMATICALLY_PROLONGATE_INSTRUMENT_STATUS_AND_AGREEMENT[BLRD]"
+msgstr "The current futures contract on @1 instrument will stop trading @2, and then your trade position will be closed out. If you want to keep your trade position open on this instrument, after the current contract impedes trading and the next one starts, you should agree to its automatic rollover."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_NUMBER[BLRD]"
+msgstr "Trade number"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_MORE[BLRD]"
+msgstr "Open a new trade"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSING_INVESTMENTS[BLRD]"
+msgstr "Trade position closing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DISCONNECTING_INVESTMENT_NOT_POSSIBLE_INSTRUMENT[BLRD]"
+msgstr "At the moment, trade position closure is not possible given that the instrument is not trading due to trading hours.\n"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_IS_CLOSED[BLRD]"
+msgstr "The trade position is closed out"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TERM_INVESTMENT[BLRD]"
+msgstr "Trade period"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PROLONGATION_INVESTMENT[BLRD]"
+msgstr "Trade rollover"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OFF_INVESTMENT_AUTOMATIC_TRANSITION_WITH_EXPIRATION[BLRD]"
+msgstr "Do you want to deactivate the automatic renewal of your trade position to a new contract in the event of the expiration of the current one?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ON_INVESTMENT_AUTOMATIC_TRANSITION_WITH_EXPIRATION[BLRD]"
+msgstr "Do you want to activate the automatic renewal of your trade position to a new contract in event of the expiration of the current one?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BALANCE_TITLE_DEMO[BLRD]"
+msgstr "Demo account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BALANCE_TITLE_REAL[BLRD]"
+msgstr "Real account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT[BLRD]"
+msgstr "Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BALANCE_DEMO_NO_MONEY[BLRD]"
+msgstr "There are no funds in your demo account. To fund your demo account please contact"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_INFO_CONTENT[BLRD]"
+msgstr "Fund an account and get @1% of the first amount "
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ABOUT_BONUS[BLRD]"
+msgstr "Read more about bonus"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BALANCE_REFILL_ACCOUNT_TO_INVEST[BLRD]"
+msgstr "Fund your Libertex account to start trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SHOW_CHARGES_FOR_ROLLOVER[BLRD]"
+msgstr "Display the accruals for rollover"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REINVEST_PROFIT_SUCCESS[BLRD]"
+msgstr "Trade position profit is reinvested"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REINVEST_PROFIT_INFO[BLRD]"
+msgstr "You can reinvest your current unrealized profit in a trade position to maximize your profit potential."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCREASE_INVEST[BLRD]"
+msgstr "Increase trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCREASE_INVEST_INFO[BLRD]"
+msgstr "You can increase your current trade position size without closing it out to: 1) Increase your earnings speed; 2) Avoid automatic trade close out, upon reaching maximum loss.  By increasing your trade size and avoiding automatic close out, you will fully control your trading process."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENTS[BLRD]"
+msgstr "Trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_OPEN_TITLE[BLRD]"
+msgstr "Trading right now"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCREASE_INVEST_SUCCESS[BLRD]"
+msgstr "The amount of the trade position in @1 was increased"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_OPERATION_NOT_POSSIBLE[BLRD]"
+msgstr "You cannot make this transaction right now: the instrument is currently not available."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REINVESTMENT_HELP_2[BLRD]"
+msgstr "Get to know new trading opportunities to control and increase the profitability of your open trades."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REINVESTMENT_HELP_3[BLRD]"
+msgstr "Your trade position profit can be multiplied"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REINVESTMENT_HELP_4[BLRD]"
+msgstr "Using the «Invest current profit» feature, you can increase the trade sum by the amount of its current profit. It will allow you to significantly increase working capital and potential trade position profit."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BY_DATE_OF_INVESTMENT[L][BLRD]"
+msgstr "by trade date"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BY_SUMM_OF_INVESTMENT[L][BLRD]"
+msgstr "by trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_SEARCH_CONTENT[BLRD]"
+msgstr "Please enter the instrument or trade number you are looking for,<br>for example: Dow Jones"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NUMBER_OF_INVESTMENT[BLRD]"
+msgstr "Trade number"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SLTP_BY_RATE_HELP_2[BLRD]"
+msgstr "<p>It’s an essential feature for those who prefer using technical analysis and trading signals provided where the points of market entry and exit are specified.</p><p>The new feature also gives all investors an opportunity to set the Stop Loss in positive territory in case there is some floating profit for the trade.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NEW_INVESTMENT[BLRD]"
+msgstr "New trade position"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_INFO[BLRD]"
+msgstr "Information on the trade"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WANT_TO_CLOSE_INVESTMENT[BLRD]"
+msgstr "Are you sure you want to close this trade position out?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_CLOSE_PROFIT_INFO[BLRD]"
+msgstr "@1 trade is closed out. The profit is: @2 or @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVESTMENT_CLOSE_LOSS_INFO[BLRD]"
+msgstr "@1 trade is closed out. The loss is: @2 or @3"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REAL_ACCOUNT[BLRD]"
+msgstr "Live account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "GO_TO_DEMO_ACCOUNT[BLRD]"
+msgstr "Go to demo account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INVEST_INTO[BLRD]"
+msgstr "Trade with @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PROLONGATION_OF_DEAL[BLRD]"
+msgstr "Trade renewal"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LIMITATION_OF_DEAL[BLRD]"
+msgstr "Trade limits"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FLOATING_FEE_FOR_TRANSACTION[BLRD]"
+msgstr "Commission for opening up a trade position, % (can vary depending on the market situation)"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REGISTER_AGREEMENT[BLRD]"
+msgstr "By registering an account you accept the <span class=\"a\">agreement terms</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_NEW_ACCOUNT[BLRD]"
+msgstr "Create new account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REAL_MONEY_ACCOUNT[BLRD]"
+msgstr "Real money account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHOOSE_REAL_ACCOUNT_TEXT[BLRD]"
+msgstr "Open live account and start earning funds in financial markets right now"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHOOSE_DEMO_ACCOUNT_TEXT[BLRD]"
+msgstr "Open demo account and practice with virtual money"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATION_DEMO_ACCOUNT[BLRD]"
+msgstr "Creating demo account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATION_REAL_ACCOUNT[BLRD]"
+msgstr "Creating live account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HAVE_MAX_DEMO_DEPOSIT[BLRD]"
+msgstr "Maximum deposit limit for demo account reached"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_ACCOUNT[BLRD]"
+msgstr "Open Account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLURAL_NUMBER_OF_ACTIVE_1[BLRD]"
+msgstr "@1 open trade positions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLURAL_NUMBER_OF_ACTIVE_2[BLRD]"
+msgstr "@1 open trade positions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLURAL_NUMBER_OF_ACTIVE_3[BLRD]"
+msgstr "@1 open trade positions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_TO_YOUR_ACCOUNT_IF_YOU_WOULD_LIKE_TO_INCREASE_THE_SIZE[BLRD]"
+msgstr "If you would like to increase the size of your trading deal by an amount greater than @1 please <a href=\"@2\" class=\"a-in-text\">make a deposit</a> into your account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_INFO[BLRD]"
+msgstr "Trade info"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BY_DATE_OF_INVESTMENT[BLRD]"
+msgstr "By trade date"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BY_SUMM_OF_INVESTMENT[BLRD]"
+msgstr "By trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE[BLRD]"
+msgstr "Trade @1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FEE_FOR_TRANSACTION[SH][BLRD]"
+msgstr "Commission for trade"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ABOUT_BONUS_CONTENT_TABLET[BLRD]"
+msgstr "If you fund your account with @1 now you will earn @2 into your special bonus account.<br>The promotion is applicable for the first funding only.<br>The greater the amount, the more bonus you earn."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_INFO_CONTENT_TABLET[BLRD]"
+msgstr "Fund an account and receive @1% of the first amount as"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MONEY_ERROR_TITLE[BLRD]"
+msgstr "Insufficient funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MONEY_ERROR_CONTENT[BLRD]"
+msgstr "You do not have the required amount in your account. You only have @1 free funds, but you need at least @2"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LOW_MONEY_ERROR_CONTENT[BLRD]"
+msgstr "You do not have @1 in your account. You only have  @2 free funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MIN_AMOUNT_INVESTMENT[BLRD]"
+msgstr "Minimum trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HELP_AND_SUPPORT_TEXT_REGISTER[BLRD]"
+msgstr "Our support specialists can answer all your questions about financial trading, depositing, and your Libertex account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TO_START_TRADING[BLRD]"
+msgstr "Чтобы начать торговлю, <span class=\"bold\">осталось прийти в ближайший филиал компании и подписать необходимые документы.</span> Это требование законодательства Российской Федерации."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_BANK_ACCOUNT_INFO[BLRD]"
+msgstr "Теперь мы должны открыть для вас счет в банке. Обычно этот процесс занимает 2-3 дня. Мы сообщим о результате по электронной почте."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OR_SWITCH_TO_DEMO[BLRD]"
+msgstr "или перейти на <span class=\"switch-account\">демо-счет</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ORDER_FOR_NEW_ACCOUNT_DECLINED[BLRD]"
+msgstr "Ваша заявка на открытие счета отклонена. <br/>Пожалуйста, свяжитесь со службой поддержки."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CAN_OPEN_DEAL[LOAN][BLRD]"
+msgstr "Now you can open a deal with higher multiplier."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_GROWTH_DEAL_DIFFERENT_DIRECTION_WARNING[BLRD]"
+msgstr "To open a new trade in a decrease, close the current transactions with this symbol."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "OPEN_REDUCTION_DEAL_DIFFERENT_DIRECTION_WARNING[BLRD]"
+msgstr "To open a new trade in a growth, close the current transactions with this symbol."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RISK_TIP[BLRD]"
+msgstr "Increase the trade amount to prevent the trade from closing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CLOSE_LINE[BLRD]"
+msgstr "Close line"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_SIGNAL[BLRD]"
+msgstr "Trade signal"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BUY_IF_PRICE_ABOVE[BLRD]"
+msgstr "Buy if price is above"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SELL_IF_PRICE_LOWER[BLRD]"
+msgstr "Sell if price is lower"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NEXT_SIGNAL_STEP_DESC[BLRD]"
+msgstr "You can review trade settings in the next step."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_YOU_HAVE_SIGNAL[BLRD]"
+msgstr "There is a trade signal with @1% success probability! Tap to see more."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TOOLTIP_NEXT_SIGNAL_STEP[BLRD]"
+msgstr "By tapping \"Use signal\" you will proceed to the trade settings page. You can review details of trade and all the data will recalculate automatically."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_AT_RISK_DESCRIPTION[BLRD]"
+msgstr "You’re currently losing @1 on this deal.<br> You can increase the trade amount now to ensure you benefit if market conditions change, or go to deal settings to close it."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_AT_RISK[BLRD]"
+msgstr "Trade at risk"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HIGHLIGHT_DEALS_AT_RISK[BLRD]"
+msgstr "Highlight deals at risk"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HIGHLIGHT_DEALS_AT_RISK_INFO[BLRD]"
+msgstr "Highlight deals in margin call state."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEALS_AT_RISK_1[BLRD]"
+msgstr "You have <span>@1 trade at risk</span> of closing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEALS_AT_RISK_2[BLRD]"
+msgstr "You have <span>@1 trades at risk</span> of closing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEALS_AT_RISK_3[BLRD]"
+msgstr "You have <span>@1 trades at risk</span> of closing"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_ACC_AS_SIGNAL_TITLE[BLRD]"
+msgstr "Premium signals are available for real account only"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_ACC_AS_SIGNAL_DESC[BLRD]"
+msgstr "Deposit @1 to get access to Premium signals with higher potential and very high probability rate"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AS_SIGNAL_NEED_DEPOSIT_TITLE[BLRD]"
+msgstr "Top up your balance to get access to Premium signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AS_SIGNAL_NEED_DEPOSIT_DESC[BLRD]"
+msgstr "To get an access to Premium signals with high potential and probability rate your lifetime deposit must exceed $@1"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SHOW_PREMIUM_TRADING_SIGNALS[BLRD]"
+msgstr "Show Premium trading signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SHOW_BASIC_TRADING_SIGNALS[BLRD]"
+msgstr "Show Basic trading signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RISK_WARNING_ADDITIONAL_FACILITY[BLRD]"
+msgstr "<span class=\"note\">Risk Warning</span>: Trading is Risky and your Entire Investment is at Risk"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_RESTRICTION[BLRD]"
+msgstr "<p>Please note that your available funds are insufficient to perform this transaction according to regulatory restrictions.<p><p>However, Libertex is licensed to extend a free credit facility (margin) to qualified clients solely for the purposes of carrying out transactions on financial instruments.<p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXTEND_CREDIT_FACILITY[BLRD]"
+msgstr "<p>Multiplier @1 requires @2 margin. Your available credit facility is @3 and is insufficient to perform this transaction.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_REQUEST_DESICION[BLRD]"
+msgstr "<p>The decision on your request will be made within <span class=\"bold\">2 working days</span>. You will be notified about the decision either by email or phone.</p>In the meantime to make a deal you must either reduce the trade amount or the multiplier."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EMPTY_SIGNALS_SMART_FILTER_HEADER[BLRD]"
+msgstr "Instruments with trading signals will appear here"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LOAN_NOTIFICATION[BLRD]"
+msgstr "<p>Indication Investments Ltd (the “Company”) is a non-bank financial institution regulated in the EU and is licensed to extend credit to qualified clients for the purposes of carrying out transactions in financial instruments where the Company is involved in the transaction.</p><p>Within the context of the aforesaid ancillary service, the Company offers credits or loans to qualified clients. Specific terms and conditions are available here.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEALS_VOLUME[BLRD]"
+msgstr "Deals volume"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REQUIRED_LOSS[BLRD]"
+msgstr "You cannot open up a trade position without placing a Stop Loss level"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REDESIGN_PROMOTE_SLIDE_HEADER_2[BLRD]"
+msgstr "Manage your trades conveniently"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REDESIGN_PROMOTE_SLIDE_TEXT_2[BLRD]"
+msgstr "Now you can open or amend existing trades directly from the Active Trades block on your homepage."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REDESIGN_PROMOTE_SLIDE_TEXT_3[BLRD]"
+msgstr "Open trades and refer back to your frequently searched instruments with ease from our new search menu."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REDESIGN_PROMOTE_SLIDE_TEXT_4[BLRD]"
+msgstr "We've added smart instrument sorting which will allow you to find new trading opportunities quickly."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_RESTRICTION_WITH_PARAMS[BLRD]"
+msgstr "<p>Your deal with multiplier @1 requires @2 margin. Your available margin is @3 and is <span class=\"bold\">insufficient to perform this transaction</span>.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HIGH_FORCE_LOSS_PRICE[BLRD]"
+msgstr "We cannot open a deal with the set parameters of Stop Loss.<br>We have to set StopLoss on @1 (@2) by regulations.<br>Open a deal with StopLoss @3?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_RESTRICTION_WITH_PARAMS_V2[BLRD]"
+msgstr "<p>You cannot open a deal with multiplier ×@1 as you have not enough margin.</p><p>Libertex is licensed to provide additional facility (credit) for trading to its qualified clients.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LOAN_VANTAGES[0][BLRD]"
+msgstr "Possible losses cannot exceed trade amount"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TAP_CALCULATE_CONDITIONS[BLRD]"
+msgstr "To apply tap calculate conditions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREDIT_FACILITY_APPROVED_V2[BLRD]"
+msgstr "Additional Facility Approved"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_RESTRICTION_WITH_PARAMS_INCREASE[BLRD]"
+msgstr "<p>To increase the deal with multiplier @1 requires @2 margin. Your available margin is @3 and is <span class=\"bold\">insufficient to perform this transaction</span>.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ADDITIONAL_FACILITY_RESTRICTION_WITH_PARAMS_REINVEST[BLRD]"
+msgstr "<p>To reinvest profit into the deal with multiplier @1 requires @2 margin. Your available margin is @3 and is <span class=\"bold\">insufficient to perform this transaction</span>.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXTEND_CREDIT_FACILITY_REINVEST[BLRD]"
+msgstr "<p>To reinvest profit into the deal with multiplier @1 requires @2 margin. Your available credit facility is @3 and is insufficient to perform this transaction.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXTEND_CREDIT_FACILITY_INCREASE[BLRD]"
+msgstr "<p>To increase the deal with multiplier @1 requires @2 margin. Your available credit facility is @3 and is insufficient to perform this transaction.</p><p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCOMPLETE_APPLICATION_FOR_TRANSFER_FUNDS[BLRD]"
+msgstr "We are waiting for confirmation of your payment from payment system to complete funding of your account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "USER_TEMPORARY_DELETED[BLRD]"
+msgstr "Your login has been blocked. Contact support service @1."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LIBERTEX_LICENSED_TO_PROVIDE_CREDIT[BLRD]"
+msgstr "<p>Libertex is licensed to extend a credit facility to qualified clients solely for the purposes of carrying out transactions on financial instruments.</p><p>Click on ”Apply” to accept.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "HEADER_AGREE_TO_PROCESSING_OF_PERSONAL_DATA[BVI][BLRD]"
+msgstr "Consent to the processing of personal data and the receipt of information/advertisements related to the data in the account registration form"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EDIT_TRADE_SETTINGS[BLRD]"
+msgstr "Edit trade settings"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INCREASE_AMOUNT_FUND_TO_COMPLETE[BLRD]"
+msgstr "Insufficient fund to increase trade amount. Fund account to complete the action"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTO_INCREASE_TRADE_AMOUNT[BLRD]"
+msgstr "Auto increase trade amount."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTO_INCREASE_TRADE_AMOUNT_TOOLTIP[BLRD]"
+msgstr "Trade amount will be increased automatically by @1% when margin call occurs."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHANGE_MILTILIER_PROMO_TITLE[BLRD]"
+msgstr "Change multiplier in an Opened Deal"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHANGE_MULTIPLIER_PROMO_BADGE[BLRD]"
+msgstr "New: Change Multiplier in an Opened Deal"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACC_CREATED[BLRD]"
+msgstr "Account created"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAKE_ACCOUNT_PRIMARY[BLRD]"
+msgstr "Make account primary"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FUND_ACCOUNT_NOW[BLRD]"
+msgstr "Fund account now"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "RECOMMEND_TO_DOWNLOAD_NATIVE_APPS[BLRD]"
+msgstr "For the better trading experience we recommend you to download native apps."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WANT_TO_TRADE[BLRD]"
+msgstr "Want to trade?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WANT_TO_TRADE_DESC[BLRD]"
+msgstr "Trading is possible only in Libertex account. Would do you like to switch?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_IN_LIBERTEX[BLRD]"
+msgstr "Trade in Libertex"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_NUMBER[BLRD]"
+msgstr "Account number"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PRIMARY_ACCOUNT[BLRD]"
+msgstr "Primary account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REQUEST_CONTACT_CS_HACKED[BLRD]"
+msgstr "We've received a withdrawal request from your account. If it wasn't you please cancel the request and contact our Customer support."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DESC_HANDWRITTEN_NOTE_BANK_CARD[BLRD]"
+msgstr "I, (name), the owner of the bank card №... allow (your name) to use the card for funding the account №... opened in the company. Date, Signature"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOTE_3RD_PARTY_DOCS[BLRD]"
+msgstr "Deposits from 3rd party accounts are strictly prohibited unless authorized from said party. Since you've used payment details of a 3rd party to deposit into your account, we kindly ask you to provide the ID document and assignment of a 3rd party who authorized the payment:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DESC_HANDWRITTEN_NOTE_BANK_WIRE[BLRD]"
+msgstr "I (name) have replenished account № ..., opened in the сompany, I authorize (your name) to use the funds at his own discretion, and also to withdraw these funds from the account. Date Signature"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_ARE_PRO_CLIENT_DESC[BLRD]"
+msgstr "You have been qualified as a professional trader and now are able to trade without any limitations."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADE_LIKE_A_PRO[BLRD]"
+msgstr "Application for change of client status"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CHOOSE_YOUR_DOC_TYPE_PRO_CLIENT_DESC[BLRD]"
+msgstr "<span class=\"important\">Note:</span> Please provide a document(s) from Libertex or other providers that reflect sufficient trading activity for the last 12 months."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LIBERTEX_TRADING_NOTIFICATIONS[BLRD]"
+msgstr "Libertex trading notifications"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LIBERTEX_DEPOSIT[BLRD]"
+msgstr "Libertex trading account for deposit"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LIBERTEX_BALANCE[BLRD]"
+msgstr "Libertex account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INDEXES[SH][BLRD]"
+msgstr "Indices"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DOWNLOAD_TRADING_TERMINAL[BLRD]"
+msgstr "<a href=\"@1\" target=\"_blank\">Download trading terminal</a> and login with generated credentials:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "REAL_ACCOUNTS[BLRD]"
+msgstr "Real <span class=\"account\">accounts</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEMO_ACCOUNTS[BLRD]"
+msgstr "Demo <span class=\"account\">accounts</span>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_REAL_ACCOUNT[SH][BLRD]"
+msgstr "Create real"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_DEMO_ACCOUNT[SH][BLRD]"
+msgstr "Create demo"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_FUNDS[BLRD]"
+msgstr "Bonus funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEPOSIT_ACCOUNT[BLRD]"
+msgstr "Deposit account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_PLATFORMS[BLRD]"
+msgstr "Trading platforms"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PRACTICE_WITH_DEMO_DESC[BLRD]"
+msgstr "You are still running your real account session.<br />Switch to demo if you wish to practice"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_TO_REAL_ACCOUNT[BLRD]"
+msgstr "Switch to real account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_TO_REAL_ACCOUNT_DESC[BLRD]"
+msgstr "If you wish to trade with real funds – please<br />switch to real account and invest real funds."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SHOULD_CHANGE_PRIMARY_TO_TRADE_DEMO[BLRD]"
+msgstr "Your @1 account is currently set as <span class=\"badge-primary\">Primary</span>. You need to switch primary account to Libertex to be able to trade on Libertex demo account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "SWITCH_PRIMARY_TO_LIBERTEX[BLRD]"
+msgstr "Switch primary account to Libertex?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_SIGNALS_PROMO_DESC[BLRD]"
+msgstr "Why do I need signals?<ul class=\"list\"><li>accuracy up to 70%</li><li>20 years experience in financial markets</li><li>over 30 million traders trust Trading Central</li><li>significantly saves your time</li></ul>\n"
+"How to use:<ul class=\"list\"><li>search for a tool with an icon</li><li>press the signal button</li><li>open a deal and earn</li></ul>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NEW_ACCOUNT_CREATED[NMP][BLRD]"
+msgstr "Your @1 account has been created. Now you can fund your account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "FROM_ACCOUNT[BLRD]"
+msgstr "From account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TO_ACCOUNT[BLRD]"
+msgstr "To account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_PLATFORM_ACCOUNT_REAL[BLRD]"
+msgstr "You are about to create @1 trading account. This account is using real money. To trade on it - you need to download @2 terminal. Would you like to create it?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_PLATFORM_ACCOUNT_DEMO[BLRD]"
+msgstr "You are about to create @1 account. This account is using virtual money. You can use it for the learning purpose. To use it - you need to download @2 terminal. Would you like to create it?"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOUR_ACCOUNT_CREATED[BLRD]"
+msgstr "Your @1 account created. Now you can download @2 trading platform and check your email for credentials and further instructions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NOT_ENOUGH_MONEY_FOR_TRANSFER[BLRD]"
+msgstr "Only @1 available for transfer on this account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAKE_DEPOSIT_TO_USE_INTERNAL_TRANSFERS[BLRD]"
+msgstr "To use internal transfers you need to have at least one funded account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_NUMBER[SH][BLRD]"
+msgstr "Account No."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INTERNAL_TRANSFERS_DESC[BLRD]"
+msgstr "There is no commission when you transfer money between your accounts"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_TRADING_NOTIFICATIONS[BLRD]"
+msgstr "@1 trading notifications"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_DEPOSIT[BLRD]"
+msgstr "@1 trading account for deposit"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_BALANCE[BLRD]"
+msgstr "@1 account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_ACCOUNT_FUNDED[BLRD]"
+msgstr "@1 account funded"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_ACCOUNT_FUNDED_TEXT[BLRD]"
+msgstr "Now you can check @1 credentials and download @1 app to start trading."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_HAVE_TRADING_ACCOUNTS[BLRD]"
+msgstr "You have @1 trading accounts"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "YOU_HAVE_ACCOUNTS[BLRD]"
+msgstr "You have @1 accounts"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_DESCRIPTION[MT4_INSTANT][BLRD]"
+msgstr "<p>The most popular trading platform with a wealth of functionality for market analysis and trading operations</p><p>This account gives full control over the price of the deal</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_DESCRIPTION[MT5_MARKET][BLRD]"
+msgstr "<p>The latest version of the MetaTrader platform. Great comfort and high speed of trading operations, economic calendar and many indicators for market analysis</p><p>This account is for those who want to trade within high volatility time periods</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_DESCRIPTION[MT5_INSTANT][BLRD]"
+msgstr "<p>The latest version of the MetaTrader platform. Great comfort and high speed of trading operations, economic calendar and many indicators for market analysis</p><p>This account gives full control over the price of the deal</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PLATFORM_DESCRIPTION[MT4_MARKET][BLRD]"
+msgstr "<p>The most popular trading platform with a wealth of functionality for market analysis and trading operations</p><p>This account is for those who want to trade within high volatility time periods</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CREATE_DEMO_ACCOUNT[BLRD]"
+msgstr "Create demo account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ENABLE_TRADE_ALERTS[BLRD]"
+msgstr "Enable trade alerts"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ENABLE_TRADE_ALERTS_DESC[BLRD]"
+msgstr "to be notified about important updates of your trade positions when you're away from the app"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAX_INCENTIVE_REACHED_TITLE[BLRD]"
+msgstr "Deposit to get more bonus"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAX_INCENTIVE_REACHED_TEXT[BLRD]"
+msgstr "You are about to exceed maximum bonus funding ratio. Read <a href=\"@1\" target=\"_blank\">more info</a>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NO_BONUS_TITLE[BLRD]"
+msgstr "You are ran out of bonus"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NO_BONUS_TEXT[BLRD]"
+msgstr "Deposit to get more bonuses"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NO_REAL_FUNDS_TITLE[BLRD]"
+msgstr "You are ran out of real funds"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EMPTY_ACCOUNT[BLRD]"
+msgstr "The account balance is @1. Choose another account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "MAX_INCENTIVE_REACHED_ERROR[BLRD]"
+msgstr "Only @1 maximum for transfer on this account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_FUNDS_COMPENSATION[BLRD]"
+msgstr "Bonus funds compensation"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRANSFERRED_TO_ACCOUNT[BLRD]"
+msgstr "Transferred to account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WITHDRAWN_FROM_ACCOUNT[BLRD]"
+msgstr "Withdrawn from account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_REPORT[BLRD]"
+msgstr "Trading report"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CAN_USE_REAL_MONEY[BLRD]"
+msgstr "You can use real money for trading or withdraw them."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_ACCOUNT[BLRD]"
+msgstr "Bonus account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_MONEY_BALANCE[BLRD]"
+msgstr "Bonus money balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_MONEY[BLRD]"
+msgstr "Bonus money"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "CAN_USE_BONUS_MONEY[BLRD]"
+msgstr "Bonus money can be used in trades, but no more than 20% of each deal. All profits earn with bonus money are yours."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_PROGRAMS[BLRD]"
+msgstr "Bonus programs"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_DESCRIPTIONS_DEPOSIT_INTEREST[BLRD]"
+msgstr "Deposit Interest on cash balance on all your trading accounts and in deals multiplied to interest rate."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "NEXT_PAYMENT_DATE_DESCRIPTION[BLRD]"
+msgstr "Interest will be credited to real money in bonus account. You will be able to withdraw it or transfer to trading account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_DESCRIPTION_CASHBACK_PROGRAMS[BLRD]"
+msgstr "@1 can be redeemed to real money according to your trading activity."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_ACCOUNT_BALANCES[BLRD]"
+msgstr "Real money: @1, Bonuses: @2"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INTEREST_DEPOSIT_RULES[BLRD]"
+msgstr "<p>Our Interest on Deposits scheme is a system whereby Libertex clients can accrue interest on their trading account deposits, which they then receive as a balance credit. Register for this unique scheme and receive the following benefits:<br>\n"
+"• We will give you a personal USD account to protect your money from inflation;<br>\n"
+"• When you add funds to your account for the first time, this triggers the start of a Honeymoon Period during which interest accumulates at a fixed rate.</p>\n"
+"<h4>HOW THE SCHEME WORKS</h4>\n"
+"<p>All Libertex clients making their first deposit of $5000 or more are eligible for our Interest on Deposits scheme. During the Honeymoon Period, your account balance will accumulate interest. The idea behind the Honeymoon Period is to make your first months of trading with Libertex as pleasant an experience as possible.</p>\n"
+"<h4>Honeymoon Period. Percentage rate of interest</h4>\n"
+"<p>The Honeymoon Period runs for three months, counting from the date of your first Trading Account deposit of $5000 or more. Interest will begin accruing automatically.<br/>\n"
+"During the Honeymoon Period, the rate of interest is calculated as follows:</p>\n"
+"<table>         <tr>             <th>Deposit amount</th>             <th>Interest rate</th>         </tr>         <tr>             <td>From $5000 to $10,000</td>             <td>9% APR</td>         </tr>         <tr>             <td>From $10,000 to $25,000</td>             <td>10% APR</td>         </tr>         <tr>             <td>From $25,000 to $50,000</td>             <td>12% APR</td>         </tr>     </table>\n"
+"<h4>How interest is calculated and paid out</h4>\n"
+"<p>Interest is calculated and applied daily on the account balance as of 21:00 GMT. The base on which interest is calculated is the account's Equity as it stands at the moment of calculation, i.e. the total remaining balance of all of the client's Trading Accounts, plus any paper profit and any paper losses and/or end-of-day bonuses.<br/>\n"
+"Once every month, any interest accrued is paid out automatically in USD on the same calendar day of the month on which the client registered for the scheme, which starts one calendar month after his or her initial registration. On a month that has fewer days than the value of the calendar day on which the interest is due to be paid out, payment shall be made on the first day of the following month.<br/>\n"
+"For example:<br/>\n"
+"1) If you registered for the scheme on 30th May, your first interest payment shall be made on 30th June;<br/>\n"
+"2) if you registered for the scheme on 31st May, June having 30 days, you shall receive your first interest payment on 1st July.<br/>\n"
+"Clients benefiting from the Honeymoon Period interest rate of 9% APR shall receive their interest in the form of a single lump sum payment upon expiry of said Honeymoon Period.</p>\n"
+"<h4>Withdrawing your interest</h4>\n"
+"<p>The client is entitled to use any interest received however he or she sees fit, provided that this does not contravene the rules governing the account type in question.</p>\n"
+"<h4>Registering for the scheme</h4>\n"
+"<p>Clients making their first Trading Account deposit of $5000 or more are automatically registered for the Interest on Deposits scheme.</p>\n"
+"<h4>Further details</h4>\n"
+"<p>Libertex is not a bank or financial institution: it does not accept cash deposits for safekeeping, nor does it participate in illegal money laundering activities of any kind. The Interest on Deposits scheme was created exclusively for Libertex clients as part of our efforts to ensure that they benefit from the best and most favourable trading terms available.<br/>\n"
+"As such, Libertex reserves the right to exclude any individual from the scheme without justification or explanation.<br/>\n"
+"The Interest on Deposits scheme is classified as a Libertex client incentive initiative. Any decision to admit/refuse to admit a given client to the scheme shall be made unilaterally at the sole discretion of Libertex.<br/>\n"
+"Libertex reserves the right to disqualify or alter the rate of interest applicable to individual, all, or select participating clients at any time.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WELCOME_BONUS_RULES_TITLE[BLRD]"
+msgstr "The Welcome Bonus Terms"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WELCOME_BONUS_RULES[BLRD]"
+msgstr "<h4>What is the Welcome Bonus?</h4>\n"
+"<p>The Welcome Bonus is a money bonus that can be accrued to a client of Forex Club International Limited (Libertex) when the client funds his or her trading account for the first time. The Welcome Bonus can be redeemed by a client performing trading operations.</p>\n"
+"<h4>How to get the Welcome Bonus?</h4>\n"
+"<p>To get the Welcome Bonus the client should:<br/>\n"
+"Pass the registration procedure;<br/>\n"
+"Fund the trading account for the first time with an amount not less than a specified sum.</p>\n"
+"<h4>How to convert the bonus into real money</h4>\n"
+"<p>The client trades against any instrument and pays corresponding brokerage fees. In paying a fee, a percentage of the fee amount (here denoted the “redeeming speed”) is converted to real monies. This clause is applicable for trading against any instrument except cryptocurrencies.</p>\n"
+"<p> Every day at 21:00 UTC Libertex analyses the sum of the fee paid and calculates the portion of the bonus converted. When this part reaches a certain percentage of the bonus earned (also known as a payment chunk), Libertex pays the converted part to the client’s trading account. The client is then entitled to withdraw this money or to use it for further trading.<br/>\n"
+"To convert the Welcome bonus completely to real money, the conversion described above should be undertaken within a given period. Libertex will cancel that part of the bonus not redeemed at the end of this period.</p>\n"
+"<p> The client can check the unconverted part of the bonus and the time left to redeem the bonus at all times via the Web or mobile application.<br/> \n"
+"Please note: the maximum bonus size, the redeeming speed, the payment chunk, the conversion period as well as the minimum deposit amount are subject to change. </p>\n"
+"<h4>Example</h4>\n"
+"<p>For example, the proposition includes:<br/>\n"
+"100% of your first deposit as the Welcome Bonus;<br/>\n"
+"10% redeeming speed;<br/> 2% payment chunks;<br/>\n"
+"90 days conversion period.<br/>\n"
+"You have made your first deposit of USD 1,000. You gain USD 1,000 as the Welcome Bonus. Now you need to convert it into real money. For the next two days, you actively trade currencies, indices, and oil. Every day at 21:00 UTC the system analyses the sum of the brokerage fee paid by you and calculates the part of the bonus converted. For example, by the end of the second day, you have been charged USD 200 in brokerage fees.<br/>\n"
+"With a 10% redeeming speed, this means you have redeemed USD 20 of the Welcome Bonus. At 21:00 UTC the system detects you have reached your first 2% payment chunk. Libertex immediately pays USD 20 to your trading account. You are free to use this money for trading or to withdraw it. By further trading, you can convert other chunks of your Welcome Bonus the same way. </p>\n"
+"<h4>Additional details</h4>\n"
+"<p> Libertex does not conduct banking operations, does not offer a deposit account and is not involved in illegal money laundering schemes. The Welcome Bonus is strictly reserved for clients of Libertex to provide them with better conditions for trading.<br/>\n"
+"In this regard, Libertex is entitled to refuse to grant of the Welcome Bonus to certain clients or groups of clients, as well as to cancel or change these Terms.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "BONUS_PROGRAM_HEADER_WELCOME_BONUS[BLRD]"
+msgstr "Welcome bonus rules"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INTEREST_RATE_DESCRIPTION[BLRD]"
+msgstr "Interest rate is applicable to cash balance on all your trading accounts including money in deals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING[REPORT][BLRD]"
+msgstr "Trading"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTO_TRANSFER_DESCRIPTION[BLRD]"
+msgstr "Automatically transfer real money from bonus account."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRANSFER_ON_ACCOUNT[BLRD]"
+msgstr "Transfer to account"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTOMATICALLY_TRANSFER_FUNDS[BLRD]"
+msgstr "Automatically transfer funds to your trading account:"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "ACCOUNT_BALANCE[BLRD]"
+msgstr "Account balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "AUTO_TRANSFER_ENABLE_INSTRUCTION[BLRD]"
+msgstr "Turning this switcher on will automatically transfer all your bonus funds to the trading account of your choice."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LOYALTY_PROGRAM_RULES[BLRD]"
+msgstr "<p>The loyalty programme is devoted to providing better conditions to clients with higher trading and exchange volumes and trading activity. The conditions are determined by the client status level.</p>  <h4>1. How to get status level</h4> <p>1.1 Status level is granted based on:<br> • Client's balance or<br> • Status points during the calendar month. Status points are charged for trading.</p>  <p>1.2 Status level can be granted:<br> • after deposit in case of deposit any day of the month, or <br> • at 9 pm GMT any day of the month.</p>  <h4>2. Status level duration</h4> <p>2.1 Status level is active until the end of the calendar month following the month you receive the status.<br> 2.2 At the last day of the month following the month of status acquisition or prolongation, status can be prolonged until the end of next month, increased or decreased, depending on:<br> • Client's balance or<br> • Amount if status points for this calendar month.</p>  <h4>3. Active status level</h4> <p>3.1 Active status level information is indicated in the client account section<br> 3.2 Sum of funds or status points, required to achieve status levels, are reflected in the client account section</p>  <h4>4. Examples</h4> <h4>4.1 Getting status based on deposit</h4> <p>If you deposit your account in the middle of June and your balance is enough to get a higher status level, it will be granted within a couple of minutes after deposit. The new status level will be active until the end of July, even if your balance decreases.</p>  <h4>4.2 Getting status based on status points</h4> <p>If you are an active trader and on the 20th of February in the morning sum of your status points for February is enough to get a higher status. This day at 9 pm GMT you will be granted higher status, even if your total balance is not enough for this higher status.</p>  <h4>4.3 Confirming the status based on the balance</h4> <p>Assuming that your current status is Gold, but market volatility in a current month didn't let you trade actively, and the amount of your status points is not enough to increase your status to Platinum. And your balance is enough for Gold status only. In this case, the Gold status will be prolonged for you until the end of next month.</p>  <h4>4.4 Confirming the status based on status points amount</h4> <p>Assuming that your status is Gold, and you traded actively in this month and earned $3000, but withdrawn biggest part of the funds, so that your balance is not enough to confirm Gold status. However, your status points amount is enough for Gold status. In this case, the Gold status will be prolonged for you until the end of next month.</p>  <h4>4.5 Decreasing status</h4> <p>Assuming that your status is Platinum, but you didn't have the opportunity to trade actively in the current month and your status points amount is enough only for Silver status level. Your total balance is equivalent to Gold status. In this case, on the last day of the current month at 9 pm GMT, you will be granted Gold status until the end of the next month.</p>"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PUSH_PROMOTE_AFTER_DEAL_TEXT[BLRD]"
+msgstr "to stay informed about important updates on your trades!"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PUSH_PROMOTE_AFTER_DEPOSIT_TEXT[BLRD]"
+msgstr "Your account is now <b>funded</b>, it's time to enable notifications in order <b>not to miss</b> important <b>updates</b> on your trades."
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TO_TRADING_BALANCE[L][BLRD]"
+msgstr "to trading balance"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "TRADING_VOLUME[L][BLRD]"
+msgstr "trading volume"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "PREMIUM_SIGNALS[STATUS_BENEFIT][BLRD]"
+msgstr "Premium trading signals"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "LEVERAGE_CHANGE[STATUS_BENEFIT][BLRD]"
+msgstr "Multiplier change for open deals in mobile application"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "DEALS_BY_PHONE[STATUS_BENEFIT][BLRD]"
+msgstr "Deals by phone"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "INDIVIDUAL_TRADING_CONDITIONS[STATUS_BENEFIT][BLRD]"
+msgstr "Individual trading conditions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "EXCLUSIVE_TRADING_CONDITIONS[STATUS_BENEFIT][BLRD]"
+msgstr "Exclusive trading conditions"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WEB_PUSH_PROMOTE_TITLE[BLRD]"
+msgstr "Stay up-to-date with your trades"
+
+# MIP-28510 Supported regulator terminology for BLRD broker
+msgid "WEB_PUSH_PROMOTE_TEXT[BLRD]"
+msgstr "We use push notifications to send you important updates on your trades. You can always disable them in your account Settings."
+
+# MIP-28404
+msgid "GO_TRADE[BLRD]"
+msgstr "Trade"
+
+# MIP-28510
+msgid "TRADER[BLRD]"
+msgstr "Trader"
+
+# MIP-28510
+msgid "SELL[A][BLRD]"
+msgstr "Sell"
+
+# MIP-28510
+msgid "BUY[A][BLRD]"
+msgstr "Buy"
+
+# MIP-28510
+msgid "MOOD_OF_INVESTORS[BLRD]"
+msgstr "Trader sentiment"
+
+# MIP-28510
+msgid "STOCKS[BLRD]"
+msgstr "Stocks"
+
+# MIP-28510
+msgid "TRADERS_TALKING[BLRD]"
+msgstr "What traders say about us"
+
+# MIP-28420 Changes in bonus account section
+msgid "TRADABLE_BONUS[BLRD]"
+msgstr "Tradable bonus"
+
+# MIP-28420 Changes in bonus account section
+msgid "BONUS_DESCRIPTION_TRADABLE_BONUSES[BLRD]"
+msgstr "Tradable bonus can be used for trading and generating profit, but cannot be directly withdrawn from users’ accounts."
+
+# MIP-28420 Changes in bonus account section
+msgid "BONUS_DESCRIPTION_CASHBACK_BONUS[BLRD]"
+msgstr "You get back 10% of all trading commissions paid in the form of the bonus converted into real money."
+
+# MIP-28420 Changes in bonus account section
+msgid "TRADABLE_BONUS_RULES_TITLE[BLRD]"
+msgstr "Rules governing the receipt and use of bonus funds"
+
+# MIP-28420 Changes in bonus account section
+msgid "TRADABLE_BONUS_RULES[BLRD]"
+msgstr "<h4>What are bonus funds?</h4> <p>Bonus funds (bonuses) are the funds that can be used for trading and generating profit, but cannot be directly withdrawn from users’ accounts.</p> <h4>How do I get a bonus?</h4> <p>Bonuses are given for participation in the company’s various bonus programs and campaigns, the details of which are provided by the company on its website or by other means.</p> <h4>What is the maximum amount of bonus funds I can have on my account?</h4> <p>The maximum amount of bonus funds shall not exceed 20% of the total trading account balance for Libertex accounts and 30% of the total trading account balance for Metatrader accounts.</p> <p>In the event that the client increases/decreases his or her trading account balance, the remaining amount of bonus funds available for trading shall be adjusted automatically.</p> <p>Open positions are not taken into account when calculating the ratio of real funds to bonus funds.</p> <h4>How do we calculate the remaining amount of any bonus funds involved in an open trade?</h4> <p>The trade shall first be backed by real funds, and then by bonus funds.</p> <h4>What happens to my bonus funds if I withdraw my money from the terminal?</h4> <p>When you withdraw funds from the terminal, you will lose your bonus funds.</p>"
+
+# MIP-28534
+msgid "BONUSES[REPORT][BLRD]"
+msgstr "Премии"
+
+# MIP-28534
+msgid "BONUSES_REPORT[BLRD]"
+msgstr "Bonuses report"
+
+# MIP-28497
+msgid "POSITION_REACHED_INFO[BLRD]"
+msgstr "You will receive a push notification when the profit or loss of your trade reaches a certain level."
+
+# 
+msgid "DEPOSIT"
+msgstr "Deposit"
+
+# MIP-29477
+msgid "UPDATE_DEMO_BALANCE[BLRD]"
+msgstr "Update demo balance"
+
+# MIP-29477
+msgid "UPDATE_DEMO_BALANCE_HINT[BLRD]"
+msgstr "Enter the amount by which you want to update the balance. You can enter a negative number to subtract from the balance."
+
+# MIP-29477
+msgid "UPDATE_DEMO_BALANCE_TY[BLRD]"
+msgstr "Balance of demo account was successfully updated"
+
+# MIP-30195 A/B test Hide commissions for Cyprus
+msgid "TRADE_DETAILS"
+msgstr "Trade details"
+
+# MIP-30353 Change localizations in BLRD Libertex app	
+msgid "ACCOUNT_CREATED_EMPTY_STATE[BLRD]"
+msgstr "@1 account is created. To begin the use of that you should fund the account. The links for @1 platform and credentials are below."
+
+# MIP-30366
+msgid "INCREASE_OR_REVERSE_TRADE[BLRD]"
+msgstr "Increase or reverse trade to improve the situation"
+
+# MIP-30366
+msgid "FEE_FOR_INCREASE[BLRD]"
+msgstr "Commission for increasing trade amount"
+
+# MIP-30366
+msgid "TRADE_AT_RISK_DO_TO_IMPROVE[BLRD]"
+msgstr "The trade is at risk of being closed. \n"
+"To improve the situation, you can:\n"
+"<br />1) increase the amount \n"
+"<br /><span class=\"trade-at-risk-do-change-direction\">2) reverse the direction </span>"
+
+# MIP-30366
+msgid "TRADE_AT_RISK_DO_INCREASE[BLRD]"
+msgstr "The trade is at risk of being closed. To improve the situation, you can increase the amount"
+
+# MIP-30366
+msgid "REVERSE_TRADE[BLRD]"
+msgstr "Reverse trade"
+
+# MIP-30366
+msgid "ARE_YOU_SURE_TO_WANT_TO_REVERSE_TRADE[BLRD]"
+msgstr "Are you sure you want to reverse direction of the trade?"
+
+# MIP-30366
+msgid "REVERSE_TRADE_SUCCESS[BLRD]"
+msgstr "Trade direction successfully reversed"
+
+# MIP-30366
+msgid "REVERSE_AT_RISK_WARNING[BLRD]"
+msgstr "Please note that after the reverse, the trade will still be at risk of being closed due to the current price's proximity to the closing level"
+
+# MIP-30366
+msgid "REVERSE_DIRECTION[BLRD]"
+msgstr "Reverse direction"
+
+# MIP-30366
+msgid "COMMISSION_FOR_REVERSING_TRADE[BLRD]"
+msgstr "Commission for reversing trade direction:"
+
+# MIP-30366
+msgid "FLOATING_FEE_FOR_REVERSING_TRADE[BLRD]"
+msgstr "Commissions for reversing a trade direction (may vary depending on the market situation)"
+
+# MIP-30366
+msgid "TRADE_VOLUME[BLRD]"
+msgstr "Trade volume"
+
+# MIP-30898 Incorrect Libertex notification
+msgid "INCREASE_TRADE_NO_REVERSE[BLRD]"
+msgstr "Increase trade to improve the situation"
+
+# MIP-30924 Edit a text on Libertex platform
+msgid "CFD_NOTATION_HIDE_COMM[BLRD]"
+msgstr "Trading service commission may be higher during high volatility or low liquidity periods for the corresponding asset."
+
+# 
+msgid "GGGG_TEST_TOKEN"
+msgstr "GGGG_TEST_TOKEN"
+
+# MIP-31548 Add "Fast trading" module to create new deal
+msgid "TRADE_1[BLRD]"
+msgstr "Trade"
+
+# MIP-31328 Add "Fast trading" module to create new deal
+msgid "CONFIRMATION_TRADE_OPENING[BLRD]"
+msgstr "You'll be asked to confirm the transaction when opening a trade."
+
+# MIP-31328 Add "Fast trading" module to create new deal
+msgid "CONFIRMATION_TRADE_CLOSING[BLRD]"
+msgstr "You'll be asked to confirm the transaction when closing a trade."
+
+# MIP-30587
+msgid "FEE_FOR_MULT_CHANGE[BLRD]"
+msgstr "Commission for multiplier change"
+
+# MIP-30587
+msgid "MULT_CHANGE_INFO[BLRD]"
+msgstr "By changing your multiplier on active trades, you can impact your potential risk on trades that are already open. When you change your multiplier, your trading result up to that moment remains unchanged."
+
+# MIP-30587 - The multiplier of the trade position in Dow Jones was increased from 1 to 50
+msgid "MULT_CHANGE_SUCCESS[BLRD]"
+msgstr "The multiplier of the trade position in @1 was changed from @2 to @3"
+
+# MIP-30587
+msgid "LEVERAGE_CHANGE_ALL[STATUS_BENEFIT][BLRD]"
+msgstr "Multiplier change for open deals"
+
+# MIP-31339 Increase the deal using "Fast trading" module (mobile)	
+msgid "WANT_TO_INCREASE[BLRD]"
+msgstr "Are you sure you want to increase a deal?"
+
+# MIP-31339 Increase the deal using "Fast trading" module (mobile)	
+msgid "CONFIRMATION_TRADE_INCREASING[BLRD]"
+msgstr "You'll be asked to confirm the transaction when increasing a trade."
+
+# MIP-31352 Add refer a friend program + copy link + RaF rules (mobile)	
+msgid "GET_PERCENT_REWARD[BLRD]"
+msgstr "Get @1 reward"
+
+# MIP-31352 Add refer a friend program + copy link + RaF rules (mobile)	
+msgid "BONUS_DESCRIPTIONS_RAF[BLRD]"
+msgstr "Share the link and get @1 commission paid by people whom you invited. The more friends you invite the more reward you earn."
+
+# MIP-31352 Add refer a friend program + copy link + RaF rules (mobile)
+msgid "RAF_RULES[BLRD]"
+msgstr "<h4>How to get rewards</h4>\n"
+"<p>Programme participants receive 15% of the trading commission paid by the clients who register using the participant’s personalised link.</p>\n"
+"<h4>For what period of my referrals’ trading activity will my payment be calculated?</h4>\n"
+"<p>If the new user registers using your link, you will earn and receive payment for six months from the moment the referral first opens a trade.</p>\n"
+"<h4>How many friends can you refer as part of the “Refer a Friend” programme? </h4>\n"
+"<p>There is no restriction on the number of friends you are allowed to refer.</p>\n"
+"<h4>When will I receive payment?</h4>\n"
+"<p>Any payment due shall be credited to the referring client’s bonus account on the first day of the calendar month that follows the month when the friends’ trading activity took place. You can set up the automatic transfer of these funds to your trading account or save them to your bonus account.</p>\n"
+"<h4>How can I find out how many people have registered using my link?</h4>\n"
+"<p>To find out how many people have registered on the platform using your link, visit the “Refer a Friend” tab on the Libertex platform. This tab shows the total number of clients who have registered via your link.</p>\n"
+"<h4>How do I find out how much I will be paid for my participation in the programme?</h4>\n"
+"<p>To find out how much you will be paid for your participation in the “Refer a Friend” programme in the current month, simply check the “Refer a Friend” tab on the Libertex platform. This tab details the amount of reward you are due to be paid on the first day of the next month.</p>\n"
+"<h4>How frequently do you update the information on my personal account regarding the amount of reward due?</h4>\n"
+"<p>We update information on the reward amount due once every 24 hours at 21:00 GMT.</p>\n"
+"<h4>Further provisions: </h4>\n"
+"<p>1) The Company reserves the right to change the terms of the programme at any time.<br>\n"
+"2) The Company reserves the right to exclude any client’s account from participation in the programme, without explanation, and to remove any reward already earned by that client.<br>\n"
+"3) A single client may not create multiple accounts to participate in the programme. When it is discovered that one client has created several accounts with the aim of participating in the programme, that client shall be immediately disqualified from the “Refer a Friend” programme and all rewards earned by that client shall be automatically forfeited.</p>"
+
+# MIP-32047 Improvements from Options Demo
+msgid "TO_TRADE[BLRD]"
+msgstr "Trade"
+
+# MIP-32047 Improvements from Options Demo
+msgid "TRADE_OPTIONS[BLRD]"
+msgstr "Trade options"
+
+# MIP-32047 Improvements from Options Demo
+msgid "NEW_TRADE[BLRD]"
+msgstr "New trade"
+
+# MIP-32619 [M] Restore terminal password in United Libertex
+msgid "SUCCESS_RESTORE_TERMINAL_PASSWORD[BLRD]"
+msgstr "A new password to trade account @1 has been sent to your email address.<br><br>We recommend you to change the automatically-generated password immediately after you have entered the terminal."
+
+# MIP-32756
+msgid "REAL_MONEY_VALUE[BLRD]"
+msgstr "Real money: @1"
+
+# MIP-32756
+msgid "BONUSES_VALUE[BLRD]"
+msgstr "Bonuses: @1"
+
+# MIP-31438 Close account via United Libertex
+msgid "CLOSE_ACCOUNT[BLRD]"
+msgstr "Close account"
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "TRADING_IDEAS_DEFINITION[BLRD]"
+msgstr "<span class=\"text-orange\">Инвестиционные идеи</span> - это набор инструментов, позволяющий одновременно открывать несколько позиций в соответствии с актуальной реальной инвестиционной ситуацией."
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "NOTE_ABOUT_TRADING_IDEAS_INSTRUMENTS[BLRD]"
+msgstr "Все инвестиционные инструменты, используемые в инвестиционных идеях, предоставляются с наилучшими инвестиционными условиями."
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "WE_ARE_WORKING_TO_OTHER_IDEAS[BLRD]"
+msgstr "Мы прилагаем все усилия, чтобы предоставить вам интересные инвестиционные идеи. Вернись чуть позже."
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "TRADING_IDEAS[BLRD]"
+msgstr "Инвестиционные идеи"
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "TRADING_IDEAS_PROFIT[BLRD]"
+msgstr "Trading ideas profit"
+
+# MIP-32826 [M] Create page with list of available bundles
+msgid "READ_MORE_ABOUT_TRADING_IDEAS[BLRD]"
+msgstr "Read more about trading ideas"
+
+# MIP-31138
+msgid "TRADE_OPENED_HEADER[BLRD]"
+msgstr "Your trade has been placed"
+
+# MIP-32827 Create page to create deals from bundle
+msgid "INVESTMENT"
+msgstr "Investment"
+
+# MIP-32207
+msgid "WELCOME_REAL_SUBTITLE[BLRD]"
+msgstr "You have opened a live account.<br>Now you only need to <span data-type=\"deposit\" class=\"complete-reg a-in-text\">fund it</span>."
+
+# MIP-33171 Profit Share scheme for Libertex
+msgid "PROFIT_SHARE_FEE"
+msgstr "Profit share fee"
+
+# MIP-32839
+msgid "MAX_INCENTIVE_REACHED_TEXT_NO_LINK[BLRD]"
+msgstr "You are about to exceed maximum bonus funding ratio. Read <span class=\"read-more\">more info</span>"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "IN_GROWTH[BLRD]"
+msgstr "Buy"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "IN_DECREASE[BLRD]"
+msgstr "Sell"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "IN_GROWTH_BY_SIGNAL[BLRD]"
+msgstr "Buy by signal"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "IN_DECREASE_BY_SIGNAL[BLRD]"
+msgstr "Sell by signal"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "BUY_DEAL_DETAILS[BLRD]"
+msgstr "<span class=\"recent-trade-dir recent-trade-buy\">Bought</span> a @1 at @2"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "SELL_DEAL_DETAILS[BLRD]"
+msgstr "<span class=\"recent-trade-dir recent-trade-sell\">Sold</span> a @1 at @2"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "INVEST_PERCENT_BUY[BLRD]"
+msgstr "<span>@1% </span>buy"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "INVEST_PERCENT_SELL[BLRD]"
+msgstr "<span>@1% </span>Sell"
+
+# MIP-33749 New token for buy and sell buttons
+msgid "SWAP_PERCENT_BUY[BLRD]"
+msgstr "<span class=\"swap-direction\">buy </span>@1"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "DEAL_BUY_DIRECTION[BLRD]"
+msgstr "Buy"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "DEAL_SELL_DIRECTION[BLRD]"
+msgstr "Sell"
+
+# MIP-33749 New tokens for buy and sell buttons
+msgid "SWAP_PERCENT_SELL[BLRD]"
+msgstr "<span class=\"swap-direction\">sell </span>@1"
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "TRADING_VOLUME[BLRD]"
+msgstr "Trading volume"
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "TRADING_BALANCE[BLRD]"
+msgstr "Trading balance"
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "HOW_TO_CALCULATE_TRADING_VOLUME[BLRD]"
+msgstr "Как рассчитать объем инвестиций"
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "CALCULATE_TRADING_VOLUME_INSTRUCTION[BLRD]"
+msgstr "Представьте что вы инвестируете (открытие и закрытие, итого 2 операции) $1000 с мультипликатором 100."
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "TRADING_VOLUME_IS[BLRD]"
+msgstr "Объем инвестиций будет равен:"
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "TRADING_VOLUME_CALCULATION_NOTE[BLRD]"
+msgstr "Обратите внимание: объем инвестиций рассчитывается на один календарный месяц."
+
+# MIP-33669 Status trading volumes redesign (mobile)
+msgid "TRADING_VOLUME_CALCULATOR[BLRD]"
+msgstr "Калькулятор инвестиций"
+
+# MIP-33568
+msgid "TRANSFER_TO_USE_IN_TRADES[BLRD]"
+msgstr "Transfer to use in trades"
+
+# MIP-33568
+msgid "MAKE_DEPOSIT_TO_UNLOCK[BLRD]"
+msgstr "Make a deposit to unlock this bonus"
+
+# MIP-33171 Profit Share scheme for Libertex
+msgid "PROFIT_SHARE_DESC[BLRD]"
+msgstr "Libertex charges zero commission to open or close trades. A @1 profit share charge is taken only from profitable trades."
+
+# MIP-33568
+msgid "AVAILABLE_FUNDS_DESCRIPTION[BLRD]"
+msgstr "Own funds, can be used for trading or withdrawn"
+
+# MIP-33568
+msgid "BONUS_FUNDS_DESCRIPTION[BLRD]"
+msgstr "Bonus can be used for trading but cannot be withdrawn"
+
+# MIP-33750
+msgid "CONFIRMATION_REINVEST_PROFIT[BLRD]"
+msgstr "You'll be asked to confirm the transaction when reinvesting in a trade"
+
+# MIP-33750
+msgid "REINVEST_CONFIRMATION_TEXT[BLRD]"
+msgstr "<span class=\"col-profit\">@1</span> of profit from the current @2 trade will be reinvested in it"
+
+# MIP-34075 [DMT] Change some messages in CYPB Libertex terminal
+msgid "SUCCESS_APPLICATION_FOR_TRANSFER_FUNDS[BLRD]"
+msgstr "Your account balance has been updated."
+
+# MIP-34241
+msgid "SIGN_UP_AND_TRADE_STOCKS_AND_CURRENCIES[BLRD]"
+msgstr "<span>Sign Up and </span><span>trade </span><span>Stocks,<br>and Currencies</span>"
+
+# MIP-34260 [D] Indicators Tab for Libertex Web
+msgid "HAMEPAGE_TABS_INVEST_PERCENT_SELL"
+msgstr "<span>@1% </span>Users sell"
+
+# MIP-34260 [D] Indicators Tab for Libertex Web
+msgid "HAMEPAGE_TABS_INVEST_PERCENT_BUY"
+msgstr "<span>@1% </span>Users buy"
+
+# 
+msgid "STOCK[SH][BLRD]"
+msgstr "Stocks"
+
+# 
+msgid "CHOOSE_ACCOUNT_MODE[BLRD]"
+msgstr "Choose account type"
+
+# MIP-35007 [M] Register invest account in terminal
+msgid "FUND_AND_START_TRADING[BLRD]"
+msgstr "Fund and start trading"
+
+# MIP-35007 [M] Register invest account in terminal
+msgid "LIBERTEX_INVEST_ACCOUNT_CREATED[BLRD]"
+msgstr "Your Libertex Invest account has been created"
+
+# MIP-35007 [M] Register invest account in terminal
+msgid "FUND_ACCOUNT_AND_START_TRADING[BLRD]"
+msgstr "Fund account and start trading"
+
+# MIP-35007 [M] Register invest account in terminal
+msgid "FUND_ACCOUNT_AND_START"
+msgstr "Fund account and start"
+
+# MIP-35007 [M] Register invest account in terminal
+msgid "YOUR_DEMO_AND_REAL_ACCOUNT_CREATED[BLRD]"
+msgstr "Your Demo and Real account have been created"
+
+# MIP-35012 [M] Add invest account to "accounts" pages
+msgid "LIBERTEX_ACCOUNTS[BLRD]"
+msgstr "Libertex accounts"
+
+# MIP-35012 [M] Add invest account to "accounts" pages
+msgid "OTHER_ACCOUNTS[BLRD]"
+msgstr "Other accounts"
+
+# MIP-35439 [DM] Final register invest account in terminal (+social)
+msgid "CHOOSE_ACCOUNT[BLRD]"
+msgstr "Choose account"
+
+# MIP-35439 [DM] Final register invest account in terminal (+social)
+msgid "TRADE_FROM_CHART[BLRD]"
+msgstr "Trade from the chart"
+
+# 
+msgid "TRADE_AMOUNT[BLRD]"
+msgstr "Начальный объем"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "CFD_ACCOUNTS[BLRD]"
+msgstr "CFD accounts"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "CHOOSE_ACCOUNT_INVEST_DESCRIPTION[BLRD]"
+msgstr "An investment account lets you have a portfolio with no fees and no SWAPs. Great conditions! <span class=\"a\" data-account-platform=\"invest\">Learn more</span>"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "CHOOSE_ACCOUNT_CFD_DESCRIPTION[BLRD]"
+msgstr "A CFD account allows you to trade Gold, Bitcoin, Forex, Indices and other instruments with a multiplier. <span class=\"a\" data-account-platform=\"invest\">Learn more</span>"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "CHOOSE_ACCOUNT_CFD_DESCRIPTION_NO_CRYPTO[BLRD]"
+msgstr "A CFD account allows you to trade Gold, Forex, Indices and other instruments with a multiplier. <span class=\"a\" data-account-platform=\"invest\">Learn more</span>"
+
+# MIP-35730
+msgid "RISK_DISCLAIMER_HEADER[BLRD]"
+msgstr "RISK_DISCLAIMER_HEADER[BLRD]"
+
+# MIP-35730
+msgid "RISK_DISCLAIMER_FOOTER[BLRD]"
+msgstr "RISK_DISCLAIMER_FOOTER[BLRD]"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "YOUR_CFD_ACCOUNTS_CREATED"
+msgstr "Your Libertex CFD accounts have been created. Fund it and start trading"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "ACCOUNT_NUMBER[COLON]"
+msgstr "Account number:"
+
+# MIP-35011 [DM] Switcher between 3 accounts inside terminal (+ create account)
+msgid "YOUR_CFD_ACCOUNTS_CREATED[BLRD]"
+msgstr "Your Libertex CFD accounts have been created. Fund it and start trading"
+
+# MIP-19680
+msgid "CLOSE_ALL_PROFITABLE_TEXT[BLRD]"
+msgstr "Вы уверены, что хотите закрыть все прибыльные операции?"
+
+# MIP-19680
+msgid "CLOSE_ALL_LOSS_TRADES[BLRD]"
+msgstr "Закрыть все убыточные операции"
+
+# MIP-19680
+msgid "CLOSE_ALL_TRADES[BLRD]"
+msgstr "Закрыть все операции"
+
+# MIP-19680
+msgid "CLOSE_ALL_PROFITABLE_TRADES[BLRD]"
+msgstr "Закрыть все прибыльные операции"
+
+# MIP-36012
+msgid "RISK_NOTICE[BLRD]"
+msgstr "Предупреждение о риске"
+
+# MIP-22565
+msgid "WANT_TO_CLOSE_TRADE[FEW][BLRD]"
+msgstr "Are you sure you want to close these trade positions out?"
+
+# MIP-22565
+msgid "CLOSE_TRADES[BLRD]"
+msgstr "Close open trades"
+
+# MIP-22565
+msgid "YOU_HAVE_NO_CLOSED_TRADES[BLRD]"
+msgstr "You do not have closed trades for the selected period"
+
+# MIP-36190
+msgid "ACTIVE_TRADES[BLRD]"
+msgstr "Active trades"
+
+# MIP-36190
+msgid "CLOSED_OUT_TRADES[BLRD]"
+msgstr "Closed out trades"
+
+# MIP-36190
+msgid "CLOSED_OUT_INVESTMENTS[BLRD]"
+msgstr "Closed out investments"
+
+# MIP-36190
+msgid "TRADE_MANAGEMENT[BLRD]"
+msgstr "Trade management"
+
+# MIP-36190
+msgid "MOOD_OF_TRADERS_ON_ACTIVE_TRADES[BLRD]"
+msgstr "Traders sentiment on the basis<br>of active trades"
+
+# MIP-36190
+msgid "TRADE_SUM[BLRD]"
+msgstr "Trade amount"
+
+# MIP-36190
+msgid "LOADING_CREATE_TRADE[BLRD]"
+msgstr "Trade position is being opened ..."
+
+# MIP-36190
+msgid "CLOSE_TRADE[BLRD]"
+msgstr "Close out trade position"
+
+# MIP-36190
+msgid "NO_ONE_TRADE_IS_NOT_FOUND[BLRD]"
+msgstr "No trade found"
+
+# MIP-36190
+msgid "YOU_HAVE_NO_ACTIVE_TRADES[BLRD]"
+msgstr "You do not have any open trades yet"
+
+# MIP-36190
+msgid "TRADE_HISTORY[BLRD]"
+msgstr "\n"
+"Trade history\n"
+
+# MIP-36190
+msgid "OPEN_TRADES[BLRD]"
+msgstr "Open trades"
+
+# MIP-36190
+msgid "NUMBER_OF_TRADE[L][BLRD]"
+msgstr "trade position number"
+
+# MIP-36190
+msgid "TRADE_NUMBER[BLRD]"
+msgstr "Trade number"
+
+# MIP-36190
+msgid "CLOSING_TRADES[BLRD]"
+msgstr "Trade position closing"
+
+# MIP-36190
+msgid "DISCONNECTING_TRADE_NOT_POSSIBLE_INSTRUMENT[BLRD]"
+msgstr "At the moment, trade position closure is not possible given that the instrument is not trading due to trading hours."
+
+# MIP-36190
+msgid "TRADE_IS_CLOSED[BLRD]"
+msgstr "The trade position is closed out"
+
+# MIP-36190
+msgid "TRADE_PERIOD[BLRD]"
+msgstr "Trade period"
+
+# MIP-36190
+msgid "PROLONGATION_TRADE[BLRD]"
+msgstr "Trade rollover"
+
+# MIP-36190
+msgid "OFF_TRADE_AUTOMATIC_TRANSITION_WITH_EXPIRATION[BLRD]"
+msgstr "Do you want to deactivate the automatic renewal of your trade position to a new contract in the event of the expiration of the current one?"
+
+# MIP-36190
+msgid "ON_TRADE_AUTOMATIC_TRANSITION_WITH_EXPIRATION[BLRD]"
+msgstr "Do you want to activate the automatic renewal of your trade position to a new contract in event of the expiration of the current one?"
+
+# MIP-36190
+msgid "TRADES[BLRD]"
+msgstr "Trades"
+
+# MIP-36190
+msgid "TRADE_OPERATION_NOT_POSSIBLE[BLRD]"
+msgstr "You cannot make this transaction right now: the instrument is currently not available."
+
+# MIP-36190
+msgid "BY_DATE_OF_TRADE[L][BLRD]"
+msgstr "by trade date"
+
+# MIP-36190
+msgid "BY_SUMM_OF_TRADE[L][BLRD]"
+msgstr "by trade amount"
+
+# MIP-36190
+msgid "TRADE_SEARCH_CONTENT[BLRD]"
+msgstr "Please enter the instrument or trade number you are looking for,<br>for example: Dow Jones"
+
+# MIP-36190
+msgid "WANT_TO_CLOSE_TRADE[BLRD]"
+msgstr "Are you sure you want to close this trade position out?"
+
+# MIP-36190
+msgid "TRADE_CLOSE_PROFIT_INFO[BLRD]"
+msgstr "@1 trade is closed out. The profit is: @2 or @3"
+
+# MIP-36190
+msgid "INFORMATION_ON_THE_TRADE[BLRD]"
+msgstr "Information on the trade"
+
+# MIP-36190
+# Rename Trades > Investments for Invest accounts
+msgid "TRADE_CLOSE_LOSS_INFO[BLRD]"
+msgstr "@1 trade is closed out. The loss is: @2 or @3"
+
+# MIP-36190
+# Rename Trades > Investments for Invest accounts
+msgid "AUTOMATICALLY_PROLONGATE_TO_NEW_TRADE_CONTRACT[SH][BLRD]"
+msgstr "Rollover trade position to a new contract automatically"
+
+# MIP-36190
+# Rename Trades > Investments for Invest accounts
+msgid "BY_DATE_OF_TRADE[BLRD]"
+msgstr "By trade date"
+
+# MIP-36190
+# Rename Trades > Investments for Invest accounts
+msgid "MIN_AMOUNT_TRADE[BLRD]"
+msgstr "Minimum trade amount"
+
+# MIP-36190
+msgid "AUTOMATICALLY_PROLONGATE_TO_NEW_TRADE_CONTRACT[BLRD]"
+msgstr "Автоматически пролонгировать сделку на новый контракт"
+
+# MIP-36190
+msgid "FIRST_TRADE_NOT_ENOUGH_MONEY_ERROR_CONTENT[BLRD]"
+msgstr "In order to open trades you first need to deposit funds."
+
+# MIP-36190
+msgid "OPEN_TRADE_POSITION[BLRD]"
+msgstr "Open trade position"
+
+# MIP-36190
+msgid "TRADE_OTHER_TITLE_MORE[BLRD]"
+msgstr "Open more trades"
+
+# MIP-36190
+msgid "TRADE_CREATED_IN[BLRD]"
+msgstr "Successful trade! Your balance will be updated shortly."
+
+# MIP-36190
+msgid "OPEN_A_NEW_TRADE[BLRD]"
+msgstr "Open a new trade"
+
+# MIP-36045
+msgid "TRADING_SIGNALS_DESCRIPTION[BLRD]"
+msgstr "These are free trading recommendations developed by Trading Central specialists exclusively for Libertex clients."
+
+# MIP-36045
+msgid "DEPOSIT_TO_ACCESS_FEATURE[BLRD]"
+msgstr "You can access this feature by depositing funds to your account."
+
+# MIP-36045
+msgid "CAN_USE_TRADING_SIGNALS_TRIAL_PERIOD[BLRD]"
+msgstr "You can now use trading signals for a trial period."
+
+# MIP-36045
+msgid "NO_TRIAL_TRADING_SIGNAL_LEFT[BLRD]"
+msgstr "You have no trial trading signals left"
+
+# MIP-36045
+msgid "PLURAL_HAVE_TRADING_SIGNALS_LEFT_2[BLRD]"
+msgstr "You have @1 trial trading signals left"
+
+# MIP-36045
+msgid "PLURAL_HAVE_TRADING_SIGNALS_LEFT_3[BLRD]"
+msgstr "You have @1 trial trading signals left"
+
+# MIP-36045
+msgid "PLURAL_HAVE_TRADING_SIGNALS_LEFT_1[BLRD]"
+msgstr "You have @1 trial trading signal left"
+
+# MIP-36464
+msgid "LOADING_CLOSE_TRADE[BLRD]"
+msgstr "Trade position is being closed ..."
+
+# MIP-36464
+msgid "LOADING_CLOSE_INVESTMENT[BLRD]"
+msgstr "Trade position is being closed ..."
+
+# MIP-36554
+msgid "FUND_TO_USE_WEEKLY_DIGEST[BLRD]"
+msgstr "To use weekly digest you need to have at least one funded account"
+
+# MIP-36971 [M] Instrument screen while non-trading hours, Libertex (Portfolio/Invest)
+msgid "BREAK_TRADE_DEPOSIT_FUNDS_TO_START_TRADING[BLRD]"
+msgstr "Deposit funds<br/><span class=\"minor\">to start investing</span>"
+
+# MIP-36434
+msgid "START_TRADING[BLRD]"
+msgstr "Start trading"
+
+# MIP-37201
+msgid "EXISTING_ACCOUNT[BLRD]"
+msgstr "Existing account"
+
+# MIP-37201
+msgid "CONTINUE_TRADING_WITH_EXISTING_ACCOUNT[BLRD]"
+msgstr "Continue trading with an existing account"
+
+# MIP-37201
+msgid "DONT_HAVE_LIBERTEX_ACCOUNT[BLRD]"
+msgstr "I don't have a Libertex account I want to open a new account"
+
+# MIP-36435
+msgid "TC_PLUGIN_DESCRIPTION[BLRD]"
+msgstr "Unique technical indicators and trading tips/recommendations from Trading Central's analysts right on your MT in-terminal chart."
+
+# MIP-36435
+msgid "TC_PLUGIN_MT4_MT5[BLRD]"
+msgstr "Trading Central plugin  for MT4/MT5"
+
+# MIP-36435
+msgid "TC_PLUGIN_TEXT[BLRD]"
+msgstr "<p>Software solution developed by UK-based Trading Central's financial markets experts designed to facilitate trading on the MetaTrader 4 and MetaTrader 5 (MT4 and MT5) platforms. The plugin contains unique technical indicators and trading tips/recommendations from Trading Central's team of analysts, helping you identify chart patterns, develop strategies and define trading opportunities in real time right from the comfort of your trading terminal.</p><p>The MT4/MT5 plugin is easy to install and consists of three indicators overlaid onto the MT4/MT5 charts in real time. After installation is complete, they will appear in your list of available MT4/MT5 indicators from which you can apply them to the chart of your choice.</p>"
+
+# MIP-36435
+msgid "ANALYSTS_OPINIONS_TEXT[BLRD]"
+msgstr "This indicator tracks currency pairs, stock indices and commodities across the world's markets 24/7, showing forecasts, comments and key levels as identified by Trading Central's analysts for the most actively traded instruments, right on your MT4/MT5 charts in real time."
+
+# MIP-36435
+msgid "ADAPTIVE_ADC_TEXT[BLRD]"
+msgstr "This plugin was created on the basis of the MACD indicator, which enables it to adapt to the present market situation and maximise returns during periods of sideways price movement. This indicator provides users with timely technical signals that help boost your short-term trading performance (entry/exit point signals for long and short positions, slow and fast price indicators, raw and smooth signal lines, slow and fast oscillators)."
+
+# MIP-36435
+msgid "TC_PLUGIN_FUND_ACCOUNT[BLRD]"
+msgstr "Please note: the plugin is only available to clients trading on a real account. Please fund your account in order to download the plugin."
+
+# MIP-36435
+msgid "TC_PLUGIN_AVILABLE_FOR_REAL_ACC[BLRD]"
+msgstr "The plugin is available for Real Accounts only"
+
+# MIP-36435
+msgid "START_TRADING_NOW[BLRD]"
+msgstr "Start trading now"
+
+# MIP-37545
+msgid "TO_START_TRADING_YOU_NEED_TO_VERIFY[BLRD]"
+msgstr "To start trading you need to verify your ID and Proof of Address"
+
+# MIP-37818
+msgid "YOUR_REQUEST_DELETE_ACC_RECIEVED[BLRD]"
+msgstr "Your request to delete your account has been received and will be processed according to Libertex's Client Agreement and Privacy and Cookies Policies. For additional information and/or clarifications regarding the retention and processing of your data, please contact us at @1"
+
+# MIP-37797
+msgid "ZERO_COMMISSION_FEE_DESC[BLRD]"
+msgstr "If you buy or sell instruments put in this section, you don't pay fees. True commission-free."
+
+# MIP-37073 [D] Bundles for Web Libertex
+msgid "TRADE_SETTINGS[BLRD]"
+msgstr "Trade settings"
+
+# MIP-38079
+msgid "NEW_CLIENTS_GET_FREE_STOCKS[BLRD]"
+msgstr "All new clients get free stocks for depositing any amount to their accounts"
+
+# MIP-38241
+msgid "TRADING_FREQUENCY[BLRD]"
+msgstr "Trading frequency"
+
+# MIP-38241
+msgid "TRADE_SUCCESSFULLY_MIRRORED[BLRD]"
+msgstr "Trade successfully mirrored"
+
+# MIP-38241
+msgid "RECENT_TRADES[BLRD]"
+msgstr "Recent trades"
+
+# MIP-38241
+msgid "NO_OPEN_TRADES_AVAILABLE[BLRD]"
+msgstr "No open trades available"
+
+# MIP-38241
+msgid "THIS_TRADER_HAS_NO_OPEN_TRADES[BLRD]"
+msgstr "This trader currently has no trades open. Please check back later."
+
+# MIP-38241
+msgid "CHECK_OTHER_TRADERS[BLRD]"
+msgstr "Check other traders"
+
+# MIP-38502
+msgid "RAF_TO_TRADE_DESC[BLRD]"
+msgstr "Refer friends to trade. They'll also receive passive income, and you'll get @1 for each friend you invite."
+
+# MIP-38502
+msgid "NEXT_CREDIT_TOOLTIP[BLRD]"
+msgstr "You are receiving passive income three times a day for cryptocurrency trades. That's about a @1% annual return."
+
+# MIP-38671
+msgid "INVEST_ACC_DESC_WITH_CRYPTO[BLRD]"
+msgstr "Trade crypto, oil, gold, currencies and other instruments"
+
+# MIP-38671
+msgid "RICH_REG_DESC_TRADE[BLRD]"
+msgstr "Trade Crypto, Oil, Gold and Сurrencies"
+
+# MIP-38671
+msgid "CREATE AN ACCOUNT[BLRD]"
+msgstr "Create an account"
+
+# MIP-38671
+msgid "TRADE_CFDS_CRYPTO_OIL_INDICES_GOLD_CURRENCIES[BLRD]"
+msgstr "Trade CFDs on Crypto, Oil, Indices, Gold and currencies"
+
+# MIP-38722
+msgid "ZERO_COMMISSION_FEES_FOR_TRADING_CRYPTO[BLRD]"
+msgstr "Zero commission fees for trading crypto CFDs"
+
+# MIP-38655
+msgid "DJ_NEWS_ONLY_FOR_DEPOSITED[BLRD]"
+msgstr "Dow Jones Newswires are only available for clients who have deposited funds to their real account"
+
+# 
+msgid "PRIVACY_AGREEMENT_TEXT[SH][BLRD]"
+msgstr "PRIVACY_AGREEMENT_TEXT[SH][BLRD]"
+
+# 
+msgid "AGREE_TO_PROCESSING_PERSONAL_DATA[BLRD]"
+msgstr "AGREE_TO_PROCESSING_PERSONAL_DATA[BLRD]"
+
+# 
+msgid "PRIVACY_AGREEMENT_TEXT[BLRD]"
+msgstr "PRIVACY_AGREEMENT_TEXT[BLRD]"
+
+# MIP-36675 [D] ia - Special RW for Cyprus invest account
+msgid "REGISTER_ACCOUNT_OR_LOGIN[BLRD]"
+msgstr "Account registration or <a href=\"@1\">log in</a>"
+
+# MIP-39309
+msgid "BONUS_SECTION[BLRD]"
+msgstr "Bonus section"
+
+# MIP-39309
+msgid "INTEREST_ON_DEPOSIT_PROMO_WEB[BLRD]"
+msgstr "Get up to 12% interest (APY) on trading account balances"
+
+# FCIL-3232
+msgid "AGREE_TO_PRIVACY_TERMS_AND_CONDITIONS[BLRD]"
+msgstr "By registering an account, I confirm that I am over 18 years of age and agree to the <a href=\"@1\" target=\"_blank\">Privacy Policy, Cookies Policy</a> and the <a href=\"@2\" target=\"_blank\">Terms and Conditions</a> of Forex Club Ltd"
+
+# FCIL-4747
+msgid "PROTECTED_BY_INDUSTRY_LEADING[BLRD]"
+msgstr "Protected by industry-leading security protocols"
+
+# 
+msgid "ADD_MONEY"
+msgstr "Add money"
+
+# FCIL-17237
+msgctxt "msgid: SELECT_ACCOUNT_MODE[BLRD]"
+msgid "SELECT_ACCOUNT_MODE[BLRD]"
+msgstr "Select account mode"
+
+# FCIL-17237
+msgctxt "msgid: PRACTICE_WITH_REAL_QUOTES[BLRD]"
+msgid "PRACTICE_WITH_REAL_QUOTES[BLRD]"
+msgstr "Practice with real quotes"
+
+# FCIL-17237
+msgctxt "msgid: REAL_MONEY[BLRD]"
+msgid "REAL_MONEY[BLRD]"
+msgstr "Real money"
+
+# FCIL-17237
+msgctxt "msgid: TRADE_WITH_REAL_MONEY[BLRD]"
+msgid "TRADE_WITH_REAL_MONEY[BLRD]"
+msgstr "Trade with real money"
+
+# 
+msgid "CHECK_INBOX_TEXT"
+msgstr "To continue, please verify your email address by clicking the link we've sent to your email <span>@1</span>."
+
+# 
+msgid "EMAIL_CONFIRMED_TITLE"
+msgstr "Email is confirmed"
+
+# 
+msgid "HELP_AND_SUPPORT[BLRD]"
+msgstr "Help and support"
+
+# TT-8978
+msgid "EMAIL_US[BLRD]"
+msgstr "Email us"
+
+# FCIL-26959
+msgid "DESC_SOURCES_OF_WEALTH[BLRD]"
+msgstr "Please provide official documents confirming the electronic transfer of funds. These can be payment notices, income or revenue tax declarations, real estate sales receipts, bank statements, etc."
+
+# FCIL-25649
+msgid "INDIVIDUAL_INVESTMENT_PORTFOLIO[BLRD]"
+msgstr "Индивидуальный инвестиционный портфель"
+
+# FCIL-25649
+msgid "INVESTMENT_PORTFOLIO[BLRD]"
+msgstr "Инвестиционный портфель"
+
