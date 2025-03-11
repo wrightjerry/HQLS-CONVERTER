@@ -1,0 +1,466 @@
+import React, { useState } from "react";
+import axios from "axios";
+import JSZip from "jszip";
+import { saveAs } from "file-saver";
+
+const FileUpload = () => {
+  const [files, setFiles] = useState([]);
+  const [uploadedFiles, setUploadedFiles] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [selectedConversion, setSelectedConversion] = useState("Select Conversion");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const supportedFileTypes = {
+    "DOC-TO-XLSX": [".doc", ".docx"],
+    "PDF-TO-XLSX": [".pdf"],
+    "HTML-TO-XLSX": [".html", ".htm"],
+    "JSON-TO-XLSX": [".json"],
+    "PO-TO-XLSX": [".po"],
+    "XLS-TO-XLSX": [".xls"],
+    "TMX-TO-XLSX": [".tmx"],
+  };
+
+  // Handler for file input changes
+  const handleFileChange = (event) => {
+    const selectedFiles = Array.from(event.target.files);
+    setFiles(selectedFiles);
+  };
+
+  // Function to upload files with progress monitoring
+  const uploadFiles = async () => {
+    setProgress(0);
+    setIsUploading(true);
+    const formData = new FormData();
+    files.forEach((file) => formData.append("files", file));
+    formData.append("conversion_type", selectedConversion);
+
+    // Validate file types
+    const validExtensions = supportedFileTypes[selectedConversion];
+    const invalidFiles = files.filter(
+      (file) => !validExtensions.includes(file.name.slice(file.name.lastIndexOf(".")))
+    );
+
+    if (invalidFiles.length > 0) {
+      setErrorMessage("File not supported. Please upload the correct file type.");
+      setIsUploading(false);
+      return;
+    } else {
+      setErrorMessage("");
+    }
+
+    try {
+      const response = await axios.post(
+        "https://5xxzpgz4-5000.usw3.devtunnels.ms/upload",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          onUploadProgress: (progressEvent) => {
+            const percentCompleted = Math.round(
+              (progressEvent.loaded * 100) / progressEvent.total
+            );
+            setProgress(percentCompleted);
+          },
+        }
+      );
+      console.log("Upload response:", response.data);
+      setUploadedFiles(response.data.files);
+      setProgress(100);
+    } catch (error) {
+      console.error("Upload failed:", error);
+      alert("Upload failed: " + error.message);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  // Handler for dropdown item click
+  const handleDropdownItemClick = (conversionType) => {
+    setSelectedConversion(conversionType);
+    setShowDropdown(false);
+  };
+
+  // Function to download all files as a zip
+  const downloadAllFiles = async () => {
+    const zip = new JSZip();
+    const folder = zip.folder("converted_files");
+
+    try {
+      for (const file of uploadedFiles) {
+        const response = await axios.get(`https://5xxzpgz4-5000.usw3.devtunnels.ms/download/${file}`, {
+          responseType: "blob",
+        });
+        console.log("Download response for file:", file, response);
+        folder.file(file, response.data);
+      }
+
+      zip.generateAsync({ type: "blob" }).then((content) => {
+        saveAs(content, "converted_files.zip");
+      });
+    } catch (error) {
+      console.error("Download failed:", error);
+      alert("Download failed: " + error.message);
+    }
+  };
+
+  // -------------------------------
+  // Inline Style Objects
+  // -------------------------------
+  const outerContainerStyle = {
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+    backgroundColor: "#f0f2f5",
+    minHeight: "100vh",
+    paddingBottom: "40px",
+  };
+
+  // Updated header style including flex styling for image and text
+  const headerStyle = {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    width: "100%",
+    padding: "20px 40px",
+    background: "linear-gradient(90deg,rgb(227, 206, 206),rgb(226, 27, 27))",
+    color: "#fff",
+    fontSize: "24px",
+    fontWeight: "bold",
+    zIndex: 1000,
+    boxShadow: "0 2px 10px rgba(0, 0, 0, 0.1)",
+    display: "flex",
+    alignItems: "center",
+  };
+
+  // Style for the logo image
+  const logoStyle = {
+    width: "150px", // Adjust the width as needed
+    height: "80px", // Adjust the height as needed
+    marginRight: "10px",
+  };
+
+  const headerTextStyle = {
+    color: "#000", // Change the text color to black
+  };
+
+  const mainContainerStyle = {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    marginTop: "140px", // to avoid header overlap
+    padding: "20px",
+    flexWrap: "wrap",
+  };
+
+  const sidebarStyle = {
+    width: "250px",
+    backgroundColor: "#fff",
+    padding: "20px",
+    borderRadius: "8px",
+    boxShadow: "0 2px 10px rgba(0, 0, 0, 0.1)",
+    margin: "10px",
+  };
+
+  const sidebarHeadingStyle = {
+    marginBottom: "15px",
+    fontSize: "20px",
+    color: "#333",
+    textAlign: "center",
+  };
+
+  const dropdownToggleStyle = {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "10px 15px",
+    border: "1px solid #ccc",
+    borderRadius: "4px",
+    cursor: isUploading ? "not-allowed" : "pointer",
+    backgroundColor: "#fff",
+    transition: "background-color 0.3s, border-color 0.3s",
+  };
+
+  const dropdownStyle = {
+    marginTop: "10px",
+    backgroundColor: "#fff",
+    border: "1px solid #ccc",
+    borderRadius: "4px",
+    listStyle: "none",
+    padding: "0",
+    boxShadow: "0 2px 10px rgba(0, 0, 0, 0.1)",
+  };
+
+  const dropdownItemStyle = {
+    padding: "10px 15px",
+    cursor: "pointer",
+    borderBottom: "1px solid #eee",
+    transition: "background-color 0.2s",
+  };
+
+  const contentStyle = {
+    flex: 1,
+    minWidth: "300px",
+    backgroundColor: "#fff",
+    padding: "20px",
+    borderRadius: "8px",
+    boxShadow: "0 2px 10px rgba(0, 0, 0, 0.1)",
+    textAlign: "center",
+    margin: "10px",
+  };
+
+  const contentHeadingStyle = {
+    marginBottom: "20px",
+    color: "#333",
+  };
+
+  const inputStyle = {
+    padding: "10px",
+    borderRadius: "4px",
+    border: "1px solid #ccc",
+    marginBottom: "20px",
+    cursor: isUploading ? "not-allowed" : "pointer",
+  };
+
+  const uploadButtonStyle = {
+    padding: "10px 20px",
+    backgroundColor: "rgb(226, 27, 27)", // Match the header color
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: isUploading ? "not-allowed" : "pointer",
+    fontSize: "16px",
+    transition: "background-color 0.3s",
+  };
+
+  const disabledButtonStyle = {
+    ...uploadButtonStyle,
+    backgroundColor: "#aaa",
+  };
+
+  const progressContainerStyle = {
+    width: "100%",
+    backgroundColor: "#e0e0e0",
+    borderRadius: "10px",
+    margin: "20px 0",
+    overflow: "hidden",
+    boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.2)",
+  };
+
+  const progressBarStyle = {
+    height: "20px",
+    width: `${progress}%`,
+    background: "linear-gradient(90deg, rgb(227, 206, 206), rgb(226, 27, 27))", // Match the header color
+    borderRadius: "10px",
+    transition: "width 0.4s ease",
+    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+  };
+
+  const progressTextStyle = {
+    marginTop: "5px",
+    fontSize: "14px",
+    fontWeight: "bold",
+    color: "#333",
+  };
+
+  const errorStyle = {
+    marginTop: "20px",
+    color: "rgb(226, 27, 27)", // Match the header color
+    fontWeight: "bold",
+  };
+
+  const fileListContainerStyle = {
+    marginTop: "10px",
+    textAlign: "left",
+    maxHeight: uploadedFiles.length > 5 ? "300px" : "auto", // Set max height if more than 5 files
+    overflowY: uploadedFiles.length > 5 ? "scroll" : "visible", // Enable scrolling if more than 5 files
+    border: uploadedFiles.length > 5 ? "1px solid #ccc" : "none", // Add border if more than 5 files
+    borderRadius: "8px", // Make the edges curved
+    padding: "10px", // Add padding
+  };
+
+  const fileItemStyle = {
+    marginBottom: "10px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "10px",
+    backgroundColor: "#f9f9f9",
+    borderRadius: "4px",
+    transition: "background-color 0.3s",
+  };
+
+  const downloadButtonStyle = {
+    padding: "5px 10px",
+    backgroundColor: "rgb(226, 27, 27)", // Match the header color
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+    transition: "background-color 0.3s",
+  };
+
+  // Spinner style (for upload loading indicator)
+  const spinnerStyle = {
+    border: "4px solid #f3f3f3",
+    borderTop: "4px solid rgb(226, 27, 27)", // Match the header color
+    borderRadius: "50%",
+    width: "30px",
+    height: "30px",
+    animation: "spin 1s linear infinite",
+    margin: "20px auto",
+  };
+
+  const convertedFilesHeadingStyle = {
+    textAlign: "left", // Align the heading to the left
+    marginTop: "20px",
+    color: "#333",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  };
+
+  const downloadAllButtonStyle = {
+    padding: "5px 10px",
+    backgroundColor: "rgb(226, 27, 27)", // Match the header color
+    color: "#fff",
+    border: "none",
+    borderRadius: "4px",
+    cursor: "pointer",
+    transition: "background-color 0.3s",
+  };
+
+  return (
+    <div style={outerContainerStyle}>
+      {/* Global styles for animations and hover effects */}
+      <style>{`
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        li:hover { background-color: #f1f1f1; }
+        button:hover { background-color: #b22222; } // Darker shade of the header color
+        a:hover button { background-color: #b22222; } // Darker shade of the header color
+        @keyframes progressBar {
+          0% { width: 0; }
+          100% { width: ${progress}%; }
+        }
+      `}</style>
+      <header style={headerStyle}>
+        <img
+          src="/hqls.png"  // Replace with your actual image URL or local path (e.g., /logo.png)
+          alt="Logo"
+          style={logoStyle}
+        />
+        <span style={headerTextStyle}>HQLS CONVERTER</span>
+      </header>
+      <div style={mainContainerStyle}>
+        <aside style={sidebarStyle}>
+          <h3 style={sidebarHeadingStyle}>FILE CONVERTER</h3>
+          <div
+            onClick={!isUploading ? () => setShowDropdown(!showDropdown) : undefined}
+            style={dropdownToggleStyle}
+          >
+            <span>{selectedConversion}</span>
+            <span>▼</span>
+          </div>
+          {showDropdown && (
+            <ul style={dropdownStyle}>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("DOC-TO-XLSX")}>
+                DOC-TO-XLSX
+              </li>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("PDF-TO-XLSX")}>
+                PDF-TO-XLSX
+              </li>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("HTML-TO-XLSX")}>
+                HTML-TO-XLSX
+              </li>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("JSON-TO-XLSX")}>
+                JSON-TO-XLSX
+              </li>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("PO-TO-XLSX")}>
+                PO-TO-XLSX
+              </li>
+              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("XLS-TO-XLSX")}>
+                XLS-TO-XLSX
+              </li>
+              <li
+                style={{ ...dropdownItemStyle, borderBottom: "none" }}
+                onClick={() => handleDropdownItemClick("TMX-TO-XLSX")}
+              >
+                TMX-TO-XLSX
+              </li>
+            </ul>
+          )}
+        </aside>
+        <section style={contentStyle}>
+          <h2 style={contentHeadingStyle}>File Upload</h2>
+          <input
+            type="file"
+            multiple
+            onChange={handleFileChange}
+            style={inputStyle}
+            disabled={isUploading}
+          />
+          <br />
+          <button
+            onClick={uploadFiles}
+            disabled={
+              files.length === 0 ||
+              selectedConversion === "Select Conversion" ||
+              isUploading
+            }
+            style={
+              files.length === 0 ||
+              selectedConversion === "Select Conversion" ||
+              isUploading
+                ? disabledButtonStyle
+                : uploadButtonStyle
+            }
+          >
+            Upload
+          </button>
+
+          {/* Loading spinner */}
+          {isUploading && <div style={spinnerStyle}></div>}
+
+          {/* Progress Bar */}
+          {progress > 0 && (
+            <div style={progressContainerStyle}>
+              <div style={{ ...progressBarStyle, animation: `progressBar 1s ease-out` }}></div>
+              <div style={progressTextStyle}>{progress}%</div>
+            </div>
+          )}
+
+          {errorMessage && <div style={errorStyle}>{errorMessage}</div>}
+
+          {uploadedFiles.length > 0 && (
+            <>
+              <div style={convertedFilesHeadingStyle}>
+                <h3>Converted File(s)</h3>
+                <button style={downloadAllButtonStyle} onClick={downloadAllFiles}>
+                  DOWNLOAD ALL
+                </button>
+              </div>
+              <div style={fileListContainerStyle}>
+                <ul style={{ padding: 0, listStyle: "none" }}>
+                  {uploadedFiles.map((file, index) => (
+                    <li key={index} style={fileItemStyle}>
+                      <span>{file}</span>
+                      <a
+                        href={`https://5xxzpgz4-5000.usw3.devtunnels.ms/download/${file}`}
+                        download
+                      >
+                        <button style={downloadButtonStyle}>Download</button>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default FileUpload;
