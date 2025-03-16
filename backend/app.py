@@ -27,10 +27,12 @@ def upload_files():
         file_path = os.path.join(UPLOAD_FOLDER, file.filename)
         file.save(file_path)
         uploaded_files.append(file.filename)
+        print(f"Uploaded file: {file.filename}")  # Add this line for logging
 
     converted_files = convert_files(uploaded_files, conversion_type)
     for input_file, output_file in zip(uploaded_files, converted_files):
         file_mapping[output_file] = input_file
+        print(f"Converted file: {output_file}")  # Add this line for logging
 
     return jsonify({"files": converted_files})
 
@@ -86,6 +88,7 @@ def convert_files(files, conversion_type):
         
         if os.path.exists(output_path):
             converted_files.append(output_file)
+            print(f"Conversion successful: {output_file}")  # Add this line for logging
         else:
             print(f"Conversion failed for file: {file}")
 
