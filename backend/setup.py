@@ -40,7 +40,6 @@ setup(
         'tzdata==2025.1',
         'urllib3==2.3.0',
         'Werkzeug==3.1.3',
-        'xlrd==2.0.1',
-        'PyMuPDF==1.21.1'
+        'xlrd==2.0.1'
     ],
 )
