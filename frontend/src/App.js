@@ -392,7 +392,7 @@ const FileUpload = () => {
           )}
         </aside>
         <section style={contentStyle}>
-          <h2 style={contentHeadingStyle}>Files Upload</h2>
+          <h2 style={contentHeadingStyle}>File Upload</h2>
           <input
             type="file"
             multiple
