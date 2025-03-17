@@ -5,6 +5,7 @@ import json
 import os
 from openpyxl import Workbook
 import sys
+import re
 
 def extract_values(data, parent_key=''):
     """
@@ -43,12 +44,16 @@ def validate_and_correct_json(content):
         # Attempt to correct common issues
         try:
             # Remove trailing commas
-            content = content.replace(",}", "}")
-            content = content.replace(",]", "]")
+            content = re.sub(r',\s*([\]}])', r'\1', content)
+            # Ensure property names are enclosed in double quotes
+            content = re.sub(r'([{\s,])(\w+)(\s*:\s*)', r'\1"\2"\3', content)
+            # Ensure property values are enclosed in double quotes if they are strings
+            content = re.sub(r'(:\s*)(\w+)([\s,}])', r'\1"\2"\3', content)
             # Try to load the corrected JSON content
             data = json.loads(content)
             return data
-        except json.JSONDecodeError:
+        except json.JSONDecodeError as e:
+            print(f"Failed to correct JSON: {e}")
             return None
 
 def json_to_excel(input_file_path, output_file_path):
