@@ -6,24 +6,31 @@ import os
 from openpyxl import Workbook
 import sys
 
-def extract_values(data):
-    """Recursively extract all values from a nested JSON object."""
+def extract_values(data, parent_key=''):
+    """
+    Recursively extract all key-value pairs from a nested JSON object.
+    :param data: The JSON data (dict or list).
+    :param parent_key: The base key string for nested keys.
+    :return: A list of tuples containing key-value pairs.
+    """
     values = []
 
     if isinstance(data, dict):
-        for value in data.values():
-            values.extend(extract_values(value))
+        for key, value in data.items():
+            full_key = f"{parent_key}.{key}" if parent_key else key
+            values.extend(extract_values(value, full_key))
     elif isinstance(data, list):
-        for item in data:
-            values.extend(extract_values(item))
+        for index, item in enumerate(data):
+            full_key = f"{parent_key}[{index}]"
+            values.extend(extract_values(item, full_key))
     else:
-        values.append(data)
+        values.append((parent_key, data))
 
     return values
 
 def json_to_excel(input_file_path, output_file_path):
     """
-    Convert a JSON file to an Excel file with extracted values.
+    Convert a JSON file to an Excel file with extracted key-value pairs.
     :param input_file_path: Path to the input JSON file.
     :param output_file_path: Path to the output Excel file.
     """
@@ -32,13 +39,13 @@ def json_to_excel(input_file_path, output_file_path):
             data = json.load(json_file)
             all_values = extract_values(data)
 
-            # Write extracted values to an Excel file
+            # Write extracted key-value pairs to an Excel file
             workbook = Workbook()
             sheet = workbook.active
             sheet.title = "Extracted Values"
-            sheet.append(["Value"])  # Add column title
-            for value in all_values:
-                sheet.append([value])
+            sheet.append(["Key", "Value"])  # Add column titles
+            for key, value in all_values:
+                sheet.append([key, value])
 
             workbook.save(output_file_path)
             print(f"Processed {input_file_path} and saved to {output_file_path}")
