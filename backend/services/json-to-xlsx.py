@@ -28,6 +28,29 @@ def extract_values(data, parent_key=''):
 
     return values
 
+def validate_and_correct_json(content):
+    """
+    Validate and correct JSON content.
+    :param content: The JSON content as a string.
+    :return: The corrected JSON data or None if invalid.
+    """
+    try:
+        # Try to load the JSON content
+        data = json.loads(content)
+        return data
+    except json.JSONDecodeError as e:
+        print(f"JSONDecodeError: {e}")
+        # Attempt to correct common issues
+        try:
+            # Remove trailing commas
+            content = content.replace(",}", "}")
+            content = content.replace(",]", "]")
+            # Try to load the corrected JSON content
+            data = json.loads(content)
+            return data
+        except json.JSONDecodeError:
+            return None
+
 def json_to_excel(input_file_path, output_file_path):
     """
     Convert a JSON file to an Excel file with extracted key-value pairs.
@@ -36,7 +59,12 @@ def json_to_excel(input_file_path, output_file_path):
     """
     try:
         with open(input_file_path, 'r', encoding='utf-8') as json_file:
-            data = json.load(json_file)
+            content = json_file.read()
+            data = validate_and_correct_json(content)
+            if data is None:
+                print(f"Skipping invalid JSON file: {input_file_path}")
+                return
+
             all_values = extract_values(data)
 
             # Write extracted key-value pairs to an Excel file
@@ -49,8 +77,6 @@ def json_to_excel(input_file_path, output_file_path):
 
             workbook.save(output_file_path)
             print(f"Processed {input_file_path} and saved to {output_file_path}")
-    except json.JSONDecodeError:
-        print(f"Skipping invalid JSON file: {input_file_path}")
     except Exception as e:
         print(f"An error occurred while processing {input_file_path}: {e}")
 
