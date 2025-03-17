@@ -71,20 +71,22 @@ def convert_files(files, conversion_type):
         output_file = f"{os.path.splitext(file)[0]}.xlsx"
         output_path = os.path.join(UPLOAD_FOLDER, output_file)
         
+        script_path = os.path.join(CONVERSION_SCRIPTS_FOLDER)
+        
         if conversion_type == "DOC-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "doc-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "doc-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "PDF-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "pdf-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "pdf-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "HTML-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "html-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "html-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "JSON-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "json-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "json-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "PO-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "po-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "po-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "TMX-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "tmx-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "tmx-to-xlsx.py"), input_path, output_path])
         elif conversion_type == "XLS-TO-XLSX":
-            subprocess.run(["python", os.path.join(CONVERSION_SCRIPTS_FOLDER, "xls-to-xlsx.py"), input_path, output_path])
+            subprocess.run(["python", os.path.join(script_path, "xls-to-xlsx.py"), input_path, output_path])
         
         if os.path.exists(output_path):
             converted_files.append(output_file)

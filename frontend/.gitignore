@@ -22,3 +22,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .vercel
+# Ignore .env files in all directories
+**/.env
+.env
+**/venv
+/venv
+
+# Ignore storage directories in all directories
+**/storage
+/storage
+
+**/node_modules
+/node_modules
+**/test_files
+/test_files

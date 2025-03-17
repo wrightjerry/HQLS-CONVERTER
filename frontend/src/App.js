@@ -52,7 +52,7 @@ const FileUpload = () => {
 
     try {
       const response = await axios.post(
-        "https://scripts-interface-f91dca996fa9.herokuapp.com/upload",
+        `${process.env.REACT_APP_API_URL}/upload`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
@@ -88,7 +88,7 @@ const FileUpload = () => {
 
     try {
       for (const file of uploadedFiles) {
-        const response = await axios.get(`https://scripts-interface-f91dca996fa9.herokuapp.com/download/${file}`, {
+        const response = await axios.get(`${process.env.REACT_APP_API_URL}/download/${file}`, {
           responseType: "blob",
         });
         console.log("Download response for file:", file, response);
@@ -446,7 +446,7 @@ const FileUpload = () => {
                     <li key={index} style={fileItemStyle}>
                       <span>{file}</span>
                       <a
-                        href={`https://scripts-interface-f91dca996fa9.herokuapp.com/download/${file}`}
+                        href={`${process.env.REACT_APP_API_URL}/download/${file}`}
                         download
                       >
                         <button style={downloadButtonStyle}>Download</button>
