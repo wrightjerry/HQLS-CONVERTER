@@ -81,7 +81,7 @@ def extract_paragraphs(soup):
             if p_text:
                 paragraphs.append(p_text)
     else:
-        # Fallback if no <p> tags exist.
+        # Fallback: use entire body text as one paragraph.
         full_text = body.get_text(" ", strip=True)
         if full_text:
             paragraphs = [full_text]
@@ -113,9 +113,8 @@ def extract_tables(soup):
 
 def html_to_excel(input_file_path, output_file_path):
     """
-    Convert an HTML file to an Excel workbook.
-    Extracts paragraphs, tables, and custom tag content,
-    then saves each type to a separate sheet.
+    Convert an HTML file to an Excel workbook with a single sheet that 
+    consolidates paragraphs, tables, and custom tag content.
     """
     # Read the file content using multiple encoding attempts.
     content = read_file_with_encodings(input_file_path)
@@ -126,36 +125,50 @@ def html_to_excel(input_file_path, output_file_path):
     # Parse the HTML content.
     soup = BeautifulSoup(content, 'html.parser')
     
-    # Extract paragraphs with improved sentence handling.
+    # Extract paragraphs (including content before <p> tags).
     paragraphs = extract_paragraphs(soup)
     
-    # Re-parse the original content to extract tables (since the soup may have been modified).
+    # Re-parse the original content to extract tables (since soup may have been modified).
     soup_for_tables = BeautifulSoup(content, 'html.parser')
     tables = extract_tables(soup_for_tables)
     
     # Extract custom tags using regex on the raw content.
     custom_tags = extract_custom_tags(content)
     
-    # Create a DataFrame for paragraphs.
-    df_paragraphs = pd.DataFrame({'Paragraph': paragraphs}) if paragraphs else pd.DataFrame({'Message': ['No paragraphs found']})
+    # Combine all results into a single list of output lines.
+    lines = []
     
-    # Write the data to an Excel file.
+    # Add paragraphs.
+    lines.append("Paragraphs:")
+    for para in paragraphs:
+        lines.append(para)
+    lines.append("")  # Blank row
+    
+    # Add tables.
+    lines.append("Tables:")
+    for i, table_df in enumerate(tables, start=1):
+        lines.append(f"Table {i}:")
+        for idx, row in table_df.iterrows():
+            # Join cell contents with a separator.
+            joined = " | ".join([str(cell) for cell in row])
+            lines.append(joined)
+        lines.append("")  # Blank row after each table
+    
+    # Add custom tags.
+    lines.append("Custom Tags:")
+    for tag, value in custom_tags.items():
+        if isinstance(value, list):
+            value_str = " ; ".join(value)
+        else:
+            value_str = value
+        lines.append(f"{tag.capitalize()}: {value_str}")
+    
+    # Create a DataFrame from the combined output.
+    combined_df = pd.DataFrame({"Combined Output": lines})
+    
+    # Write the DataFrame to an Excel file (single sheet).
     with pd.ExcelWriter(output_file_path, engine='openpyxl') as writer:
-        df_paragraphs.to_excel(writer, sheet_name='Paragraphs', index=False)
-        
-        # Write each table to its own sheet.
-        for i, table_df in enumerate(tables, start=1):
-            table_df.to_excel(writer, sheet_name=f'Table_{i}', index=False)
-        
-        # Write each custom tag to a separate sheet.
-        for tag, tag_content in custom_tags.items():
-            if isinstance(tag_content, list):
-                df_tag = pd.DataFrame({tag: tag_content})
-            else:
-                df_tag = pd.DataFrame({tag: [tag_content]})
-            # Ensure the sheet name is within Excel's 31-character limit.
-            sheet_name = tag.capitalize()[:31]
-            df_tag.to_excel(writer, sheet_name=sheet_name, index=False)
+        combined_df.to_excel(writer, sheet_name="Combined", index=False)
     
     print(f"Processed '{input_file_path}' with {len(paragraphs)} paragraphs, {len(tables)} tables, and {len(custom_tags)} custom tags. Saved to '{output_file_path}'")
 
