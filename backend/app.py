@@ -6,7 +6,8 @@ import subprocess
 app = Flask(__name__)
 CORS(app)  # Allows frontend to communicate with backend
 
-UPLOAD_FOLDER = "storage"
+UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "storage")
+# UPLOAD_FOLDER = "storage"
 CONVERSION_SCRIPTS_FOLDER = os.path.join(os.path.dirname(__file__), "services")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
