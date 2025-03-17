@@ -1,6 +1,3 @@
-##########################################################################################  
-# SCRIPT TO EXTRACT VALUES FROM JSON FILE (CONTAINING NESTED DICTIONARIES) AND SAVE THEM TO XLSX FILE
-##########################################################################################
 import json
 import os
 from openpyxl import Workbook
@@ -15,7 +12,6 @@ def extract_values(data, parent_key=''):
     :return: A list of tuples containing key-value pairs.
     """
     values = []
-
     if isinstance(data, dict):
         for key, value in data.items():
             full_key = f"{parent_key}.{key}" if parent_key else key
@@ -26,35 +22,56 @@ def extract_values(data, parent_key=''):
             values.extend(extract_values(item, full_key))
     else:
         values.append((parent_key, data))
-
     return values
 
 def validate_and_correct_json(content):
     """
     Validate and correct JSON content.
+    Attempts to fix common formatting issues such as:
+      - Trailing commas
+      - Unquoted property names (even with hyphens)
+      - Unquoted string values (unless they are true, false, null, or numbers)
+      - Single quotes instead of double quotes
     :param content: The JSON content as a string.
     :return: The corrected JSON data or None if invalid.
     """
     try:
-        # Try to load the JSON content
-        data = json.loads(content)
-        return data
+        # First try loading as-is
+        return json.loads(content)
     except json.JSONDecodeError as e:
         print(f"JSONDecodeError: {e}")
-        # Attempt to correct common issues
+    
+    # Remove trailing commas
+    content = re.sub(r',\s*([\]}])', r'\1', content)
+    
+    # Replace single quotes with double quotes
+    content = re.sub(r"'", r'"', content)
+    
+    # Ensure property names are enclosed in double quotes.
+    # This regex now matches keys with letters, digits, underscores, hyphens, etc.
+    content = re.sub(r'([{,]\s*)([A-Za-z0-9_\-]+)(\s*:)', r'\1"\2"\3', content)
+    
+    # For property values that are unquoted words, add quotes if they are not true, false, null, or a number.
+    def quote_value(match):
+        prefix = match.group(1)
+        value = match.group(2)
+        suffix = match.group(3)
+        # Leave booleans, null, and numeric values as is.
+        if value in ['true', 'false', 'null']:
+            return match.group(0)
         try:
-            # Remove trailing commas
-            content = re.sub(r',\s*([\]}])', r'\1', content)
-            # Ensure property names are enclosed in double quotes
-            content = re.sub(r'([{\s,])(\w+)(\s*:\s*)', r'\1"\2"\3', content)
-            # Ensure property values are enclosed in double quotes if they are strings
-            content = re.sub(r'(:\s*)(\w+)([\s,}])', r'\1"\2"\3', content)
-            # Try to load the corrected JSON content
-            data = json.loads(content)
-            return data
-        except json.JSONDecodeError as e:
-            print(f"Failed to correct JSON: {e}")
-            return None
+            float(value)
+            return match.group(0)
+        except ValueError:
+            return f'{prefix}"{value}"{suffix}'
+    
+    content = re.sub(r'(:\s*)([A-Za-z0-9_\-]+)([\s,}])', quote_value, content)
+    
+    try:
+        return json.loads(content)
+    except json.JSONDecodeError as e:
+        print(f"Failed to correct JSON: {e}")
+        return None
 
 def json_to_excel(input_file_path, output_file_path):
     """
@@ -76,7 +93,7 @@ def json_to_excel(input_file_path, output_file_path):
             workbook = Workbook()
             sheet = workbook.active
             sheet.title = "Extracted Values"
-            sheet.append(["Key", "Value"])  # Add column titles
+            sheet.append(["Key", "Value"])  # Column titles
             for key, value in all_values:
                 sheet.append([key, value])
 
