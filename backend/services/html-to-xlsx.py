@@ -77,6 +77,13 @@ def extract_tables(soup):
             tables.append(pd.DataFrame(table_data))
     return tables
 
+def extract_body_content(soup):
+    """
+    Extract all content within the body tag, including content before <p> tags.
+    """
+    body_content = soup.body.get_text(separator='\n', strip=True)
+    return [line.strip() for line in body_content.split('\n') if line.strip()]
+
 def html_to_excel(input_file_path, output_file_path):
     """
     Convert an HTML file to an Excel workbook.
@@ -93,19 +100,22 @@ def html_to_excel(input_file_path, output_file_path):
     # Parse HTML content with BeautifulSoup.
     soup = BeautifulSoup(content, 'html.parser')
 
-    # Extract paragraphs and tables.
+    # Extract paragraphs, tables, and body content.
     paragraphs = extract_paragraphs(soup)
     tables = extract_tables(soup)
+    body_content = extract_body_content(soup)
 
     # Extract custom tags using regex directly on the raw content.
     custom_tags = extract_custom_tags(content)
 
-    # Create a DataFrame for paragraphs.
+    # Create DataFrames for paragraphs and body content.
     df_paragraphs = pd.DataFrame({'Paragraph': paragraphs}) if paragraphs else pd.DataFrame({'Message': ['No paragraphs found']})
+    df_body_content = pd.DataFrame({'Body Content': body_content}) if body_content else pd.DataFrame({'Message': ['No body content found']})
 
     # Write the extracted data to an Excel file.
     with pd.ExcelWriter(output_file_path, engine='openpyxl') as writer:
         df_paragraphs.to_excel(writer, sheet_name='Paragraphs', index=False)
+        df_body_content.to_excel(writer, sheet_name='Body Content', index=False)
         
         # Save each table to its own sheet.
         for i, table_df in enumerate(tables, start=1):
