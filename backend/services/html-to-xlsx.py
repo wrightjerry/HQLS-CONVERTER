@@ -24,6 +24,7 @@ def extract_custom_tags(text):
     Extract custom tags using regex patterns.
     Supported tags: name, body, title, good_result, very_good_result,
     block_question, block_question_variants_answers.
+    
     Returns a dictionary where keys are tag names and values are either a string
     (if one match) or a list of strings (if multiple matches).
     """
@@ -40,39 +41,39 @@ def extract_custom_tags(text):
     for tag, pattern in patterns.items():
         matches = re.findall(pattern, text, flags=re.DOTALL)
         if matches:
-            # Store as a string if there's a single match, otherwise as a list.
             custom_tags[tag] = matches[0].strip() if len(matches) == 1 else [m.strip() for m in matches]
     return custom_tags
 
 def extract_paragraphs(soup):
     """
-    Extract paragraphs in a way that preserves sentence integrity.
+    Extract paragraphs in a way that preserves sentence integrity and 
+    includes any content that appears before the first <p> tag.
     
-    If <p> tags exist, use them (with a space separator to join inner lines).
-    Also capture any text that appears before the first <p> tag as a single paragraph.
-    If no <p> tags exist, use the entire body text (with internal newlines replaced by spaces).
+    - It first iterates over the body’s immediate children to capture text before any <p> tag.
+    - Then, it adds text from each <p> tag, using a space as a separator.
+    - If no <p> tags exist, it falls back to the entire body text.
     """
     paragraphs = []
     body = soup.body if soup.body else soup
 
-    # Get text from children before the first <p> tag.
-    pre_paragraph_parts = []
-    for child in body.contents:
+    # Capture text from nodes before the first <p> tag.
+    pre_text_parts = []
+    for child in body.children:
         if getattr(child, 'name', None) == 'p':
             break
         if isinstance(child, NavigableString):
             text = child.strip()
             if text:
-                pre_paragraph_parts.append(text)
+                pre_text_parts.append(text)
         else:
             text = child.get_text(" ", strip=True)
             if text:
-                pre_paragraph_parts.append(text)
-    pre_paragraph = " ".join(pre_paragraph_parts).strip()
-    if pre_paragraph:
-        paragraphs.append(pre_paragraph)
+                pre_text_parts.append(text)
+    pre_text = " ".join(pre_text_parts).strip()
+    if pre_text:
+        paragraphs.append(pre_text)
     
-    # Use <p> tags if available.
+    # Now capture all <p> tag texts.
     p_tags = body.find_all('p')
     if p_tags:
         for p in p_tags:
@@ -80,7 +81,7 @@ def extract_paragraphs(soup):
             if p_text:
                 paragraphs.append(p_text)
     else:
-        # Fallback: use entire body text as one paragraph.
+        # Fallback if no <p> tags exist.
         full_text = body.get_text(" ", strip=True)
         if full_text:
             paragraphs = [full_text]
@@ -90,8 +91,11 @@ def extract_paragraphs(soup):
 def extract_tables(soup):
     """
     Extract tables from the HTML.
-    Checks for a <tbody> tag; if found, iterates its rows, otherwise uses all <tr> elements.
-    Returns a list of DataFrames (one per table).
+    Checks for a <tbody> tag; if found, it iterates over its rows, otherwise
+    it uses all <tr> elements. Each cell's text is extracted using a space separator
+    to maintain sentence integrity.
+    
+    Returns a list of Pandas DataFrames (one per table).
     """
     tables = []
     for table in soup.find_all('table'):
@@ -101,7 +105,6 @@ def extract_tables(soup):
         for row in rows:
             cells = row.find_all(['th', 'td'])
             if cells:
-                # Use space as a separator to preserve sentence integrity.
                 row_data = [cell.get_text(" ", strip=True) for cell in cells]
                 table_data.append(row_data)
         if table_data:
@@ -111,31 +114,32 @@ def extract_tables(soup):
 def html_to_excel(input_file_path, output_file_path):
     """
     Convert an HTML file to an Excel workbook.
-    Extracts paragraphs, tables, and custom-tag content,
-    saving each into separate sheets.
+    Extracts paragraphs, tables, and custom tag content,
+    then saves each type to a separate sheet.
     """
-    # Read file content using multiple encodings.
+    # Read the file content using multiple encoding attempts.
     content = read_file_with_encodings(input_file_path)
     if content is None:
         print(f"Warning: Could not decode '{input_file_path}' with any attempted encoding. Skipping file.")
         return
-
+    
     # Parse the HTML content.
     soup = BeautifulSoup(content, 'html.parser')
     
     # Extract paragraphs with improved sentence handling.
     paragraphs = extract_paragraphs(soup)
     
-    # Re-parse the original content to extract tables (since paragraph extraction may modify the soup).
+    # Re-parse the original content to extract tables (since the soup may have been modified).
     soup_for_tables = BeautifulSoup(content, 'html.parser')
     tables = extract_tables(soup_for_tables)
     
     # Extract custom tags using regex on the raw content.
     custom_tags = extract_custom_tags(content)
-
+    
     # Create a DataFrame for paragraphs.
     df_paragraphs = pd.DataFrame({'Paragraph': paragraphs}) if paragraphs else pd.DataFrame({'Message': ['No paragraphs found']})
     
+    # Write the data to an Excel file.
     with pd.ExcelWriter(output_file_path, engine='openpyxl') as writer:
         df_paragraphs.to_excel(writer, sheet_name='Paragraphs', index=False)
         
@@ -149,7 +153,7 @@ def html_to_excel(input_file_path, output_file_path):
                 df_tag = pd.DataFrame({tag: tag_content})
             else:
                 df_tag = pd.DataFrame({tag: [tag_content]})
-            # Limit sheet name to 31 characters.
+            # Ensure the sheet name is within Excel's 31-character limit.
             sheet_name = tag.capitalize()[:31]
             df_tag.to_excel(writer, sheet_name=sheet_name, index=False)
     
