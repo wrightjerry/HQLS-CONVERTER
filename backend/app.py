@@ -7,7 +7,7 @@ app = Flask(__name__)
 CORS(app)  # Allows frontend to communicate with backend
 
 UPLOAD_FOLDER = "storage"
-CONVERSION_SCRIPTS_FOLDER = "services"  # Update this path to the actual location of your scripts
+CONVERSION_SCRIPTS_FOLDER = os.path.join(os.path.dirname(__file__), "services")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # Dictionary to track the mapping of output files to input files
@@ -71,7 +71,7 @@ def convert_files(files, conversion_type):
         output_file = f"{os.path.splitext(file)[0]}.xlsx"
         output_path = os.path.join(UPLOAD_FOLDER, output_file)
         
-        script_path = os.path.join(CONVERSION_SCRIPTS_FOLDER)
+        script_path = CONVERSION_SCRIPTS_FOLDER
         
         if conversion_type == "DOC-TO-XLSX":
             subprocess.run(["python", os.path.join(script_path, "doc-to-xlsx.py"), input_path, output_path])
