@@ -26,14 +26,27 @@ def html_to_excel(input_file_path, output_file_path):
     # Extract paragraphs
     paragraphs = [p.get_text(strip=True) for p in soup.find_all('p') if p.get_text(strip=True)]
 
-    # Create a DataFrame with paragraphs
-    df = pd.DataFrame(paragraphs, columns=['Paragraph'])
+    # Extract tables
+    tables = []
+    for table in soup.find_all('table'):
+        table_data = []
+        for row in table.find_all('tr'):
+            row_data = [cell.get_text(strip=True) for cell in row.find_all(['td', 'th'])]
+            table_data.append(row_data)
+        tables.append(pd.DataFrame(table_data))
 
-    # Save DataFrame to Excel
-    df.to_excel(output_file_path, index=False, engine='openpyxl')
+    # Combine paragraphs and tables into a single DataFrame
+    data = {'Paragraph': paragraphs}
+    df_paragraphs = pd.DataFrame(data)
+    
+    # Save paragraphs to Excel
+    with pd.ExcelWriter(output_file_path, engine='openpyxl') as writer:
+        df_paragraphs.to_excel(writer, sheet_name='Paragraphs', index=False)
+        for i, table in enumerate(tables):
+            table.to_excel(writer, sheet_name=f'Table_{i+1}', index=False)
 
     # Print progress output
-    print(f"Processed '{input_file_path}' with {len(paragraphs)} paragraphs. Saved to '{output_file_path}'")
+    print(f"Processed '{input_file_path}' with {len(paragraphs)} paragraphs and {len(tables)} tables. Saved to '{output_file_path}'")
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
