@@ -26,6 +26,18 @@ const FileUpload = () => {
   // Handler for file input changes
   const handleFileChange = (event) => {
     const selectedFiles = Array.from(event.target.files);
+
+    // Check if the number of selected files exceeds the limit
+    if (selectedFiles.length > 50) {
+      setErrorMessage("You can only upload up to 50 files at a time.");
+      setFiles([]); // Clear the file selection
+      if (fileInputRef.current) {
+        fileInputRef.current.value = null; // Reset the file input field
+      }
+      return;
+    }
+
+    setErrorMessage(""); // Clear any previous error messages
     setFiles(selectedFiles);
   };
 
@@ -65,12 +77,24 @@ const FileUpload = () => {
           },
         }
       );
+
+      // Check if the backend returned an error
+      if (response.data.error) {
+        setErrorMessage(response.data.error);
+        setIsUploading(false);
+        return;
+      }
+
       console.log("Upload response:", response.data);
       setUploadedFiles(response.data.files);
       setProgress(100);
     } catch (error) {
       console.error("Upload failed:", error);
-      alert("Upload failed: " + error.message);
+      if (error.response && error.response.data.error) {
+        setErrorMessage(error.response.data.error); // Display backend error message
+      } else {
+        alert("Upload failed: " + error.message);
+      }
     } finally {
       setIsUploading(false);
     }

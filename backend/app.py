@@ -22,6 +22,11 @@ def index():
 def upload_files():
     files = request.files.getlist("files")
     conversion_type = request.form.get("conversion_type")
+
+    # Check if the number of files exceeds the limit
+    if len(files) > 50:
+        return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
+
     uploaded_files = []
 
     for file in files:
@@ -110,5 +115,5 @@ def convert_files(files, conversion_type):
     return converted_files
 
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
+    port = int(os.environ.get('PORT', 5001))
     app.run(host='0.0.0.0', port=port, debug=True)
