@@ -41,28 +41,40 @@ def upload_files():
 def download_file(filename):
     """Handles file download."""
     file_path = os.path.join(UPLOAD_FOLDER, filename)
+    print(f"Download requested for: {file_path}")  # Log the file path
+
     if not os.path.exists(file_path):
-        print(f"File not found: {file_path}")
+        print(f"File not found: {file_path}")  # Log missing file
         return jsonify({"error": "File not found"}), 404
 
-    @after_this_request
-    def remove_file(response):
+    return send_from_directory(UPLOAD_FOLDER, filename)
+
+@app.route('/delete/<filename>', methods=['DELETE'])
+def delete_file(filename):
+    """Deletes a file after it has been downloaded."""
+    file_path = os.path.join(UPLOAD_FOLDER, filename)
+    print(f"Delete requested for: {file_path}")  # Log the file path
+
+    if os.path.exists(file_path):
         try:
-            # Remove the output file
             os.remove(file_path)
+            print(f"Deleted file: {file_path}")  # Log successful deletion
             # Remove the corresponding input file
             input_filename = file_mapping.get(filename)
             if input_filename:
                 input_file_path = os.path.join(UPLOAD_FOLDER, input_filename)
                 if os.path.exists(input_file_path):
                     os.remove(input_file_path)
+                    print(f"Deleted input file: {input_file_path}")  # Log input file deletion
                 # Remove the mapping entry
                 del file_mapping[filename]
+            return jsonify({"message": "File deleted successfully"}), 200
         except Exception as e:
-            print(f"Error removing file {filename}: {e}")
-        return response
-
-    return send_from_directory(UPLOAD_FOLDER, filename)
+            print(f"Error deleting file {filename}: {e}")
+            return jsonify({"error": "Error deleting file"}), 500
+    else:
+        print(f"File not found: {file_path}")  # Log missing file
+        return jsonify({"error": "File not found"}), 404
 
 def convert_files(files, conversion_type):
     """Converts files based on the conversion type."""

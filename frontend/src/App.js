@@ -86,16 +86,32 @@ const FileUpload = () => {
   const downloadAllFiles = async () => {
     const zip = new JSZip();
     const folder = zip.folder("converted_files");
+    const deletedFiles = new Set(); // Track deleted files
 
     try {
       for (const file of uploadedFiles) {
-        const response = await axios.get(`${process.env.REACT_APP_API_URL}/download/${file}`, {
-          responseType: "blob",
-        });
-        console.log("Download response for file:", file, response);
-        folder.file(file, response.data);
+        try {
+          // Download the file
+          const response = await axios.get(`${process.env.REACT_APP_API_URL}/download/${file}`, {
+            responseType: "blob",
+          });
+          console.log("Download response for file:", file, response);
+          folder.file(file, response.data);
+
+          // Delete the file only if it hasn't been deleted yet
+          if (!deletedFiles.has(file)) {
+            console.log(`Attempting to delete file: ${file}`);
+            await axios.delete(`${process.env.REACT_APP_API_URL}/delete/${file}`);
+            deletedFiles.add(file); // Mark the file as deleted
+            console.log(`File deleted: ${file}`);
+          }
+        } catch (error) {
+          console.error(`Failed to download or delete file: ${file}`, error);
+          alert(`Failed to download or delete file: ${file}`);
+        }
       }
 
+      // Generate and save the zip file
       zip.generateAsync({ type: "blob" }).then((content) => {
         saveAs(content, "converted_files.zip");
       });
@@ -339,7 +355,7 @@ const FileUpload = () => {
         }
         li:hover { background-color: #f1f1f1; }
         button:hover { background-color: #b22222; } /* Darker shade of the header color */
-        a:hover { background-color: #b22222; } /* Style the anchor tag itself */
+        a:hover { background-color: #b22222; display: inline-block; } /* Ensure the anchor tag can have a background */
         @keyframes progressBar {
           0% { width: 0; }
           100% { width: ${progress}%; }
