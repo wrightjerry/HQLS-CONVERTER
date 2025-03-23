@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import axios from "axios";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
@@ -11,6 +11,7 @@ const FileUpload = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [progress, setProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef(null);
 
   const supportedFileTypes = {
     "DOC-TO-XLSX": [".doc", ".docx"],
@@ -399,6 +400,7 @@ const FileUpload = () => {
             onChange={handleFileChange}
             style={inputStyle}
             disabled={isUploading}
+            ref={fileInputRef}
           />
           <br />
           <button
@@ -436,9 +438,35 @@ const FileUpload = () => {
             <>
               <div style={convertedFilesHeadingStyle}>
                 <h3>Converted File(s)</h3>
-                <button style={downloadAllButtonStyle} onClick={downloadAllFiles}>
-                  DOWNLOAD ALL
-                </button>
+                <div style={{ display: "flex", gap: "10px" }}>
+                  <button
+                    style={{
+                      backgroundColor: "#4CAF50", // Green color for "COMPLETED" button
+                      color: "#fff",
+                      padding: "10px",
+                      border: "none",
+                      borderRadius: "4px",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => {
+                      setFiles([]);
+                      setUploadedFiles([]);
+                      setSelectedConversion("Select Conversion");
+                      setErrorMessage("");
+                      setProgress(0);
+
+                      // Clear the file input field
+                      if (fileInputRef.current) {
+                        fileInputRef.current.value = null;
+                      }
+                    }}
+                  >
+                    COMPLETED
+                  </button>
+                  <button style={downloadAllButtonStyle} onClick={downloadAllFiles}>
+                    DOWNLOAD ALL
+                  </button>
+                </div>
               </div>
               <div style={fileListContainerStyle}>
                 <ul style={{ padding: 0, listStyle: "none" }}>
