@@ -338,8 +338,8 @@ const FileUpload = () => {
           100% { transform: rotate(360deg); }
         }
         li:hover { background-color: #f1f1f1; }
-        button:hover { background-color: #b22222; } // Darker shade of the header color
-        a:hover button { background-color: #b22222; } // Darker shade of the header color
+        button:hover { background-color: #b22222; } /* Darker shade of the header color */
+        a:hover { background-color: #b22222; } /* Style the anchor tag itself */
         @keyframes progressBar {
           0% { width: 0; }
           100% { width: ${progress}%; }
