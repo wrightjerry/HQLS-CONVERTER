@@ -41,6 +41,6 @@ setup(
         'urllib3==2.3.0',
         'Werkzeug==3.1.3',
         'xlrd==2.0.1',
-        'PyMuPDF==1.21.1'
+        'PyMuPDF==1.25.4'  # Updated version to match requirements.txt
     ],
 )
