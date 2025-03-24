@@ -75,7 +75,7 @@ def validate_and_correct_json(content):
 
 def json_to_excel(input_file_path, output_file_path):
     """
-    Convert a JSON file to an Excel file with extracted key-value pairs.
+    Convert a JSON file to an Excel file with 'source' and 'target' values in separate columns.
     :param input_file_path: Path to the input JSON file.
     :param output_file_path: Path to the output Excel file.
     """
@@ -87,15 +87,21 @@ def json_to_excel(input_file_path, output_file_path):
                 print(f"Skipping invalid JSON file: {input_file_path}")
                 return
 
-            all_values = extract_values(data)
+            # Ensure the data is a list of dictionaries
+            if not isinstance(data, list):
+                print(f"Expected a list of objects in the JSON file: {input_file_path}")
+                return
 
-            # Write extracted key-value pairs to an Excel file
+            # Write 'source' and 'target' values to an Excel file
             workbook = Workbook()
             sheet = workbook.active
             sheet.title = "Extracted Values"
-            sheet.append(["Key", "Value"])  # Column titles
-            for key, value in all_values:
-                sheet.append([key, value])
+            sheet.append(["Source", "Target"])  # Column titles
+
+            for item in data:
+                source = item.get("source", "")  # Get 'source' value or empty string if missing
+                target = item.get("target", "")  # Get 'target' value or empty string if missing
+                sheet.append([source, target])
 
             workbook.save(output_file_path)
             print(f"Processed {input_file_path} and saved to {output_file_path}")
