@@ -3,7 +3,7 @@ from flask_cors import CORS
 import os
 import uuid
 import subprocess
-from celery_worker import make_celery
+from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from tasks import convert_file_task  # Import the task from tasks.py
 
