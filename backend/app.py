@@ -45,8 +45,7 @@ def index():
 def upload_files():
     files = request.files.getlist("files")
     conversion_type = request.form.get("conversion_type")
-    
-    # Validate conversion type and number of files
+
     if conversion_type not in VALID_CONVERSION_TYPES:
         return jsonify({"error": f"Invalid conversion type: {conversion_type}"}), 400
     if len(files) > 50:
@@ -54,20 +53,13 @@ def upload_files():
 
     job_ids = []    
     for file in files:
-        # Quickly save the file using a secure filename
-        filename = secure_filename(file.filename)  
-        file_path = os.path.join(UPLOAD_FOLDER, filename)
-        file.save(file_path)
-
-        output_file = f"{os.path.splitext(filename)[0]}.xlsx"
-        output_path = os.path.join(UPLOAD_FOLDER, output_file)
-        file_mapping[output_file] = filename
-
-        # Offload file conversion to Celery immediately
-        job = convert_file_task.apply_async(args=[file_path, output_path, conversion_type])
+        filename = secure_filename(file.filename)
+        # Instead of saving file here, read its bytes (use with caution for very large files)
+        file_data = file.read()
+        # Offload both saving and conversion to Celery by passing file data and filename.
+        job = convert_file_task.apply_async(args=[filename, file_data, conversion_type])
         job_ids.append(job.id)
     
-    # Immediately return the job IDs so the client can poll for status
     return jsonify({"job_ids": job_ids}), 202
 
 @app.route('/download/<filename>', methods=['GET'])
