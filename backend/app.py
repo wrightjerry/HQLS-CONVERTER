@@ -5,7 +5,7 @@ import uuid
 import subprocess
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
-from tasks import convert_file_task  # Import the task from tasks.py
+from backend.tasks import convert_file_task  # Import the task from tasks.py
 
 
 app = Flask(__name__)
