@@ -2,10 +2,14 @@ import os
 import subprocess
 from celery import Celery
 
+redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
+    redis_url += "?ssl_cert_reqs=CERT_REQUIRED"
+
 celery = Celery(
     "tasks",
-    broker=os.environ.get("REDIS_URL", "redis://localhost:6379/0"),
-    backend=os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+    broker=redis_url,
+    backend=redis_url
 )
 
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "storage")
