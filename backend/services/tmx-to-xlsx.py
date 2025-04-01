@@ -3,45 +3,68 @@
 ##############################################################
 
 import os
-import xml.etree.ElementTree as ET
+from lxml import etree as ET
 from openpyxl import Workbook
 import sys
+
+def validate_tmx_file(tmx_path):
+    """
+    Validate the TMX file to ensure it is well-formed.
+    """
+    try:
+        parser = ET.XMLParser(encoding="utf-8", recover=True)  # Enables error recovery
+        ET.parse(tmx_path, parser=parser)
+        return True
+    except ET.XMLSyntaxError as e:
+        print(f"Invalid TMX file: {tmx_path}. Error: {e}")
+        return False
 
 def extract_tmx_data(tmx_path):
     """
     Extract translation data from a .tmx file.
     Returns a list of tuples (source_text, target_text).
     """
-    tree = ET.parse(tmx_path)
-    root = tree.getroot()
+    if not validate_tmx_file(tmx_path):
+        raise ValueError(f"Invalid TMX file: {tmx_path}")
 
-    # Detect namespaces dynamically to handle TMX variations
-    namespaces = {k: v for k, v in root.attrib.items() if "xmlns" in k}
-    ns = {None: namespaces.get('xmlns', '')}  # Default namespace handling
+    try:
+        parser = ET.XMLParser(encoding="utf-8", recover=True)
+        tree = ET.parse(tmx_path, parser=parser)
+        root = tree.getroot()
 
-    # Locate the <body> element containing translation units
-    body = root.find('./body', ns)
-    if body is None:
-        raise ValueError(f"No <body> element found in TMX file: {tmx_path}")
+        if root is None:
+            raise ValueError(f"Invalid TMX file structure: {tmx_path}")
 
-    translations = []
-    for tu in body.findall('tu', ns):  # Iterate through translation units
-        source_text, target_text = None, None
+        # Detect namespaces dynamically to handle TMX variations
+        namespaces = root.nsmap if root.nsmap else {}
 
-        for tuv in tu.findall('tuv', ns):  # Iterate through translation variants
-            lang = tuv.get('{http://www.w3.org/XML/1998/namespace}lang')
-            text = tuv.find('seg', ns).text if tuv.find('seg', ns) is not None else ''
+        # Locate the <body> element containing translation units
+        body = root.find('.//body', namespaces)
+        if body is None:
+            raise ValueError(f"No <body> element found in TMX file: {tmx_path}")
 
-            # Identify source and target language segments
-            if lang and lang.startswith('en'):  # Assuming 'en' as source language
-                source_text = text
-            elif lang:  # Any other language as target
-                target_text = text
+        translations = []
+        for tu in body.findall('tu', namespaces):  # Iterate through translation units
+            source_text, target_text = None, None
 
-        if source_text or target_text:
-            translations.append((source_text, target_text))
+            for tuv in tu.findall('tuv', namespaces):  # Iterate through translation variants
+                lang = tuv.get('{http://www.w3.org/XML/1998/namespace}lang')
+                text = tuv.find('seg', namespaces).text if tuv.find('seg', namespaces) is not None else ''
 
-    return translations
+                # Identify source and target language segments
+                if lang and lang.startswith('en'):  # Assuming 'en' as source language
+                    source_text = text
+                elif lang:  # Any other language as target
+                    target_text = text
+
+            if source_text or target_text:
+                translations.append((source_text, target_text))
+
+        return translations
+
+    except Exception as e:
+        print(f"Skipping invalid TMX file {tmx_path}: {e}")
+        return []
 
 def write_to_excel(data, excel_path):
     """
@@ -77,4 +100,5 @@ if __name__ == "__main__":
         data = extract_tmx_data(input_tmx_path)
         write_to_excel(data, output_excel_path)
     except Exception as e:
-        print(f"Error processing {input_tmx_path}: {e}")
+        print(f"Error: {e}")
+        sys.exit(1)

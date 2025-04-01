@@ -13,6 +13,8 @@ def extract_values(data, parent_key=''):
     """
     values = []
     if isinstance(data, dict):
+        # Convert dictionary values to a list
+        data = list(data.values())
         for key, value in data.items():
             full_key = f"{parent_key}.{key}" if parent_key else key
             values.extend(extract_values(value, full_key))

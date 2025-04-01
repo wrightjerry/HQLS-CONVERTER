@@ -7,7 +7,8 @@ const FileUpload = () => {
   const [files, setFiles] = useState([]);
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selectedConversion, setSelectedConversion] = useState("Select Conversion");
+  const [selectedConversion, setSelectedConversion] =
+    useState("Select Conversion");
   const [errorMessage, setErrorMessage] = useState("");
   const [progress, setProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
@@ -23,9 +24,51 @@ const FileUpload = () => {
     "TMX-TO-XLSX": [".tmx"],
   };
 
+  const checkJobStatus = async (jobId) => {
+    try {
+      const response = await axios.get(
+        `${process.env.REACT_APP_API_URL}/status/${jobId}`
+      );
+      return response.data;
+    } catch (error) {
+      console.error("Error checking job status:", error);
+      return { status: "FAILURE", error: error.message };
+    }
+  };
+
+  const pollJobStatus = async (jobIds) => {
+    const interval = setInterval(async () => {
+      const statuses = await Promise.all(
+        jobIds.map((id) => checkJobStatus(id))
+      );
+
+      // Debugging: Log the statuses of the jobs
+      console.log("Job statuses:", statuses);
+
+      const allCompleted = statuses.every(
+        (status) => status.status === "SUCCESS"
+      );
+
+      if (allCompleted) {
+        clearInterval(interval);
+
+        // Debugging: Log the uploaded files after successful conversion
+        console.log("Uploaded files after conversion:", uploadedFiles);
+      }
+    }, 5000); // Poll every 5 seconds
+  };
+
   // Handler for file input changes
   const handleFileChange = (event) => {
+    if (!event.target.files) {
+      setErrorMessage("No files selected.");
+      return;
+    }
+
     const selectedFiles = Array.from(event.target.files);
+
+    // Debugging: Log the selected files
+    console.log("Files selected:", selectedFiles);
 
     // Check if the number of selected files exceeds the limit
     if (selectedFiles.length > 50) {
@@ -39,10 +82,16 @@ const FileUpload = () => {
 
     setErrorMessage(""); // Clear any previous error messages
     setFiles(selectedFiles);
+
+    // Debugging: Log the updated files state
+    console.log("Files state after selection:", selectedFiles);
   };
 
   // Function to upload files with progress monitoring
   const uploadFiles = async () => {
+    // Debugging: Log the files state before uploading
+    console.log("Files to upload:", files);
+
     setProgress(0);
     setIsUploading(true);
     const formData = new FormData();
@@ -52,11 +101,14 @@ const FileUpload = () => {
     // Validate file types
     const validExtensions = supportedFileTypes[selectedConversion];
     const invalidFiles = files.filter(
-      (file) => !validExtensions.includes(file.name.slice(file.name.lastIndexOf(".")))
+      (file) =>
+        !validExtensions.includes(file.name.slice(file.name.lastIndexOf(".")))
     );
 
     if (invalidFiles.length > 0) {
-      setErrorMessage("File not supported. Please upload the correct file type.");
+      setErrorMessage(
+        "File not supported. Please upload the correct file type."
+      );
       setIsUploading(false);
       return;
     } else {
@@ -78,6 +130,9 @@ const FileUpload = () => {
         }
       );
 
+      // Debugging: Log the response from the backend
+      console.log("Upload response:", response.data);
+
       // Check if the backend returned an error
       if (response.data.error) {
         setErrorMessage(response.data.error);
@@ -85,9 +140,16 @@ const FileUpload = () => {
         return;
       }
 
-      console.log("Upload response:", response.data);
-      setUploadedFiles(response.data.files);
+      setUploadedFiles(response.data.files || []);
       setProgress(100);
+
+      const jobIds = response.data.job_ids;
+
+      // Debugging: Log the job IDs returned by the backend
+      console.log("Job IDs:", jobIds);
+
+      // Start polling for job status
+      pollJobStatus(jobIds);
     } catch (error) {
       console.error("Upload failed:", error);
       if (error.response && error.response.data.error) {
@@ -110,28 +172,22 @@ const FileUpload = () => {
   const downloadAllFiles = async () => {
     const zip = new JSZip();
     const folder = zip.folder("converted_files");
-    const deletedFiles = new Set(); // Track deleted files
 
     try {
       for (const file of uploadedFiles) {
         try {
           // Download the file
-          const response = await axios.get(`${process.env.REACT_APP_API_URL}/download/${file}`, {
-            responseType: "blob",
-          });
-          console.log("Download response for file:", file, response);
+          const response = await axios.get(
+            `${process.env.REACT_APP_API_URL}/download/${file}`,
+            { responseType: "blob" }
+          );
           folder.file(file, response.data);
 
-          // Delete the file only if it hasn't been deleted yet
-          if (!deletedFiles.has(file)) {
-            console.log(`Attempting to delete file: ${file}`);
-            await axios.delete(`${process.env.REACT_APP_API_URL}/delete/${file}`);
-            deletedFiles.add(file); // Mark the file as deleted
-            console.log(`File deleted: ${file}`);
-          }
+          // Delete the file after downloading
+          await axios.delete(`${process.env.REACT_APP_API_URL}/delete/${file}`);
+          console.log(`Deleted file: ${file}`);
         } catch (error) {
           console.error(`Failed to download or delete file: ${file}`, error);
-          alert(`Failed to download or delete file: ${file}`);
         }
       }
 
@@ -311,11 +367,11 @@ const FileUpload = () => {
   const fileListContainerStyle = {
     marginTop: "10px",
     textAlign: "left",
-    maxHeight: uploadedFiles.length > 5 ? "300px" : "auto", // Set max height if more than 5 files
-    overflowY: uploadedFiles.length > 5 ? "scroll" : "visible", // Enable scrolling if more than 5 files
-    border: uploadedFiles.length > 5 ? "1px solid #ccc" : "none", // Add border if more than 5 files
-    borderRadius: "8px", // Make the edges curved
-    padding: "10px", // Add padding
+    maxHeight: (uploadedFiles?.length || 0) > 5 ? "300px" : "auto",
+    overflowY: (uploadedFiles?.length || 0) > 5 ? "scroll" : "visible",
+    border: (uploadedFiles?.length || 0) > 5 ? "1px solid #ccc" : "none",
+    borderRadius: "8px",
+    padding: "10px",
   };
 
   const fileItemStyle = {
@@ -387,7 +443,7 @@ const FileUpload = () => {
       `}</style>
       <header style={headerStyle}>
         <img
-          src="/hqls.png"  // Replace with your actual image URL or local path (e.g., /logo.png)
+          src="/hqls.png" // Replace with your actual image URL or local path (e.g., /logo.png)
           alt="Logo"
           style={logoStyle}
         />
@@ -397,7 +453,9 @@ const FileUpload = () => {
         <aside style={sidebarStyle}>
           <h3 style={sidebarHeadingStyle}>FILE CONVERTER</h3>
           <div
-            onClick={!isUploading ? () => setShowDropdown(!showDropdown) : undefined}
+            onClick={
+              !isUploading ? () => setShowDropdown(!showDropdown) : undefined
+            }
             style={dropdownToggleStyle}
           >
             <span>{selectedConversion}</span>
@@ -405,22 +463,40 @@ const FileUpload = () => {
           </div>
           {showDropdown && (
             <ul style={dropdownStyle}>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("DOC-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("DOC-TO-XLSX")}
+              >
                 DOC-TO-XLSX
               </li>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("PDF-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("PDF-TO-XLSX")}
+              >
                 PDF-TO-XLSX
               </li>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("HTML-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("HTML-TO-XLSX")}
+              >
                 HTML-TO-XLSX
               </li>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("JSON-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("JSON-TO-XLSX")}
+              >
                 JSON-TO-XLSX
               </li>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("PO-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("PO-TO-XLSX")}
+              >
                 PO-TO-XLSX
               </li>
-              <li style={dropdownItemStyle} onClick={() => handleDropdownItemClick("XLS-TO-XLSX")}>
+              <li
+                style={dropdownItemStyle}
+                onClick={() => handleDropdownItemClick("XLS-TO-XLSX")}
+              >
                 XLS-TO-XLSX
               </li>
               <li
@@ -467,15 +543,23 @@ const FileUpload = () => {
           {/* Progress Bar */}
           {progress > 0 && (
             <div style={progressContainerStyle}>
-              <div style={{ ...progressBarStyle, animation: `progressBar 1s ease-out` }}></div>
+              <div
+                style={{
+                  ...progressBarStyle,
+                  animation: `progressBar 1s ease-out`,
+                }}
+              ></div>
               <div style={progressTextStyle}>{progress}%</div>
             </div>
           )}
 
           {errorMessage && <div style={errorStyle}>{errorMessage}</div>}
 
-          {uploadedFiles.length > 0 && (
+          {uploadedFiles && uploadedFiles.length > 0 && (
             <>
+              {/* Debugging: Log the uploaded files before rendering */}
+              {console.log("Rendering uploaded files:", uploadedFiles)}
+
               <div style={convertedFilesHeadingStyle}>
                 <h3>Converted File(s)</h3>
                 <div style={{ display: "flex", gap: "10px" }}>
@@ -503,7 +587,10 @@ const FileUpload = () => {
                   >
                     COMPLETED
                   </button>
-                  <button style={downloadAllButtonStyle} onClick={downloadAllFiles}>
+                  <button
+                    style={downloadAllButtonStyle}
+                    onClick={downloadAllFiles}
+                  >
                     DOWNLOAD ALL
                   </button>
                 </div>
