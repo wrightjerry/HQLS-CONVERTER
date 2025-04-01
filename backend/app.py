@@ -3,6 +3,7 @@ from flask_cors import CORS
 import os
 import uuid
 import subprocess
+from werkzeug.utils import secure_filename
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
@@ -44,32 +45,30 @@ def index():
 def upload_files():
     files = request.files.getlist("files")
     conversion_type = request.form.get("conversion_type")
-
-    # Validate conversion_type
+    
+    # Validate conversion type and number of files
     if conversion_type not in VALID_CONVERSION_TYPES:
         return jsonify({"error": f"Invalid conversion type: {conversion_type}"}), 400
-
     if len(files) > 50:
         return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
 
-    job_ids = []
+    job_ids = []    
     for file in files:
-        file_path = os.path.join(UPLOAD_FOLDER, file.filename)
+        # Quickly save the file using a secure filename
+        filename = secure_filename(file.filename)  
+        file_path = os.path.join(UPLOAD_FOLDER, filename)
         file.save(file_path)
 
-        output_file = f"{os.path.splitext(file.filename)[0]}.xlsx"
+        output_file = f"{os.path.splitext(filename)[0]}.xlsx"
         output_path = os.path.join(UPLOAD_FOLDER, output_file)
+        file_mapping[output_file] = filename
 
-        # Track the mapping of output files to input files
-        file_mapping[output_file] = file.filename
-
-        # Enqueue the task
-        job_id = str(uuid.uuid4())
-        convert_file_task.apply_async(args=[file_path, output_path, conversion_type], task_id=job_id)
-        job_ids.append(job_id)
-
-    filenames = [f"{os.path.splitext(file.filename)[0]}.xlsx" for file in files]
-    return jsonify({"job_ids": job_ids, "files": filenames})
+        # Offload file conversion to Celery immediately
+        job = convert_file_task.apply_async(args=[file_path, output_path, conversion_type])
+        job_ids.append(job.id)
+    
+    # Immediately return the job IDs so the client can poll for status
+    return jsonify({"job_ids": job_ids}), 202
 
 @app.route('/download/<filename>', methods=['GET'])
 def download_file(filename):
