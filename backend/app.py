@@ -7,11 +7,21 @@ from werkzeug.utils import secure_filename
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
-from cloudinary import uploader
+import cloudinary 
+import cloudinary.uploader
+import cloudinary.api
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
 cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
+
+# Configure Cloudinary using the recommended method
+cloudinary.config(
+    cloud_name=cloudinary_cloud_name,
+    api_key=cloudinary_api_key,
+    api_secret=cloudinary_api_secret,
+    secure=True
+)
 
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
@@ -75,7 +85,7 @@ def delete_file(public_id):
     """Deletes a file from Cloudinary."""
     try:
         # Delete the file from Cloudinary
-        response = uploader.destroy(public_id, resource_type="raw")
+        response = cloudinary.uploader.destroy(public_id, resource_type="raw")
         if response.get("result") == "ok":
             return jsonify({"message": f"File with public ID {public_id} deleted successfully."}), 200
         else:

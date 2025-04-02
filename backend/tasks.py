@@ -1,11 +1,20 @@
 import os
 import subprocess
 from celery import Celery
-from cloudinary import uploader
+import cloudinary  # Import Cloudinary
+import cloudinary.uploader  # Import Cloudinary uploader
+import cloudinary.api
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
 cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
+
+cloudinary.config(
+    cloud_name=cloudinary_cloud_name,
+    api_key=cloudinary_api_key,
+    api_secret=cloudinary_api_secret,
+    secure=True
+)
 
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
@@ -55,7 +64,7 @@ def convert_file_task(filename, file_data, conversion_type):
             raise FileNotFoundError(f"Output file not created: {output_path}")
 
         # Upload the output file to Cloudinary
-        cloudinary_response = uploader.upload(output_path, resource_type="raw")
+        cloudinary_response = cloudinary.uploader.upload(output_path, resource_type="raw")
         cloudinary_url = cloudinary_response.get("secure_url")
 
         # Return the Cloudinary URL
