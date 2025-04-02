@@ -1,2 +1,2 @@
 web: gunicorn backend.app:app
-worker: celery -A backend.tasks worker --loglevel=info
+worker: celery -A backend.celery_worker.celery worker --loglevel=info
