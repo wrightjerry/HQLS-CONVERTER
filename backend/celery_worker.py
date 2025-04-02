@@ -8,4 +8,9 @@ if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
 def make_celery(app):
     celery = Celery(app.import_name, broker=redis_url, backend=redis_url)
     celery.conf.update(app.config)
+
+    # Task time limits
+    celery.conf.task_soft_time_limit = 300  # 5 minutes
+    celery.conf.task_time_limit = 360  # 6 minutes
+
     return celery

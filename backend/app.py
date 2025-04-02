@@ -75,6 +75,7 @@ def download_file(filename):
         print(f"File not found: {file_path}")  # Log missing file
         return jsonify({"error": "File not found"}), 404
 
+    print(f"File found. Sending file: {file_path}")
     return send_from_directory(UPLOAD_FOLDER, filename)
 
 @app.route('/delete/<filename>', methods=['DELETE'])
