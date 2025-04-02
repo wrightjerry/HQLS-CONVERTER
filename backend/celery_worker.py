@@ -1,6 +1,11 @@
 import os
 from celery import Celery
 
+
+cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
+cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
+cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
+
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
     redis_url += "?ssl_cert_reqs=CERT_NONE"
@@ -15,5 +20,11 @@ def make_celery(app):
     # Task time limits
     celery.conf.task_soft_time_limit = 300  # 5 minutes
     celery.conf.task_time_limit = 360  # 6 minutes
+
+    # Worker settings
+    celery.conf.worker_prefetch_multiplier = 1
+
+    # Result expiration
+    celery.conf.result_expires = 3600  # 1 hour (3600 seconds)
 
     return celery

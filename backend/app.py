@@ -7,6 +7,11 @@ from werkzeug.utils import secure_filename
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
+import cloudinary.uploader
+
+cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
+cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
+cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
 
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
@@ -65,46 +70,19 @@ def upload_files():
     
     return jsonify({"job_ids": job_ids}), 202
 
-@app.route('/download/<filename>', methods=['GET'])
-def download_file(filename):
-    """Handles file download."""
-    file_path = os.path.join(UPLOAD_FOLDER, filename)
-    print(f"Download requested for: {file_path}")  # Log the file path
-
-    if not os.path.exists(file_path):
-        print(f"File not found: {file_path}")  # Log missing file
-        return jsonify({"error": "File not found"}), 404
-
-    print(f"File found. Sending file: {file_path}")
-    return send_from_directory(UPLOAD_FOLDER, filename)
-
-@app.route('/delete/<filename>', methods=['DELETE'])
-def delete_file(filename):
-    """Deletes a file (output or input) after it has been downloaded."""
-    file_path = os.path.join(UPLOAD_FOLDER, filename)
-    print(f"Delete requested for: {file_path}")  # Log the file path
-
-    if os.path.exists(file_path):
-        try:
-            # Delete the requested file (output file)
-            os.remove(file_path)
-            print(f"Deleted file: {file_path}")  # Log successful deletion
-
-            # Check if there is a corresponding input file in file_mapping
-            input_filename = file_mapping.pop(filename, None)
-            if input_filename:
-                input_file_path = os.path.join(UPLOAD_FOLDER, input_filename)
-                if os.path.exists(input_file_path):
-                    os.remove(input_file_path)
-                    print(f"Deleted input file: {input_file_path}")
-
-            return jsonify({"message": f"Deleted file: {filename}"}), 200
-        except Exception as e:
-            print(f"Error deleting file: {file_path}, {str(e)}")
-            return jsonify({"error": f"Failed to delete file: {filename}"}), 500
-    else:
-        print(f"File not found: {file_path}")  # Log missing file
-        return jsonify({"error": "File not found"}), 404
+@app.route('/delete/<public_id>', methods=['DELETE'])
+def delete_file(public_id):
+    """Deletes a file from Cloudinary."""
+    try:
+        # Delete the file from Cloudinary
+        response = cloudinary.uploader.destroy(public_id, resource_type="raw")
+        if response.get("result") == "ok":
+            return jsonify({"message": f"File with public ID {public_id} deleted successfully."}), 200
+        else:
+            return jsonify({"error": f"Failed to delete file with public ID {public_id}."}), 400
+    except Exception as e:
+        print(f"Error deleting file from Cloudinary: {str(e)}")
+        return jsonify({"error": f"Error deleting file: {str(e)}"}), 500
 
 @app.route('/status/<job_id>', methods=['GET'])
 def get_status(job_id):
@@ -113,7 +91,8 @@ def get_status(job_id):
     if task.state == 'PENDING':
         response = {"status": "PENDING"}
     elif task.state == 'SUCCESS':
-        response = {"status": "SUCCESS", "result": task.result}
+        cloudinary_url = task.result
+        response = {"status": "SUCCESS", "result": cloudinary_url}
     elif task.state == 'FAILURE':
         response = {"status": "FAILURE", "error": str(task.info)}
     else:

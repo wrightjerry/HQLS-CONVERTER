@@ -1,6 +1,11 @@
 import os
 import subprocess
 from celery import Celery
+import cloudinary.uploader  # Import Cloudinary uploader
+
+cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
+cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
+cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
 
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
@@ -19,7 +24,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 @celery.task
 def convert_file_task(filename, file_data, conversion_type):
     try:
-        # Write the uploaded file to disk
+        # Write the uploaded file to disk temporarily
         input_path = os.path.join(UPLOAD_FOLDER, filename)
         with open(input_path, 'wb') as f:
             f.write(file_data)
@@ -49,8 +54,13 @@ def convert_file_task(filename, file_data, conversion_type):
         if not os.path.exists(output_path):
             raise FileNotFoundError(f"Output file not created: {output_path}")
 
-        print(f"Conversion successful: {output_file}")
-        return output_file
+        # Upload the output file to Cloudinary
+        cloudinary_response = cloudinary.uploader.upload(output_path, resource_type="raw")
+        cloudinary_url = cloudinary_response.get("secure_url")
+
+        # Return the Cloudinary URL
+        print(f"File uploaded to Cloudinary: {cloudinary_url}")
+        return cloudinary_url
     except Exception as e:
         print(f"Error in convert_file_task: {str(e)}")
         raise

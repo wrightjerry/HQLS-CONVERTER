@@ -52,8 +52,18 @@ const FileUpload = () => {
       if (allCompleted) {
         clearInterval(interval);
 
-        // Debugging: Log the uploaded files after successful conversion
-        console.log("Uploaded files after conversion:", uploadedFiles);
+        // Extract file names and Cloudinary URLs from the statuses
+        const convertedFiles = statuses.map((status) => {
+          const cloudinaryUrl = status.result; // Cloudinary URL
+          const fileName = cloudinaryUrl.split("/").pop().split("?")[0]; // Extract file name from URL
+          return { name: fileName, url: cloudinaryUrl };
+        });
+
+        // Update the uploadedFiles state with the file names and URLs
+        setUploadedFiles(convertedFiles);
+
+        // Debugging: Log the converted files
+        console.log("Converted files:", convertedFiles);
       }
     }, 5000); // Poll every 5 seconds
   };
@@ -176,22 +186,33 @@ const FileUpload = () => {
     try {
       for (const file of uploadedFiles) {
         try {
-          // Download the file
-          const response = await axios.get(
-            `${process.env.REACT_APP_API_URL}/download/${file}`,
-            { responseType: "blob" }
-          );
-          folder.file(file, response.data);
+          // Download the file from Cloudinary
+          const response = await axios.get(file.url, { responseType: "blob" });
 
-          // Delete the file after downloading
-          await axios.delete(`${process.env.REACT_APP_API_URL}/delete/${file}`);
-          console.log(`Deleted file: ${file}`);
+          // Add the file to the ZIP folder
+          folder.file(file.name, response.data);
+
+          // Extract the public ID from the Cloudinary URL
+          const publicId = file.url
+            .split("/")
+            .slice(-2)
+            .join("/")
+            .split(".")[0]; // Remove the file extension
+
+          // Send a DELETE request to the backend to delete the file from Cloudinary
+          await axios.delete(
+            `${process.env.REACT_APP_API_URL}/delete/${publicId}`
+          );
+          console.log(`Deleted file from Cloudinary: ${publicId}`);
         } catch (error) {
-          console.error(`Failed to download or delete file: ${file}`, error);
+          console.error(
+            `Failed to download or delete file: ${file.name}`,
+            error
+          );
         }
       }
 
-      // Generate and save the zip file
+      // Generate and save the ZIP file
       zip.generateAsync({ type: "blob" }).then((content) => {
         saveAs(content, "converted_files.zip");
       });
@@ -557,9 +578,6 @@ const FileUpload = () => {
 
           {uploadedFiles && uploadedFiles.length > 0 && (
             <>
-              {/* Debugging: Log the uploaded files before rendering */}
-              {console.log("Rendering uploaded files:", uploadedFiles)}
-
               <div style={convertedFilesHeadingStyle}>
                 <h3>Converted File(s)</h3>
                 <div style={{ display: "flex", gap: "10px" }}>
@@ -599,11 +617,8 @@ const FileUpload = () => {
                 <ul style={{ padding: 0, listStyle: "none" }}>
                   {uploadedFiles.map((file, index) => (
                     <li key={index} style={fileItemStyle}>
-                      <span>{file}</span>
-                      <a
-                        href={`${process.env.REACT_APP_API_URL}/download/${file}`}
-                        download
-                      >
+                      <span>{file.name}</span>
+                      <a href={file.url} download={file.name}>
                         <button style={downloadButtonStyle}>Download</button>
                       </a>
                     </li>
