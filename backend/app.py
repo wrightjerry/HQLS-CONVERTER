@@ -8,6 +8,9 @@ from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
 
+redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
+    redis_url += "?ssl_cert_reqs=CERT_REQUIRED"
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024  # 1 GB limit
@@ -19,8 +22,8 @@ CONVERSION_SCRIPTS_FOLDER = os.path.join(os.path.dirname(__file__), "services")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # Add Celery configuration
-app.config['CELERY_BROKER_URL'] = 'redis://localhost:6379/0'
-app.config['CELERY_RESULT_BACKEND'] = 'redis://localhost:6379/0'
+app.config['CELERY_BROKER_URL'] = redis_url
+app.config['CELERY_RESULT_BACKEND'] = redis_url
 
 celery = make_celery(app)
 
