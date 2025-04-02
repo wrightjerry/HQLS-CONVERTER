@@ -10,7 +10,7 @@ from backend.tasks import convert_file_task  # Import the task from tasks.py
 
 redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
-    redis_url += "?ssl_cert_reqs=CERT_REQUIRED"
+    redis_url += "?ssl_cert_reqs=CERT_NONE"
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024  # 1 GB limit
