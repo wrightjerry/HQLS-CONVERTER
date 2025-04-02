@@ -7,8 +7,7 @@ from werkzeug.utils import secure_filename
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
-import cloudinary
-import cloudinary.uploader
+from cloudinary import uploader
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
@@ -76,7 +75,7 @@ def delete_file(public_id):
     """Deletes a file from Cloudinary."""
     try:
         # Delete the file from Cloudinary
-        response = cloudinary.uploader.destroy(public_id, resource_type="raw")
+        response = uploader.destroy(public_id, resource_type="raw")
         if response.get("result") == "ok":
             return jsonify({"message": f"File with public ID {public_id} deleted successfully."}), 200
         else:

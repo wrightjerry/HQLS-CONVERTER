@@ -1,8 +1,7 @@
 import os
 import subprocess
 from celery import Celery
-import cloudinary  # Import Cloudinary
-import cloudinary.uploader  # Import Cloudinary uploader
+from cloudinary import uploader
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
@@ -56,7 +55,7 @@ def convert_file_task(filename, file_data, conversion_type):
             raise FileNotFoundError(f"Output file not created: {output_path}")
 
         # Upload the output file to Cloudinary
-        cloudinary_response = cloudinary.uploader.upload(output_path, resource_type="raw")
+        cloudinary_response = uploader.upload(output_path, resource_type="raw")
         cloudinary_url = cloudinary_response.get("secure_url")
 
         # Return the Cloudinary URL
