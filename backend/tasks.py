@@ -1,6 +1,7 @@
 import os
 import subprocess
 from celery import Celery
+import cloudinary  # Import Cloudinary
 import cloudinary.uploader  # Import Cloudinary uploader
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")

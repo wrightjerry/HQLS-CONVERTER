@@ -7,6 +7,7 @@ from werkzeug.utils import secure_filename
 from backend.celery_worker import make_celery
 from celery.result import AsyncResult
 from backend.tasks import convert_file_task  # Import the task from tasks.py
+import cloudinary
 import cloudinary.uploader
 
 cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
