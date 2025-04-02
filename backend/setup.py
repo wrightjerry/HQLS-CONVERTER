@@ -17,6 +17,7 @@ setup(
         'charset-normalizer==3.4.1',
         'click==8.1.8',
         'cloudpathlib==0.21.0',
+        'cloudinary==1.43.0',  # Add this line
         'confection==0.1.5',
         'cryptography==44.0.2',
         'cymem==2.0.11',
