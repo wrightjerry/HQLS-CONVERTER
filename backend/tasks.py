@@ -4,10 +4,14 @@ from celery import Celery
 import cloudinary  # Import Cloudinary
 import cloudinary.uploader  # Import Cloudinary uploader
 import cloudinary.api
+from dotenv import load_dotenv
 
-cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
-cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
-cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
+# Load environment variables from .env file
+load_dotenv()
+
+cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
+cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
+cloudinary_api_secret = os.getenv("CLOUDINARY_API_SECRET")
 
 cloudinary.config(
     cloud_name=cloudinary_cloud_name,
@@ -16,9 +20,10 @@ cloudinary.config(
     secure=True
 )
 
-redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+redis_url = os.getenv("REDIS_URL")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
     redis_url += "?ssl_cert_reqs=CERT_NONE"
+print(f"Redis URL: {redis_url}")
 
 celery = Celery(
     "tasks",

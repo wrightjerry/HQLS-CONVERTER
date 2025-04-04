@@ -10,10 +10,11 @@ from backend.tasks import convert_file_task  # Import the task from tasks.py
 import cloudinary 
 import cloudinary.uploader
 import cloudinary.api
+from dotenv import load_dotenv
 
-cloudinary_cloud_name = os.environ.get("CLOUDINARY_CLOUD_NAME")
-cloudinary_api_key = os.environ.get("CLOUDINARY_API_KEY")
-cloudinary_api_secret = os.environ.get("CLOUDINARY_API_SECRET")
+cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
+cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
+cloudinary_api_secret = os.getenv("CLOUDINARY_API_SECRET")
 
 # Configure Cloudinary using the recommended method
 cloudinary.config(
@@ -23,7 +24,7 @@ cloudinary.config(
     secure=True
 )
 
-redis_url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
+redis_url = os.getenv("REDIS_URL")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
     redis_url += "?ssl_cert_reqs=CERT_NONE"
 
