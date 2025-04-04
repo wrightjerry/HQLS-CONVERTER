@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, send_from_directory, after_this_request
+from flask import Flask, request, jsonify, send_from_directory, after_this_request, Response
 from flask_cors import CORS
 import os
 import uuid
@@ -11,6 +11,8 @@ import cloudinary
 import cloudinary.uploader
 import cloudinary.api
 from dotenv import load_dotenv
+import time
+import json
 
 cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
@@ -70,16 +72,24 @@ def upload_files():
     if len(files) > 50:
         return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
 
-    job_ids = []    
+    job_ids = []
     for file in files:
         filename = secure_filename(file.filename)
-        # Instead of saving file here, read its bytes (use with caution for very large files)
         file_data = file.read()
-        # Offload both saving and conversion to Celery by passing file data and filename.
         job = convert_file_task.apply_async(args=[filename, file_data, conversion_type])
         job_ids.append(job.id)
-    
-    return jsonify({"job_ids": job_ids}), 202
+
+    def generate_status_updates():
+        """Generator function to send periodic updates."""
+        for _ in range(10):  # Poll for 10 iterations (e.g., 20 seconds total)
+            statuses = []
+            for job_id in job_ids:
+                task = AsyncResult(job_id, app=celery)
+                statuses.append({"job_id": job_id, "status": task.state})
+            yield f"data: {json.dumps(statuses)}\n\n"
+            time.sleep(2)  # Wait 2 seconds before sending the next update
+
+    return Response(generate_status_updates(), content_type="text/event-stream")
 
 @app.route('/delete/<public_id>', methods=['DELETE'])
 def delete_file(public_id):
