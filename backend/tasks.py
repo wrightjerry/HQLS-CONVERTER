@@ -26,7 +26,7 @@ if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
 print(f"Redis URL: {redis_url}")
 
 celery = Celery(
-    "tasks",
+    "backend",
     broker=redis_url,
     backend=redis_url
 )
