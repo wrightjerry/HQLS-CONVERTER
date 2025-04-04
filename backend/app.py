@@ -79,17 +79,8 @@ def upload_files():
         job = convert_file_task.apply_async(args=[filename, file_data, conversion_type])
         job_ids.append(job.id)
 
-    def generate_status_updates():
-        """Generator function to send periodic updates."""
-        for _ in range(10):  # Poll for 10 iterations (e.g., 20 seconds total)
-            statuses = []
-            for job_id in job_ids:
-                task = AsyncResult(job_id, app=celery)
-                statuses.append({"job_id": job_id, "status": task.state})
-            yield f"data: {json.dumps(statuses)}\n\n"
-            time.sleep(2)  # Wait 2 seconds before sending the next update
-
-    return Response(generate_status_updates(), content_type="text/event-stream")
+    # Return job IDs immediately
+    return jsonify({"job_ids": job_ids}), 202
 
 @app.route('/delete/<public_id>', methods=['DELETE'])
 def delete_file(public_id):

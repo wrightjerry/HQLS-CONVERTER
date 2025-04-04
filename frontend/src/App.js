@@ -37,35 +37,52 @@ const FileUpload = () => {
   };
 
   const pollJobStatus = async (jobIds) => {
-    const interval = setInterval(async () => {
-      const statuses = await Promise.all(
-        jobIds.map((id) => checkJobStatus(id))
-      );
+    const interval = 20000; // Poll every 20 seconds
+    const timeout = 10 * 60 * 1000; // Stop polling after 10 minutes
+    const startTime = Date.now();
 
-      // Debugging: Log the statuses of the jobs
-      console.log("Job statuses:", statuses);
+    const pollingInterval = setInterval(async () => {
+      try {
+        // Fetch the status of all jobs
+        const statuses = await Promise.all(
+          jobIds.map((id) => checkJobStatus(id))
+        );
 
-      const allCompleted = statuses.every(
-        (status) => status.status === "SUCCESS"
-      );
+        // Debugging: Log the statuses of the jobs
+        console.log("Job statuses:", statuses);
 
-      if (allCompleted) {
-        clearInterval(interval);
+        // Check if all jobs are completed
+        const allCompleted = statuses.every(
+          (status) => status.status === "SUCCESS" || status.status === "FAILURE"
+        );
 
-        // Extract file names and Cloudinary URLs from the statuses
-        const convertedFiles = statuses.map((status) => {
-          const cloudinaryUrl = status.result; // Cloudinary URL
-          const fileName = cloudinaryUrl.split("/").pop().split("?")[0]; // Extract file name from URL
-          return { name: fileName, url: cloudinaryUrl };
-        });
+        if (allCompleted || Date.now() - startTime > timeout) {
+          clearInterval(pollingInterval); // Stop polling
 
-        // Update the uploadedFiles state with the file names and URLs
-        setUploadedFiles(convertedFiles);
+          if (allCompleted) {
+            // Extract file names and Cloudinary URLs from the statuses
+            const convertedFiles = statuses
+              .filter((status) => status.status === "SUCCESS")
+              .map((status) => {
+                const cloudinaryUrl = status.result; // Cloudinary URL
+                const fileName = cloudinaryUrl.split("/").pop().split("?")[0]; // Extract file name from URL
+                return { name: fileName, url: cloudinaryUrl };
+              });
 
-        // Debugging: Log the converted files
-        console.log("Converted files:", convertedFiles);
+            // Update the uploadedFiles state with the file names and URLs
+            setUploadedFiles(convertedFiles);
+
+            // Debugging: Log the converted files
+            console.log("Converted files:", convertedFiles);
+          } else {
+            console.error("Polling timed out before all jobs were completed.");
+          }
+        }
+      } catch (error) {
+        console.error("Error polling job statuses:", error);
+        clearInterval(pollingInterval); // Stop polling on error
       }
-    }, 5000); // Poll every 5 seconds
+    }, interval);
   };
 
   // Handler for file input changes
