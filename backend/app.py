@@ -64,23 +64,35 @@ def index():
 
 @app.route('/upload', methods=['POST'])
 def upload_files():
-    files = request.files.getlist("files")
-    conversion_type = request.form.get("conversion_type")
+    try:
+        files = request.files.getlist("files")
+        conversion_type = request.form.get("conversion_type")
 
-    if conversion_type not in VALID_CONVERSION_TYPES:
-        return jsonify({"error": f"Invalid conversion type: {conversion_type}"}), 400
-    if len(files) > 50:
-        return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
+        # Validate conversion type
+        if conversion_type not in VALID_CONVERSION_TYPES:
+            return jsonify({"error": f"Invalid conversion type: {conversion_type}"}), 400
 
-    job_ids = []
-    for file in files:
-        filename = secure_filename(file.filename)
-        file_data = file.read()
-        job = convert_file_task.apply_async(args=[filename, file_data, conversion_type])
-        job_ids.append(job.id)
+        # Validate file count
+        if len(files) > 50:
+            return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
 
-    # Return job IDs immediately
-    return jsonify({"job_ids": job_ids}), 202
+        job_ids = []
+        for file in files:
+            # Save the file to a temporary location
+            filename = secure_filename(file.filename)
+            temp_file_path = os.path.join(UPLOAD_FOLDER, filename)
+            file.save(temp_file_path)  # Save file to disk instead of reading into memory
+
+            # Queue the Celery task
+            job = convert_file_task.apply_async(args=[filename, temp_file_path, conversion_type])
+            job_ids.append(job.id)
+
+        # Return job IDs immediately
+        return jsonify({"job_ids": job_ids}), 202
+
+    except Exception as e:
+        print(f"Error in /upload: {str(e)}")
+        return jsonify({"error": "An error occurred while processing the upload."}), 500
 
 @app.route('/delete/<public_id>', methods=['DELETE'])
 def delete_file(public_id):
