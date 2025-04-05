@@ -2,6 +2,8 @@ import os
 from celery import Celery
 from dotenv import load_dotenv
 
+# Load environment variables from .env file
+load_dotenv()
 
 cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
 cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
