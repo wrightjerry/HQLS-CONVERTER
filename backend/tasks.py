@@ -40,8 +40,6 @@ def convert_file_task(filename, file_data, conversion_type):
     try:
         # Write the uploaded file to disk temporarily
         input_path = os.path.join(UPLOAD_FOLDER, filename)
-        with open(input_path, 'wb') as f:
-            f.write(file_data)
         print(f"File saved to: {input_path}")
 
         # Define output file path

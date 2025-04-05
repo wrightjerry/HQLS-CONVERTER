@@ -25,7 +25,7 @@ def make_celery(app):
     celery.conf.task_time_limit = 360  # 6 minutes
 
     # Worker settings
-    celery.conf.worker_prefetch_multiplier = 1
+    # celery.conf.worker_prefetch_multiplier = 1
 
     # Result expiration
     celery.conf.result_expires = 3600  # 1 hour (3600 seconds)

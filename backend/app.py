@@ -114,7 +114,11 @@ def delete_file(public_id):
 @app.route('/status/<job_id>', methods=['GET'])
 def get_status(job_id):
     """Check the status of a background task."""
+    print(f"Checking status for job ID: {job_id}")
     task = AsyncResult(job_id, app=celery)
+    print(task.state)
+    print(task.info)
+    print(task.result)
     if task.state == 'PENDING':
         response = {"status": "PENDING"}
     elif task.state == 'SUCCESS':

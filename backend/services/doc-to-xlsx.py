@@ -37,6 +37,7 @@ def extract_text_from_doc(doc_path):
 
 
 def docx_to_excel(input_docx_path, excel_path):
+    print(f"Converting {input_docx_path} to {excel_path}")
     """Convert a .docx file into an Excel file."""
     doc = Document(input_docx_path)  # Load the .docx file
 
