@@ -43,7 +43,7 @@ const FileUpload = () => {
 
     const pollingInterval = setInterval(async () => {
       try {
-        // Fetch the status of all jobs
+        // Fetch the status of the batch job
         const statuses = await Promise.all(
           jobIds.map((id) => checkJobStatus(id))
         );
@@ -60,17 +60,30 @@ const FileUpload = () => {
           clearInterval(pollingInterval); // Stop polling
 
           if (allCompleted) {
-            // Extract file names and Cloudinary URLs from the statuses
+            // Handle SUCCESS and FAILURE statuses
             const convertedFiles = statuses
-              .filter((status) => status.status === "SUCCESS")
-              .map((status) => {
-                const cloudinaryUrl = status.result; // Cloudinary URL
-                const fileName = cloudinaryUrl.split("/").pop().split("?")[0]; // Extract file name from URL
-                return { name: fileName, url: cloudinaryUrl };
-              });
+              .filter((status) => status.status === "SUCCESS" && status.result)
+              .flatMap((status) =>
+                (status.result || []).map((url) => {
+                  const fileName = url.split("/").pop().split("?")[0]; // Extract file name from URL
+                  return { name: fileName, url };
+                })
+              );
 
             // Update the uploadedFiles state with the file names and URLs
             setUploadedFiles(convertedFiles);
+
+            // Handle failures
+            const failedJobs = statuses.filter(
+              (status) => status.status === "FAILURE"
+            );
+            if (failedJobs.length > 0) {
+              setErrorMessage(
+                `Some jobs failed: ${failedJobs
+                  .map((job) => job.error || "Unknown error")
+                  .join(", ")}`
+              );
+            }
 
             // Debugging: Log the converted files
             console.log("Converted files:", convertedFiles);
@@ -94,13 +107,25 @@ const FileUpload = () => {
 
     const selectedFiles = Array.from(event.target.files);
 
-    // Debugging: Log the selected files
-    console.log("Files selected:", selectedFiles);
+    // Validate file types
+    const validExtensions = Object.values(supportedFileTypes).flat();
+    const invalidFiles = selectedFiles.filter(
+      (file) => !validExtensions.some((ext) => file.name.endsWith(ext))
+    );
+
+    if (invalidFiles.length > 0) {
+      setErrorMessage(
+        `Invalid file types: ${invalidFiles
+          .map((file) => file.name)
+          .join(", ")}`
+      );
+      return;
+    }
 
     // Check if the number of selected files exceeds the limit
     if (selectedFiles.length > 50) {
       setErrorMessage("You can only upload up to 50 files at a time.");
-      setFiles([]); // Clear the file selection
+      setFiles([]);
       if (fileInputRef.current) {
         fileInputRef.current.value = null; // Reset the file input field
       }
@@ -116,31 +141,11 @@ const FileUpload = () => {
 
   // Function to upload files with progress monitoring
   const uploadFiles = async () => {
-    // Debugging: Log the files state before uploading
-    console.log("Files to upload:", files);
-
     setProgress(0);
     setIsUploading(true);
     const formData = new FormData();
     files.forEach((file) => formData.append("files", file));
     formData.append("conversion_type", selectedConversion);
-
-    // Validate file types
-    const validExtensions = supportedFileTypes[selectedConversion];
-    const invalidFiles = files.filter(
-      (file) =>
-        !validExtensions.includes(file.name.slice(file.name.lastIndexOf(".")))
-    );
-
-    if (invalidFiles.length > 0) {
-      setErrorMessage(
-        "File not supported. Please upload the correct file type."
-      );
-      setIsUploading(false);
-      return;
-    } else {
-      setErrorMessage("");
-    }
 
     try {
       const response = await axios.post(
@@ -157,33 +162,22 @@ const FileUpload = () => {
         }
       );
 
-      // Debugging: Log the response from the backend
-      console.log("Upload response:", response.data);
+      const jobIds = response.data.job_id ? [response.data.job_id] : [];
+      const fileBatch = (response.data.file_batch || []).map((file) => ({
+        filename: file.filename,
+        cloudinary_url: file.cloudinary_url,
+        public_id: file.public_id,
+      }));
 
-      // Check if the backend returned an error
-      if (response.data.error) {
-        setErrorMessage(response.data.error);
-        setIsUploading(false);
-        return;
+      setUploadedFiles(fileBatch);
+
+      // Call pollJobStatus to monitor job statuses
+      if (jobIds.length > 0) {
+        pollJobStatus(jobIds);
       }
-
-      setUploadedFiles(response.data.files || []);
-      setProgress(100);
-
-      const jobIds = response.data.job_ids;
-
-      // Debugging: Log the job IDs returned by the backend
-      console.log("Job IDs:", jobIds);
-
-      // Start polling for job status
-      pollJobStatus(jobIds);
     } catch (error) {
       console.error("Upload failed:", error);
-      if (error.response && error.response.data.error) {
-        setErrorMessage(error.response.data.error); // Display backend error message
-      } else {
-        alert("Upload failed: " + error.message);
-      }
+      setErrorMessage("Upload failed. Please try again.");
     } finally {
       setIsUploading(false);
     }
@@ -201,31 +195,42 @@ const FileUpload = () => {
     const folder = zip.folder("converted_files");
 
     try {
+      const publicIds = []; // Collect all public IDs for batch deletion
+
       for (const file of uploadedFiles) {
         try {
           // Download the file from Cloudinary
-          const response = await axios.get(file.url, { responseType: "blob" });
+          const response = await axios.get(file.cloudinary_url, {
+            responseType: "blob",
+          });
 
           // Add the file to the ZIP folder
-          folder.file(file.name, response.data);
+          folder.file(file.filename, response.data);
 
-          // Extract the public ID from the Cloudinary URL
-          const publicId = file.url
-            .split("/")
-            .slice(-2)
-            .join("/")
-            .split(".")[0]; // Remove the file extension
+          // Use the public_id directly from the file object
+          const publicId = file.public_id;
 
-          // Send a DELETE request to the backend to delete the file from Cloudinary
-          await axios.delete(
-            `${process.env.REACT_APP_API_URL}/delete/${publicId}`
-          );
-          console.log(`Deleted file from Cloudinary: ${publicId}`);
+          // Debugging: Log the public ID
+          console.log(`Using public ID: ${publicId}`);
+
+          // Add the public ID to the list for batch deletion
+          publicIds.push(publicId);
         } catch (error) {
-          console.error(
-            `Failed to download or delete file: ${file.name}`,
-            error
+          console.error(`Failed to download file: ${file.filename}`, error);
+        }
+      }
+
+      // Send a batch deletion request to the backend
+      if (publicIds.length > 0) {
+        try {
+          const deleteResponse = await axios.post(
+            `${process.env.REACT_APP_API_URL}/delete`,
+            { public_ids: publicIds },
+            { headers: { "Content-Type": "application/json" } }
           );
+          console.log("Batch deletion response:", deleteResponse.data);
+        } catch (error) {
+          console.error("Batch deletion failed:", error);
         }
       }
 

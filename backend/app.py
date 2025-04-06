@@ -68,67 +68,115 @@ def index():
 @app.route('/upload', methods=['POST'])
 def upload_files():
     try:
+        # Get the uploaded files and conversion type
         files = request.files.getlist("files")
         conversion_type = request.form.get("conversion_type")
 
+        # Debugging: Log the received conversion type
+        print(f"Received conversion type: {conversion_type}")
+
         # Validate conversion type
-        if conversion_type not in VALID_CONVERSION_TYPES:
-            return jsonify({"error": f"Invalid conversion type: {conversion_type}"}), 400
+        if not conversion_type or conversion_type not in VALID_CONVERSION_TYPES:
+            return jsonify({"error": f"Invalid or missing conversion type: {conversion_type}"}), 400
 
         # Validate file count
         if len(files) > 50:
             return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
 
-        job_ids = []
+        # Prepare the file batch
+        file_batch = []
         for file in files:
-            # Save the file to a temporary location
+            # Secure the filename
             filename = secure_filename(file.filename)
-            temp_file_path = os.path.join(UPLOAD_FOLDER, filename)
-            file.save(temp_file_path)  # Save file to disk instead of reading into memory
 
-            # Queue the Celery task
-            job = convert_file_task.apply_async(args=[filename, temp_file_path, conversion_type])
-            job_ids.append(job.id)
+            # Upload the file to Cloudinary
+            cloudinary_response = cloudinary.uploader.upload(file, resource_type="raw")
+            cloudinary_url = cloudinary_response.get("secure_url")
+            public_id = cloudinary_response.get("public_id")  # Extract the public ID
+            print(f"File uploaded to Cloudinary: {cloudinary_url}, Public ID: {public_id}")
 
-        # Return job IDs immediately
-        return jsonify({"job_ids": job_ids}), 202
+            # Add the file info to the batch
+            file_batch.append({"filename": filename, "cloudinary_url": cloudinary_url, "public_id": public_id})
+
+        # Debugging: Log the file batch
+        print(f"File batch: {file_batch}")
+
+        # Trigger the Celery task with the batch
+        task = convert_file_task.delay(file_batch, conversion_type)
+
+        # Debugging: Log the task ID
+        print(f"Triggered Celery task with ID: {task.id}")
+
+        # Return the job ID and file batch (including public IDs) to the frontend
+        return jsonify({"job_id": task.id, "file_batch": file_batch}), 202
 
     except Exception as e:
         print(f"Error in /upload: {str(e)}")
         return jsonify({"error": "An error occurred while processing the upload."}), 500
 
-@app.route('/delete/<public_id>', methods=['DELETE'])
-def delete_file(public_id):
-    """Deletes a file from Cloudinary."""
+@app.route('/delete', methods=['POST', 'OPTIONS'])
+def delete_files():
+    """Deletes multiple files from Cloudinary."""
     try:
-        # Delete the file from Cloudinary
-        response = cloudinary.uploader.destroy(public_id, resource_type="raw")
-        if response.get("result") == "ok":
-            return jsonify({"message": f"File with public ID {public_id} deleted successfully."}), 200
-        else:
-            return jsonify({"error": f"Failed to delete file with public ID {public_id}."}), 400
+        # Handle CORS preflight request
+        if request.method == 'OPTIONS':
+            response = Response()
+            response.headers["Access-Control-Allow-Origin"] = "*"
+            response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+            return response
+
+        # Get the list of public IDs from the request
+        data = request.get_json()
+        public_ids = data.get("public_ids", [])
+
+        # Debugging: Log the received public IDs
+        print(f"Received request to delete files with public IDs: {public_ids}")
+
+        if not public_ids:
+            return jsonify({"error": "No public IDs provided."}), 400
+
+        # Delete each file from Cloudinary
+        results = []
+        for public_id in public_ids:
+            response = cloudinary.uploader.destroy(public_id, resource_type="raw")
+            if response.get("result") == "ok":
+                print(f"File with public ID {public_id} deleted successfully.")
+                results.append({"public_id": public_id, "status": "deleted"})
+            else:
+                error_message = response.get("result", "Unknown error")
+                print(f"Failed to delete file with public ID {public_id}. Error: {error_message}")
+                results.append({"public_id": public_id, "status": "failed", "error": error_message})
+
+        return jsonify({"results": results}), 200
     except Exception as e:
-        print(f"Error deleting file from Cloudinary: {str(e)}")
-        return jsonify({"error": f"Error deleting file: {str(e)}"}), 500
+        print(f"Error deleting files from Cloudinary: {str(e)}")
+        return jsonify({"error": f"Error deleting files: {str(e)}"}), 500
 
 @app.route('/status/<job_id>', methods=['GET'])
 def get_status(job_id):
     """Check the status of a background task."""
-    print(f"Checking status for job ID: {job_id}")
-    task = AsyncResult(job_id, app=celery)
-    print(task.state)
-    print(task.info)
-    print(task.result)
-    if task.state == 'PENDING':
-        response = {"status": "PENDING"}
-    elif task.state == 'SUCCESS':
-        cloudinary_url = task.result
-        response = {"status": "SUCCESS", "result": cloudinary_url}
-    elif task.state == 'FAILURE':
-        response = {"status": "FAILURE", "error": str(task.info)}
-    else:
-        response = {"status": task.state}
-    return jsonify(response)
+    try:
+        print(f"Checking status for job ID: {job_id}")
+        task = AsyncResult(job_id, app=celery)
+
+        # Check the task state
+        if task.state == 'PENDING':
+            response = {"status": "PENDING", "result": []}  # Return an empty result for pending tasks
+        elif task.state == 'SUCCESS':
+            # Handle batch results (list of Cloudinary URLs)
+            cloudinary_urls = task.result  # Expecting a list of URLs
+            response = {"status": "SUCCESS", "result": cloudinary_urls}
+        elif task.state == 'FAILURE':
+            response = {"status": "FAILURE", "error": str(task.info), "result": []}
+        else:
+            response = {"status": task.state, "result": []}
+
+        return jsonify(response)
+
+    except Exception as e:
+        print(f"Error checking status for job ID {job_id}: {str(e)}")
+        return jsonify({"error": f"An error occurred while checking the status: {str(e)}"}), 500
 
 def convert_files(files, conversion_type):
     """Converts files based on the conversion type."""
