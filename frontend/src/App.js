@@ -107,17 +107,26 @@ const FileUpload = () => {
 
     const selectedFiles = Array.from(event.target.files);
 
-    // Validate file types
-    const validExtensions = Object.values(supportedFileTypes).flat();
+    // Validate file types based on the selected conversion type
+    const validExtensions = supportedFileTypes[selectedConversion] || [];
     const invalidFiles = selectedFiles.filter(
-      (file) => !validExtensions.some((ext) => file.name.endsWith(ext))
+      (file) =>
+        !validExtensions.some((ext) => file.name.toLowerCase().endsWith(ext))
     );
 
     if (invalidFiles.length > 0) {
-      setErrorMessage(
-        `Invalid file types: ${invalidFiles
+      // Log invalid file names in the console
+      console.error(
+        `Invalid file types for ${selectedConversion}: ${invalidFiles
           .map((file) => file.name)
           .join(", ")}`
+      );
+
+      // Display only the valid extensions message on the frontend
+      setErrorMessage(
+        `Please upload files with the following extensions: ${validExtensions.join(
+          ", "
+        )}.`
       );
       return;
     }
