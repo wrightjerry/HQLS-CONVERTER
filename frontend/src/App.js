@@ -598,57 +598,59 @@ const FileUpload = () => {
 
           {errorMessage && <div style={errorStyle}>{errorMessage}</div>}
 
-          {uploadedFiles && uploadedFiles.length > 0 && (
-            <>
-              <div style={convertedFilesHeadingStyle}>
-                <h3>Converted File(s)</h3>
-                <div style={{ display: "flex", gap: "10px" }}>
-                  <button
-                    style={{
-                      backgroundColor: "#4CAF50", // Green color for "COMPLETED" button
-                      color: "#fff",
-                      padding: "10px",
-                      border: "none",
-                      borderRadius: "4px",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => {
-                      setFiles([]);
-                      setUploadedFiles([]);
-                      setSelectedConversion("Select Conversion");
-                      setErrorMessage("");
-                      setProgress(0);
+          {uploadedFiles &&
+            uploadedFiles.length > 0 &&
+            uploadedFiles.some((file) => file.name && file.url) && (
+              <>
+                <div style={convertedFilesHeadingStyle}>
+                  <h3>Converted File(s)</h3>
+                  <div style={{ display: "flex", gap: "10px" }}>
+                    <button
+                      style={{
+                        backgroundColor: "#4CAF50", // Green color for "COMPLETED" button
+                        color: "#fff",
+                        padding: "10px",
+                        border: "none",
+                        borderRadius: "4px",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => {
+                        setFiles([]);
+                        setUploadedFiles([]);
+                        setSelectedConversion("Select Conversion");
+                        setErrorMessage("");
+                        setProgress(0);
 
-                      // Clear the file input field
-                      if (fileInputRef.current) {
-                        fileInputRef.current.value = null;
-                      }
-                    }}
-                  >
-                    COMPLETED
-                  </button>
-                  <button
-                    style={downloadAllButtonStyle}
-                    onClick={downloadAllFiles}
-                  >
-                    DOWNLOAD ALL
-                  </button>
+                        // Clear the file input field
+                        if (fileInputRef.current) {
+                          fileInputRef.current.value = null;
+                        }
+                      }}
+                    >
+                      COMPLETED
+                    </button>
+                    <button
+                      style={downloadAllButtonStyle}
+                      onClick={downloadAllFiles}
+                    >
+                      DOWNLOAD ALL
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div style={fileListContainerStyle}>
-                <ul style={{ padding: 0, listStyle: "none" }}>
-                  {uploadedFiles.map((file, index) => (
-                    <li key={index} style={fileItemStyle}>
-                      <span>{file.name}</span>
-                      <a href={file.url} download={file.name}>
-                        <button style={downloadButtonStyle}>Download</button>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </>
-          )}
+                <div style={fileListContainerStyle}>
+                  <ul style={{ padding: 0, listStyle: "none" }}>
+                    {uploadedFiles.map((file, index) => (
+                      <li key={index} style={fileItemStyle}>
+                        <span>{file.name}</span>
+                        <a href={file.url} download={file.name}>
+                          <button style={downloadButtonStyle}>Download</button>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            )}
         </section>
       </div>
     </div>
