@@ -36,10 +36,12 @@ const FileUpload = () => {
     }
   };
 
-  const pollJobStatus = async (jobIds) => {
+  const pollJobStatus = async (jobIds, initialFiles) => {
     const interval = 20000; // Poll every 20 seconds
     const timeout = 10 * 60 * 1000; // Stop polling after 10 minutes
     const startTime = Date.now();
+
+    let filesForMerging = initialFiles;
 
     const pollingInterval = setInterval(async () => {
       try {
@@ -48,7 +50,6 @@ const FileUpload = () => {
           jobIds.map((id) => checkJobStatus(id))
         );
 
-        // Debugging: Log the statuses of the jobs
         console.log("Job statuses:", statuses);
 
         // Check if all jobs are completed
@@ -60,20 +61,43 @@ const FileUpload = () => {
           clearInterval(pollingInterval); // Stop polling
 
           if (allCompleted) {
-            // Handle SUCCESS and FAILURE statuses
             const convertedFiles = statuses
               .filter((status) => status.status === "SUCCESS" && status.result)
               .flatMap((status) =>
                 (status.result || []).map((url) => {
                   const fileName = url.split("/").pop().split("?")[0]; // Extract file name from URL
-                  return { name: fileName, url };
+                  return {
+                    convertedName: fileName,
+                    convertedUrl: url,
+                  };
                 })
               );
 
-            // Update the uploadedFiles state with the file names and URLs
-            setUploadedFiles(convertedFiles);
+            console.log("Converted files:", convertedFiles);
+            console.log("Files before merging (passed-in):", filesForMerging);
 
-            // Handle failures
+            // Merge files by matching filenames
+            const updatedFiles = filesForMerging.map((file) => {
+              const expectedConvertedName = file.filename.replace(
+                /\.[^/.]+$/,
+                ".xlsx"
+              );
+              const convertedFile = convertedFiles.find(
+                (converted) => converted.convertedName === expectedConvertedName
+              );
+              return {
+                ...file,
+                convertedName: convertedFile?.convertedName,
+                convertedUrl: convertedFile?.convertedUrl,
+              };
+            });
+
+            console.log("Updated files after merging:", updatedFiles);
+
+            // Update state with merged files
+            setUploadedFiles(updatedFiles);
+
+            // Handle failures if any
             const failedJobs = statuses.filter(
               (status) => status.status === "FAILURE"
             );
@@ -85,8 +109,7 @@ const FileUpload = () => {
               );
             }
 
-            // Debugging: Log the converted files
-            console.log("Converted files:", convertedFiles);
+            console.log("Final merged files:", updatedFiles);
           } else {
             console.error("Polling timed out before all jobs were completed.");
           }
@@ -171,6 +194,9 @@ const FileUpload = () => {
         }
       );
 
+      // Debugging: Log the backend response
+      console.log("Backend response:", response.data);
+
       const jobIds = response.data.job_id ? [response.data.job_id] : [];
       const fileBatch = (response.data.file_batch || []).map((file) => ({
         filename: file.filename,
@@ -178,11 +204,17 @@ const FileUpload = () => {
         public_id: file.public_id,
       }));
 
+      // Debugging: Log the fileBatch
+      console.log("File batch:", fileBatch);
+
       setUploadedFiles(fileBatch);
+
+      // Debugging: Log the uploadedFiles state
+      console.log("Uploaded files:", fileBatch);
 
       // Call pollJobStatus to monitor job statuses
       if (jobIds.length > 0) {
-        pollJobStatus(jobIds);
+        pollJobStatus(jobIds, fileBatch);
       }
     } catch (error) {
       console.error("Upload failed:", error);
@@ -208,26 +240,32 @@ const FileUpload = () => {
 
       for (const file of uploadedFiles) {
         try {
-          // Download the file from Cloudinary
-          const response = await axios.get(file.cloudinary_url, {
+          // Ensure the file has a valid name, URL, and public_id
+          if (!file.convertedName || !file.convertedUrl || !file.public_id) {
+            console.error(`Invalid file: ${JSON.stringify(file)}`);
+            continue;
+          }
+
+          // Download the converted file from Cloudinary
+          const response = await axios.get(file.convertedUrl, {
             responseType: "blob",
           });
 
           // Add the file to the ZIP folder
-          folder.file(file.filename, response.data);
+          folder.file(file.convertedName, response.data);
 
-          // Use the public_id directly from the file object
-          const publicId = file.public_id;
-
-          // Debugging: Log the public ID
-          console.log(`Using public ID: ${publicId}`);
-
-          // Add the public ID to the list for batch deletion
-          publicIds.push(publicId);
+          // Add the original public ID to the list for batch deletion
+          publicIds.push(file.public_id);
         } catch (error) {
-          console.error(`Failed to download file: ${file.filename}`, error);
+          console.error(
+            `Failed to download file: ${file.convertedName}`,
+            error
+          );
         }
       }
+
+      // Debugging: Log the public IDs before sending the request
+      console.log("Public IDs for batch deletion:", publicIds);
 
       // Send a batch deletion request to the backend
       if (publicIds.length > 0) {
@@ -609,7 +647,9 @@ const FileUpload = () => {
 
           {uploadedFiles &&
             uploadedFiles.length > 0 &&
-            uploadedFiles.some((file) => file.name && file.url) && (
+            uploadedFiles.some(
+              (file) => file.convertedName && file.convertedUrl
+            ) && (
               <>
                 <div style={convertedFilesHeadingStyle}>
                   <h3>Converted File(s)</h3>
@@ -650,8 +690,11 @@ const FileUpload = () => {
                   <ul style={{ padding: 0, listStyle: "none" }}>
                     {uploadedFiles.map((file, index) => (
                       <li key={index} style={fileItemStyle}>
-                        <span>{file.name}</span>
-                        <a href={file.url} download={file.name}>
+                        <span>{file.convertedName}</span>
+                        <a
+                          href={file.convertedUrl}
+                          download={file.convertedName}
+                        >
                           <button style={downloadButtonStyle}>Download</button>
                         </a>
                       </li>
