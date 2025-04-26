@@ -7,10 +7,6 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
-cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
-cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
-cloudinary_api_secret = os.getenv("CLOUDINARY_API_SECRET")
-
 redis_url = os.getenv("REDIS_URL")
 if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
     redis_url += "?ssl_cert_reqs=CERT_NONE"

@@ -14,6 +14,16 @@ const FileUpload = () => {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef(null);
 
+  const CONVERSION_TYPES = [
+    "DOC-TO-XLSX",
+    "PDF-TO-XLSX",
+    "HTML-TO-XLSX",
+    "JSON-TO-XLSX",
+    "PO-TO-XLSX",
+    "XLS-TO-XLSX",
+    "TMX-TO-XLSX",
+  ];
+
   const supportedFileTypes = {
     "DOC-TO-XLSX": [".doc", ".docx"],
     "PDF-TO-XLSX": [".pdf"],
@@ -64,17 +74,14 @@ const FileUpload = () => {
             const convertedFiles = statuses
               .filter((status) => status.status === "SUCCESS" && status.result)
               .flatMap((status) =>
-                (status.result || []).map((url) => {
-                  const fileName = url.split("/").pop().split("?")[0]; // Extract file name from URL
-                  return {
-                    convertedName: fileName,
-                    convertedUrl: url,
-                  };
-                })
+                (status.result || []).map((file) => ({
+                  convertedName: file.filename,
+                  convertedUrl: file.s3_url, // Use S3 URL
+                }))
               );
 
-            console.log("Converted files:", convertedFiles);
             console.log("Files before merging (passed-in):", filesForMerging);
+            console.log("Converted files:", convertedFiles);
 
             // Merge files by matching filenames
             const updatedFiles = filesForMerging.map((file) => {
@@ -91,8 +98,6 @@ const FileUpload = () => {
                 convertedUrl: convertedFile?.convertedUrl,
               };
             });
-
-            console.log("Updated files after merging:", updatedFiles);
 
             // Update state with merged files
             setUploadedFiles(updatedFiles);
@@ -121,6 +126,11 @@ const FileUpload = () => {
     }, interval);
   };
 
+  const handleDropdownItemClick = (conversionType) => {
+    setSelectedConversion(conversionType);
+    setShowDropdown(false);
+  };
+
   // Handler for file input changes
   const handleFileChange = (event) => {
     if (!event.target.files) {
@@ -138,14 +148,6 @@ const FileUpload = () => {
     );
 
     if (invalidFiles.length > 0) {
-      // Log invalid file names in the console
-      console.error(
-        `Invalid file types for ${selectedConversion}: ${invalidFiles
-          .map((file) => file.name)
-          .join(", ")}`
-      );
-
-      // Display only the valid extensions message on the frontend
       setErrorMessage(
         `Please upload files with the following extensions: ${validExtensions.join(
           ", "
@@ -154,24 +156,19 @@ const FileUpload = () => {
       return;
     }
 
-    // Check if the number of selected files exceeds the limit
     if (selectedFiles.length > 50) {
       setErrorMessage("You can only upload up to 50 files at a time.");
       setFiles([]);
       if (fileInputRef.current) {
-        fileInputRef.current.value = null; // Reset the file input field
+        fileInputRef.current.value = null;
       }
       return;
     }
 
-    setErrorMessage(""); // Clear any previous error messages
+    setErrorMessage("");
     setFiles(selectedFiles);
-
-    // Debugging: Log the updated files state
-    console.log("Files state after selection:", selectedFiles);
   };
 
-  // Function to upload files with progress monitoring
   const uploadFiles = async () => {
     setProgress(0);
     setIsUploading(true);
@@ -185,6 +182,7 @@ const FileUpload = () => {
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
+          timeout: 600000, // 10 minutes timeout
           onUploadProgress: (progressEvent) => {
             const percentCompleted = Math.round(
               (progressEvent.loaded * 100) / progressEvent.total
@@ -194,25 +192,16 @@ const FileUpload = () => {
         }
       );
 
-      // Debugging: Log the backend response
-      console.log("Backend response:", response.data);
-
       const jobIds = response.data.job_id ? [response.data.job_id] : [];
+      console.log("Job IDs:", jobIds);
       const fileBatch = (response.data.file_batch || []).map((file) => ({
         filename: file.filename,
-        cloudinary_url: file.cloudinary_url,
-        public_id: file.public_id,
+        s3_url: file.s3_url,
       }));
-
-      // Debugging: Log the fileBatch
       console.log("File batch:", fileBatch);
 
       setUploadedFiles(fileBatch);
 
-      // Debugging: Log the uploadedFiles state
-      console.log("Uploaded files:", fileBatch);
-
-      // Call pollJobStatus to monitor job statuses
       if (jobIds.length > 0) {
         pollJobStatus(jobIds, fileBatch);
       }
@@ -224,38 +213,23 @@ const FileUpload = () => {
     }
   };
 
-  // Handler for dropdown item click
-  const handleDropdownItemClick = (conversionType) => {
-    setSelectedConversion(conversionType);
-    setShowDropdown(false);
-  };
-
-  // Function to download all files as a zip
   const downloadAllFiles = async () => {
     const zip = new JSZip();
     const folder = zip.folder("converted_files");
 
     try {
-      const publicIds = []; // Collect all public IDs for batch deletion
-
       for (const file of uploadedFiles) {
         try {
-          // Ensure the file has a valid name, URL, and public_id
-          if (!file.convertedName || !file.convertedUrl || !file.public_id) {
+          if (!file.convertedName || !file.convertedUrl) {
             console.error(`Invalid file: ${JSON.stringify(file)}`);
             continue;
           }
 
-          // Download the converted file from Cloudinary
           const response = await axios.get(file.convertedUrl, {
             responseType: "blob",
           });
 
-          // Add the file to the ZIP folder
           folder.file(file.convertedName, response.data);
-
-          // Add the original public ID to the list for batch deletion
-          publicIds.push(file.public_id);
         } catch (error) {
           console.error(
             `Failed to download file: ${file.convertedName}`,
@@ -264,24 +238,6 @@ const FileUpload = () => {
         }
       }
 
-      // Debugging: Log the public IDs before sending the request
-      console.log("Public IDs for batch deletion:", publicIds);
-
-      // Send a batch deletion request to the backend
-      if (publicIds.length > 0) {
-        try {
-          const deleteResponse = await axios.post(
-            `${process.env.REACT_APP_API_URL}/delete`,
-            { public_ids: publicIds },
-            { headers: { "Content-Type": "application/json" } }
-          );
-          console.log("Batch deletion response:", deleteResponse.data);
-        } catch (error) {
-          console.error("Batch deletion failed:", error);
-        }
-      }
-
-      // Generate and save the ZIP file
       zip.generateAsync({ type: "blob" }).then((content) => {
         saveAs(content, "converted_files.zip");
       });
@@ -468,11 +424,18 @@ const FileUpload = () => {
     marginBottom: "10px",
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "flex-start", // align to top when text wraps
+    flexWrap: "wrap", // allow wrapping of long names
     padding: "10px",
     backgroundColor: "#f9f9f9",
     borderRadius: "4px",
     transition: "background-color 0.3s",
+  };
+
+  const fileNameStyle = {
+    flex: "1 1 auto", // take up available space
+    wordBreak: "break-all", // wrap long names
+    marginRight: "10px", // spacing before button
   };
 
   const downloadButtonStyle = {
@@ -553,48 +516,15 @@ const FileUpload = () => {
           </div>
           {showDropdown && (
             <ul style={dropdownStyle}>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("DOC-TO-XLSX")}
-              >
-                DOC-TO-XLSX
-              </li>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("PDF-TO-XLSX")}
-              >
-                PDF-TO-XLSX
-              </li>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("HTML-TO-XLSX")}
-              >
-                HTML-TO-XLSX
-              </li>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("JSON-TO-XLSX")}
-              >
-                JSON-TO-XLSX
-              </li>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("PO-TO-XLSX")}
-              >
-                PO-TO-XLSX
-              </li>
-              <li
-                style={dropdownItemStyle}
-                onClick={() => handleDropdownItemClick("XLS-TO-XLSX")}
-              >
-                XLS-TO-XLSX
-              </li>
-              <li
-                style={{ ...dropdownItemStyle, borderBottom: "none" }}
-                onClick={() => handleDropdownItemClick("TMX-TO-XLSX")}
-              >
-                TMX-TO-XLSX
-              </li>
+              {CONVERSION_TYPES.map((type) => (
+                <li
+                  key={type}
+                  style={dropdownItemStyle}
+                  onClick={() => handleDropdownItemClick(type)}
+                >
+                  {type}
+                </li>
+              ))}
             </ul>
           )}
         </aside>
@@ -690,7 +620,7 @@ const FileUpload = () => {
                   <ul style={{ padding: 0, listStyle: "none" }}>
                     {uploadedFiles.map((file, index) => (
                       <li key={index} style={fileItemStyle}>
-                        <span>{file.convertedName}</span>
+                        <span style={fileNameStyle}>{file.convertedName}</span>
                         <a
                           href={file.convertedUrl}
                           download={file.convertedName}

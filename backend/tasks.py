@@ -1,24 +1,24 @@
 import os
 import subprocess
-import requests  # To handle file downloads from Cloudinary
+import requests  # To handle file downloads
 from celery import Celery
-import cloudinary  # Import Cloudinary
-import cloudinary.uploader  # Import Cloudinary uploader
-import cloudinary.api
+import boto3  # AWS S3 SDK
+from botocore.exceptions import NoCredentialsError
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
+# Load environment variables
 load_dotenv()
 
-cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
-cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
-cloudinary_api_secret = os.getenv("CLOUDINARY_API_SECRET")
+AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
+AWS_REGION = os.getenv("AWS_REGION")
+AWS_S3_BUCKET_NAME = os.getenv("AWS_S3_BUCKET_NAME")
 
-cloudinary.config(
-    cloud_name=cloudinary_cloud_name,
-    api_key=cloudinary_api_key,
-    api_secret=cloudinary_api_secret,
-    secure=True
+s3_client = boto3.client(
+    "s3",
+    aws_access_key_id=AWS_ACCESS_KEY_ID,
+    aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+    region_name=AWS_REGION,
 )
 
 redis_url = os.getenv("REDIS_URL")
@@ -39,30 +39,29 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 @celery.task(bind=True)
 def convert_file_task(self, file_batch, conversion_type):
     """
-    Processes a batch of files for conversion.
-    :param file_batch: List of dictionaries containing 'filename', 'cloudinary_url', and 'public_id'.
+    Processes a batch of files for conversion and uploads to S3.
+    :param file_batch: List of dictionaries containing 'filename' and 's3_url'.
     :param conversion_type: The type of conversion to perform (e.g., DOC-TO-XLSX).
-    :return: List of Cloudinary URLs for the converted files.
+     :return: List of dictionaries with 'filename' and 's3_url'.
     """
-
-    # Debugging: Log the received arguments
     print(f"Received file batch: {file_batch}")
     print(f"Received conversion type: {conversion_type}")
     
-    cloudinary_urls = []
+    s3_urls = []
+    converted_files = []  # Store filenames and S3 URLs together
     try:
         for file_info in file_batch:
             filename = file_info['filename']
-            cloudinary_url = file_info['cloudinary_url']
+            s3_url = file_info['s3_url']
 
-            # Step 1: Download the file from Cloudinary
+            # Step 1: Download the file from S3
             input_path = os.path.join(UPLOAD_FOLDER, filename)
-            response = requests.get(cloudinary_url)
+            response = requests.get(s3_url)
             if response.status_code != 200:
-                raise RuntimeError(f"Failed to download file from Cloudinary: {cloudinary_url}")
+                raise RuntimeError(f"Failed to download file from S3: {s3_url}")
             with open(input_path, "wb") as f:
                 f.write(response.content)
-            print(f"File downloaded from Cloudinary to: {input_path}")
+            print(f"File downloaded from S3 to: {input_path}")
 
             # Step 2: Define the output file path
             output_file = f"{os.path.splitext(filename)[0]}.xlsx"  # Retain the original name with .xlsx extension
@@ -90,16 +89,15 @@ def convert_file_task(self, file_batch, conversion_type):
             if not os.path.exists(output_path):
                 raise FileNotFoundError(f"Output file not created: {output_path}")
 
-            # Step 6: Upload the output file to Cloudinary with the same name as the input file
-            public_id = os.path.splitext(filename)[0]  # Use the original file name without the extension
-            cloudinary_response = cloudinary.uploader.upload(
-                output_path,
-                resource_type="raw",
-                public_id=public_id  # Specify the public ID to retain the original name
-            )
-            cloudinary_url = cloudinary_response.get("secure_url")
-            print(f"File uploaded to Cloudinary: {cloudinary_url}")
-            cloudinary_urls.append(cloudinary_url)
+            # Step 6: Upload the output file to S3
+            s3_key = f"converted/{output_file}"
+            try:
+                s3_client.upload_file(output_path, AWS_S3_BUCKET_NAME, s3_key)
+                s3_url = f"https://{AWS_S3_BUCKET_NAME}.s3.{AWS_REGION}.amazonaws.com/{s3_key}"
+                print(f"File uploaded to S3: {s3_url}")
+                converted_files.append({"filename": output_file, "s3_url": s3_url})  # Append filename and S3 URL
+            except NoCredentialsError as e:
+                raise RuntimeError(f"Failed to upload file to S3: {str(e)}")
 
         # Step 7: Delete all local files after batch processing
         for file_info in file_batch:
@@ -124,8 +122,8 @@ def convert_file_task(self, file_batch, conversion_type):
             except Exception as e:
                 print(f"Failed to delete local input file: {input_path}. Error: {str(e)}")
 
-        # Step 8: Return the list of Cloudinary URLs
-        return cloudinary_urls
+        # Step 8: Return the list of converted files
+        return converted_files
 
     except Exception as e:
         print(f"Error in convert_file_task: {str(e)}")

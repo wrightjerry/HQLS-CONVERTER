@@ -1,32 +1,31 @@
-from flask import Flask, request, jsonify, send_from_directory, after_this_request, Response
-from flask_cors import CORS
 import os
 import uuid
 import subprocess
-from werkzeug.utils import secure_filename
-from backend.celery_worker import make_celery
-from celery.result import AsyncResult
-from backend.tasks import convert_file_task  # Import the task from tasks.py
-import cloudinary 
-import cloudinary.uploader
-import cloudinary.api
-from dotenv import load_dotenv
 import time
 import json
+from flask import Flask, request, jsonify, Response
+from flask_cors import CORS
+from werkzeug.utils import secure_filename
+from dotenv import load_dotenv
+import boto3
+from botocore.exceptions import NoCredentialsError
+from celery.result import AsyncResult
+from backend.celery_worker import make_celery
+from backend.tasks import convert_file_task  # Import the task from tasks.py
 
 # Load environment variables from .env file
 load_dotenv()
 
-cloudinary_cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
-cloudinary_api_key = os.getenv("CLOUDINARY_API_KEY")
-cloudinary_api_secret = os.getenv("CLOUDINARY_API_SECRET")
+AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
+AWS_REGION = os.getenv("AWS_REGION")
+AWS_S3_BUCKET_NAME = os.getenv("AWS_S3_BUCKET_NAME")
 
-# Configure Cloudinary using the recommended method
-cloudinary.config(
-    cloud_name=cloudinary_cloud_name,
-    api_key=cloudinary_api_key,
-    api_secret=cloudinary_api_secret,
-    secure=True
+s3_client = boto3.client(
+    "s3",
+    aws_access_key_id=AWS_ACCESS_KEY_ID,
+    aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+    region_name=AWS_REGION,
 )
 
 redis_url = os.getenv("REDIS_URL")
@@ -35,7 +34,7 @@ if redis_url.startswith("rediss://") and "ssl_cert_reqs" not in redis_url:
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024  # 1 GB limit
-CORS(app)  # Allows frontend to communicate with backend
+CORS(app, resources={r"/*": {"origins": "*"}})  # Allows frontend to communicate with backend
 
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "storage")
 # UPLOAD_FOLDER = "storage"
@@ -45,11 +44,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 # Add Celery configuration
 app.config['CELERY_BROKER_URL'] = redis_url
 app.config['CELERY_RESULT_BACKEND'] = redis_url
-
 celery = make_celery(app)
-
-# Dictionary to track the mapping of output files to input files
-file_mapping = {}
 
 VALID_CONVERSION_TYPES = [
     "DOC-TO-XLSX",
@@ -88,15 +83,17 @@ def upload_files():
         for file in files:
             # Secure the filename
             filename = secure_filename(file.filename)
+            s3_key = f"uploads/{uuid.uuid4()}_{filename}"
+            print(f"Uploading file {filename} to S3 with key {s3_key}")
 
-            # Upload the file to Cloudinary
-            cloudinary_response = cloudinary.uploader.upload(file, resource_type="raw")
-            cloudinary_url = cloudinary_response.get("secure_url")
-            public_id = cloudinary_response.get("public_id")  # Extract the public ID
-            print(f"File uploaded to Cloudinary: {cloudinary_url}, Public ID: {public_id}")
-
-            # Add the file info to the batch
-            file_batch.append({"filename": filename, "cloudinary_url": cloudinary_url, "public_id": public_id})
+            # Upload the file to S3
+            try:
+                s3_client.upload_fileobj(file.stream, AWS_S3_BUCKET_NAME, s3_key)
+                s3_url = f"https://{AWS_S3_BUCKET_NAME}.s3.{AWS_REGION}.amazonaws.com/{s3_key}"
+                print(f"File uploaded to S3: {s3_url}")
+                file_batch.append({"filename": filename, "s3_url": s3_url})
+            except NoCredentialsError as e:
+                return jsonify({"error": f"Failed to upload file to S3: {str(e)}"}), 500
 
         # Debugging: Log the file batch
         print(f"File batch: {file_batch}")
@@ -107,50 +104,41 @@ def upload_files():
         # Debugging: Log the task ID
         print(f"Triggered Celery task with ID: {task.id}")
 
-        # Return the job ID and file batch (including public IDs) to the frontend
+        # Return the job ID and file batch to the frontend
         return jsonify({"job_id": task.id, "file_batch": file_batch}), 202
 
     except Exception as e:
         print(f"Error in /upload: {str(e)}")
         return jsonify({"error": "An error occurred while processing the upload."}), 500
 
-@app.route('/delete', methods=['POST', 'OPTIONS'])
+@app.route('/delete', methods=['POST'])
 def delete_files():
-    """Deletes multiple files from Cloudinary."""
+    """Deletes multiple files from S3."""
     try:
-        # Handle CORS preflight request
-        if request.method == 'OPTIONS':
-            response = Response()
-            response.headers["Access-Control-Allow-Origin"] = "*"
-            response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
-            response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
-            return response
-
-        # Get the list of public IDs from the request
+        # Get the list of S3 keys from the request
         data = request.get_json()
-        public_ids = data.get("public_ids", [])
+        s3_keys = data.get("s3_keys", [])
 
-        # Debugging: Log the received public IDs
-        print(f"Received request to delete files with public IDs: {public_ids}")
+        # Debugging: Log the received S3 keys
+        print(f"Received request to delete files with S3 keys: {s3_keys}")
 
-        if not public_ids:
-            return jsonify({"error": "No public IDs provided."}), 400
+        if not s3_keys:
+            return jsonify({"error": "No S3 keys provided."}), 400
 
-        # Delete each file from Cloudinary
+        # Delete each file from S3
         results = []
-        for public_id in public_ids:
-            response = cloudinary.uploader.destroy(public_id, resource_type="raw")
-            if response.get("result") == "ok":
-                print(f"File with public ID {public_id} deleted successfully.")
-                results.append({"public_id": public_id, "status": "deleted"})
-            else:
-                error_message = response.get("result", "Unknown error")
-                print(f"Failed to delete file with public ID {public_id}. Error: {error_message}")
-                results.append({"public_id": public_id, "status": "failed", "error": error_message})
+        for s3_key in s3_keys:
+            try:
+                s3_client.delete_object(Bucket=AWS_S3_BUCKET_NAME, Key=s3_key)
+                print(f"File with S3 key {s3_key} deleted successfully.")
+                results.append({"s3_key": s3_key, "status": "deleted"})
+            except Exception as e:
+                print(f"Failed to delete file with S3 key {s3_key}. Error: {str(e)}")
+                results.append({"s3_key": s3_key, "status": "failed", "error": str(e)})
 
         return jsonify({"results": results}), 200
     except Exception as e:
-        print(f"Error deleting files from Cloudinary: {str(e)}")
+        print(f"Error deleting files from S3: {str(e)}")
         return jsonify({"error": f"Error deleting files: {str(e)}"}), 500
 
 @app.route('/status/<job_id>', methods=['GET'])
@@ -164,9 +152,9 @@ def get_status(job_id):
         if task.state == 'PENDING':
             response = {"status": "PENDING", "result": []}  # Return an empty result for pending tasks
         elif task.state == 'SUCCESS':
-            # Handle batch results (list of Cloudinary URLs)
-            cloudinary_urls = task.result  # Expecting a list of URLs
-            response = {"status": "SUCCESS", "result": cloudinary_urls}
+            # Handle batch results (list of S3 URLs)
+            s3_urls = task.result  # Expecting a list of URLs
+            response = {"status": "SUCCESS", "result": s3_urls}
         elif task.state == 'FAILURE':
             response = {"status": "FAILURE", "error": str(task.info), "result": []}
         else:
@@ -176,7 +164,7 @@ def get_status(job_id):
 
     except Exception as e:
         print(f"Error checking status for job ID {job_id}: {str(e)}")
-        return jsonify({"error": f"An error occurred while checking the status: {str(e)}"}), 500
+        return jsonify({"error": f"An error occurred while checking the status: {str(e)}"}), 404
 
 def convert_files(files, conversion_type):
     """Converts files based on the conversion type."""
