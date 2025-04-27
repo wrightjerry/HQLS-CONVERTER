@@ -78,6 +78,13 @@ def upload_files():
         if len(files) > 50:
             return jsonify({"error": "Too many files. Maximum upload limit is 50 files."}), 400
 
+        # Validate file size (50 MB limit per file)
+        MAX_FILE_SIZE_MB = 50
+        MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
+        for file in files:
+            if file.content_length > MAX_FILE_SIZE_BYTES:
+                return jsonify({"error": f"File {file.filename} exceeds the 50 MB size limit."}), 400
+
         # Prepare the file batch
         file_batch = []
         for file in files:

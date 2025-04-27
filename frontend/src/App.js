@@ -421,21 +421,23 @@ const FileUpload = () => {
   };
 
   const fileItemStyle = {
-    marginBottom: "10px",
     display: "flex",
     justifyContent: "space-between",
-    alignItems: "flex-start", // align to top when text wraps
-    flexWrap: "wrap", // allow wrapping of long names
+    alignItems: "flex-start", // align button to top
+    flexWrap: "wrap", // allow filename to wrap
     padding: "10px",
+    marginBottom: "8px",
     backgroundColor: "#f9f9f9",
     borderRadius: "4px",
-    transition: "background-color 0.3s",
   };
 
   const fileNameStyle = {
-    flex: "1 1 auto", // take up available space
-    wordBreak: "break-all", // wrap long names
-    marginRight: "10px", // spacing before button
+    flex: "1 1 0%",
+    minWidth: 0, // allow shrinking
+    whiteSpace: "normal", // enable wrapping
+    overflowWrap: "break-word",
+    wordBreak: "break-word",
+    marginRight: "12px",
   };
 
   const downloadButtonStyle = {
@@ -617,9 +619,9 @@ const FileUpload = () => {
                   </div>
                 </div>
                 <div style={fileListContainerStyle}>
-                  <ul style={{ padding: 0, listStyle: "none" }}>
-                    {uploadedFiles.map((file, index) => (
-                      <li key={index} style={fileItemStyle}>
+                  <ul style={{ listStyle: "none", padding: 0 }}>
+                    {uploadedFiles.map((file, idx) => (
+                      <li key={idx} style={fileItemStyle}>
                         <span style={fileNameStyle}>{file.convertedName}</span>
                         <a
                           href={file.convertedUrl}
