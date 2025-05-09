@@ -22,6 +22,7 @@ const FileUpload = () => {
     "PO-TO-XLSX",
     "XLS-TO-XLSX",
     "TMX-TO-XLSX",
+    "XLSX-TO-JSON",
   ];
 
   const supportedFileTypes = {
@@ -32,6 +33,19 @@ const FileUpload = () => {
     "PO-TO-XLSX": [".po"],
     "XLS-TO-XLSX": [".xls"],
     "TMX-TO-XLSX": [".tmx"],
+    "XLSX-TO-JSON": [".xlsx"],
+  };
+
+  // Define a mapping of conversion types to output file extensions
+  const outputFileExtensions = {
+    "DOC-TO-XLSX": ".xlsx",
+    "PDF-TO-XLSX": ".xlsx",
+    "HTML-TO-XLSX": ".xlsx",
+    "JSON-TO-XLSX": ".xlsx",
+    "PO-TO-XLSX": ".xlsx",
+    "XLS-TO-XLSX": ".xlsx",
+    "TMX-TO-XLSX": ".xlsx",
+    "XLSX-TO-JSON": ".json",
   };
 
   const checkJobStatus = async (jobId) => {
@@ -84,23 +98,32 @@ const FileUpload = () => {
             console.log("Converted files:", convertedFiles);
 
             // Merge files by matching filenames
-            const updatedFiles = filesForMerging.map((file) => {
+            const mergedFiles = filesForMerging.map((file) => {
+              // Get the expected output file extension based on the selected conversion type
+              const outputExtension =
+                outputFileExtensions[selectedConversion] || "";
+
+              // Replace the input file extension with the expected output file extension
               const expectedConvertedName = file.filename.replace(
                 /\.[^/.]+$/,
-                ".xlsx"
+                outputExtension
               );
+
+              // Find the converted file in the convertedFiles array
               const convertedFile = convertedFiles.find(
                 (converted) => converted.convertedName === expectedConvertedName
               );
+
               return {
-                ...file,
+                filename: file.filename,
+                s3_url: file.s3_url,
                 convertedName: convertedFile?.convertedName,
                 convertedUrl: convertedFile?.convertedUrl,
               };
             });
 
             // Update state with merged files
-            setUploadedFiles(updatedFiles);
+            setUploadedFiles(mergedFiles);
 
             // Handle failures if any
             const failedJobs = statuses.filter(
@@ -114,7 +137,7 @@ const FileUpload = () => {
               );
             }
 
-            console.log("Final merged files:", updatedFiles);
+            console.log("Final merged files:", mergedFiles);
           } else {
             console.error("Polling timed out before all jobs were completed.");
           }

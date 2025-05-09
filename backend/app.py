@@ -54,6 +54,7 @@ VALID_CONVERSION_TYPES = [
     "PO-TO-XLSX",
     "TMX-TO-XLSX",
     "XLS-TO-XLSX",
+    "XLSX-TO-JSON",
 ]
 
 @app.route('/')
@@ -209,6 +210,10 @@ def convert_files(files, conversion_type):
                 raise RuntimeError(f"Conversion failed for file: {file}")
         elif conversion_type == "XLS-TO-XLSX":
             result = subprocess.run(["python", os.path.join(script_path, "xls-to-xlsx.py"), input_path, output_path])
+            if result.returncode != 0:
+                raise RuntimeError(f"Conversion failed for file: {file}")
+        elif conversion_type == "XLSX-TO-JSON":
+            result = subprocess.run(["python", os.path.join(script_path, "xlsx-to-json.py"), input_path, output_path])
             if result.returncode != 0:
                 raise RuntimeError(f"Conversion failed for file: {file}")
         

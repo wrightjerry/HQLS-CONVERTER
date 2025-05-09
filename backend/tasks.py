@@ -36,6 +36,18 @@ UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "storage")
 CONVERSION_SCRIPTS_FOLDER = os.path.join(os.path.dirname(__file__), "services")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# Define a mapping of valid conversion types to script names
+VALID_CONVERSION_TYPES = {
+    "doc-to-xlsx": "doc-to-xlsx.py",
+    "html-to-xlsx": "html-to-xlsx.py",
+    "json-to-xlsx": "json-to-xlsx.py",
+    "pdf-to-xlsx": "pdf-to-xlsx.py",
+    "tmx-to-xlsx": "tmx-to-xlsx.py",
+    "xls-to-xlsx": "xls-to-xlsx.py",
+    "xlsx-to-json": "xlsx-to-json.py",  # Add this explicitly
+    "po-to-xlsx": "po-to-xlsx.py",      # Added this explicitly
+}
+
 @celery.task(bind=True)
 def convert_file_task(self, file_batch, conversion_type):
     """
@@ -63,13 +75,19 @@ def convert_file_task(self, file_batch, conversion_type):
                 f.write(response.content)
             print(f"File downloaded from S3 to: {input_path}")
 
-            # Step 2: Define the output file path
-            output_file = f"{os.path.splitext(filename)[0]}.xlsx"  # Retain the original name with .xlsx extension
+            # Step 2: Define the output file path based on conversion type
+            if conversion_type.lower() == "xlsx-to-json":
+                output_file = f"{os.path.splitext(filename)[0]}.json"  # Use .json for XLSX-TO-JSON
+            else:
+                output_file = f"{os.path.splitext(filename)[0]}.xlsx"  # Default to .xlsx for other types
             output_path = os.path.join(UPLOAD_FOLDER, output_file)
 
-            # Step 3: Determine the script path
-            normalized_conversion_type = conversion_type.lower().replace("-to-xlsx", "")
-            script_path = os.path.join(CONVERSION_SCRIPTS_FOLDER, f"{normalized_conversion_type}-to-xlsx.py")
+            # Step 3: Determine the script path using the mapping
+            script_name = VALID_CONVERSION_TYPES.get(conversion_type.lower())
+            if not script_name:
+                raise ValueError(f"Invalid conversion type: {conversion_type}. Supported types: {list(VALID_CONVERSION_TYPES.keys())}")
+            
+            script_path = os.path.join(CONVERSION_SCRIPTS_FOLDER, script_name)
 
             if not os.path.exists(script_path):
                 raise FileNotFoundError(f"Conversion script not found: {script_path}")

@@ -2,11 +2,14 @@ import os
 import openpyxl
 from openpyxl import Workbook
 import fitz  # PyMuPDF
+import pytesseract  # OCR library
+from PIL import Image  # Image processing library
 import sys
 
 def extract_sentences_from_pdf(pdf_file):
     """
-    Extracts all sentences from a PDF file, splitting on periods.
+    Extracts all text from a PDF file, preserving line breaks and formatting.
+    Includes OCR fallback for image-based text.
     """
     try:
         document = fitz.open(pdf_file)
@@ -20,27 +23,33 @@ def extract_sentences_from_pdf(pdf_file):
     for page_num in range(len(document)):
         try:
             page = document.load_page(page_num)
-            text = page.get_text("text")
+            text = page.get_text("text")  # Extract text with original formatting
+            
+            # If no text is found, use OCR as a fallback
+            if not text.strip():
+                pix = page.get_pixmap()
+                image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                text = pytesseract.image_to_string(image)
+
         except Exception as e:
             print(f"Error reading page {page_num}: {e}")
             continue
 
-        # Split text into sentences using periods as delimiters
-        page_sentences = text.replace("\n", " ").split(".")
-        # Remove leading/trailing whitespace and ignore empty sentences
-        sentences.extend([sentence.strip() for sentence in page_sentences if sentence.strip()])
+        # Preserve the original text structure (line breaks)
+        sentences.append(text.strip())
 
     return sentences
 
 def write_sentences_to_excel(sentences, output_file):
     """
-    Writes sentences to an Excel file, each sentence in a new row.
+    Writes text to an Excel file, preserving the original structure.
+    Each page's text is written in a single cell in a new row.
     """
     workbook = Workbook()
     sheet = workbook.active
-    sheet.title = "Extracted Sentences"
+    sheet.title = "Extracted Text"
 
-    # Write each sentence to a row
+    # Write each page's text to a new row
     for index, sentence in enumerate(sentences, start=1):
         sheet.cell(row=index, column=1, value=sentence)
 
