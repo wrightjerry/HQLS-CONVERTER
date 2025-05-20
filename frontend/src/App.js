@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
@@ -11,6 +11,7 @@ const FileUpload = () => {
     useState("Select Conversion");
   const [errorMessage, setErrorMessage] = useState("");
   const [progress, setProgress] = useState(0);
+  const [targetProgress, setTargetProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef(null);
 
@@ -60,8 +61,9 @@ const FileUpload = () => {
     }
   };
 
-  const pollJobStatus = async (jobIds, initialFiles) => {
-    const interval = 20000; // Poll every 20 seconds
+  // Update pollJobStatus to use setTargetProgress
+  const pollJobStatus = async (jobIds, initialFiles, setTargetProgress) => {
+    const interval = 5000; // Poll every 5 seconds for more dynamic updates
     const timeout = 10 * 60 * 1000; // Stop polling after 10 minutes
     const startTime = Date.now();
 
@@ -76,12 +78,23 @@ const FileUpload = () => {
 
         console.log("Job statuses:", statuses);
 
+        // Conversion phase: 70-99%
+        const completed = statuses.filter(
+          (status) => status.status === "SUCCESS" || status.status === "FAILURE"
+        ).length;
+        const total = statuses.length;
+        const conversionProgress = total
+          ? Math.round(70 + (completed / total) * 29) // 70-99%
+          : 70;
+        setTargetProgress(conversionProgress);
+
         // Check if all jobs are completed
         const allCompleted = statuses.every(
           (status) => status.status === "SUCCESS" || status.status === "FAILURE"
         );
 
         if (allCompleted || Date.now() - startTime > timeout) {
+          setTargetProgress(100);
           clearInterval(pollingInterval); // Stop polling
 
           if (allCompleted) {
@@ -193,7 +206,8 @@ const FileUpload = () => {
   };
 
   const uploadFiles = async () => {
-    setProgress(0);
+    setProgress(1); // Start at 1%
+    setTargetProgress(1);
     setIsUploading(true);
     const formData = new FormData();
     files.forEach((file) => formData.append("files", file));
@@ -205,12 +219,13 @@ const FileUpload = () => {
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
-          timeout: 600000, // 10 minutes timeout
+          timeout: 600000,
           onUploadProgress: (progressEvent) => {
+            // Upload phase: 1-70%
             const percentCompleted = Math.round(
-              (progressEvent.loaded * 100) / progressEvent.total
+              1 + (progressEvent.loaded / progressEvent.total) * 69
             );
-            setProgress(percentCompleted);
+            setTargetProgress(percentCompleted);
           },
         }
       );
@@ -226,7 +241,7 @@ const FileUpload = () => {
       setUploadedFiles(fileBatch);
 
       if (jobIds.length > 0) {
-        pollJobStatus(jobIds, fileBatch);
+        pollJobStatus(jobIds, fileBatch, setTargetProgress);
       }
     } catch (error) {
       console.error("Upload failed:", error);
@@ -503,6 +518,27 @@ const FileUpload = () => {
     transition: "background-color 0.3s",
   };
 
+  // Animate progress bar smoothly toward targetProgress
+  useEffect(() => {
+    if (progress < targetProgress) {
+      const timer = setInterval(() => {
+        setProgress((prev) => {
+          // Use a smaller increment for extra smoothness
+          const next = prev + 1;
+          if (next >= targetProgress) {
+            clearInterval(timer);
+            return targetProgress;
+          }
+          return next;
+        });
+      }, 10); // Faster animation for smoother effect
+      return () => clearInterval(timer);
+    }
+    if (progress > targetProgress) {
+      setProgress(targetProgress);
+    }
+  }, [targetProgress, progress]);
+
   return (
     <div style={outerContainerStyle}>
       {/* Global styles for animations and hover effects */}
@@ -560,7 +596,7 @@ const FileUpload = () => {
             multiple
             onChange={handleFileChange}
             style={inputStyle}
-            disabled={isUploading}
+            disabled={isUploading || selectedConversion === "Select Conversion"}
             ref={fileInputRef}
           />
           <br />

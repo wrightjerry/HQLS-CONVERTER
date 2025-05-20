@@ -5,7 +5,9 @@ import sys
 
 def xlsx_to_json(input_file_path, output_file_path):
     """
-    Convert an XLSX file to a JSON file, focusing only on the first two columns.
+    Convert an XLSX file to a JSON file, supporting multiple targets for each source.
+    Each row should have the source in the first column, and one or more targets in the following columns.
+    The first row (header) should contain language codes, e.g. EN, ES, FR, PT, AR.
     :param input_file_path: Path to the input XLSX file.
     :param output_file_path: Path to the output JSON file.
     """
@@ -13,13 +15,28 @@ def xlsx_to_json(input_file_path, output_file_path):
         workbook = load_workbook(input_file_path)
         sheet = workbook.active
 
-        # Extract data from the first two columns
-        data = []
-        for row in sheet.iter_rows(min_row=2, max_col=2, values_only=True):  # Skip header row, limit to 2 columns
-            row_data = {"source": row[0], "target": row[1]}  # Map first column to 'source', second to 'target'
-            data.append(row_data)
+        # Read header row for language codes
+        header = [cell for cell in next(sheet.iter_rows(min_row=1, max_row=1, values_only=True))]
 
-        # Write data to JSON
+        data = []
+        for row in sheet.iter_rows(min_row=2, values_only=True):  # Skip header row
+            source = row[0]
+            if source is None or str(source).strip() == "":
+                continue  # Skip rows with empty source
+
+            source_lang = header[0] if header and header[0] else "EN"
+            source_text = f"{source_lang}: {source}"
+
+            targets = []
+            for idx, cell in enumerate(row[1:], start=1):
+                if cell is not None and str(cell).strip() != "":
+                    lang = header[idx] if idx < len(header) and header[idx] else ""
+                    if lang:
+                        targets.append(f"{lang}: {cell}")
+                    else:
+                        targets.append(str(cell))
+            data.append({"source": source_text, "targets": targets})
+
         with open(output_file_path, 'w', encoding='utf-8') as json_file:
             json.dump(data, json_file, indent=2, ensure_ascii=False)
 
